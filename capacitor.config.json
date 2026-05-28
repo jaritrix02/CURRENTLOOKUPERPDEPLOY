@@ -1,0 +1,9 @@
+{
+  "appId": "com.nexuserp.app",
+  "appName": "NexusERP",
+  "webDir": "client/dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

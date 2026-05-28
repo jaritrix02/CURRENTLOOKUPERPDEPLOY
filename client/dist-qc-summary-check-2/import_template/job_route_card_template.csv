@@ -1,0 +1,2 @@
+Job Card Number,Work Order Number,Pro Flow No,Process Name,Machine Code,Input Quantity,Produced Quantity,Loss Quantity,QC Required,Expected Time Hours,Status
+JC001,WO001,1,Kneader Mix,MC001,11,10,1,No,2,Open

@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+FA001,Hydraulic Press,FIXED_ASSET,Plant And Machinery,PCS,84778090,Rubber processing machinery,9,9,18,No,FA001-OPENING,0,0,0,,Fixed Assets import item,Active

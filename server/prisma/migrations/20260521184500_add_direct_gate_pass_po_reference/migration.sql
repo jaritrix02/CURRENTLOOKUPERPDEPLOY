@@ -1,0 +1,5 @@
+ALTER TABLE "gate_passes"
+ADD COLUMN "manualPoRefNo" TEXT,
+ADD COLUMN "manualPoDate" TIMESTAMP(3),
+ADD COLUMN "manualQty" DOUBLE PRECISION,
+ADD COLUMN "manualRate" DOUBLE PRECISION;

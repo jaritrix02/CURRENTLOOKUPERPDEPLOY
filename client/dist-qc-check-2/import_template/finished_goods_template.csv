@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+FG001,Cork Rubber Sheet,FINISHED_GOODS,Finished Goods,PCS,40082190,Rubber sheet,9,9,18,Yes,FG001-OPENING,0,0,0,,Finished Goods import item,Active

@@ -1,0 +1,2 @@
+GRN Number,GRN Date,PO Number,Vendor Code,Item Code,Received Quantity,Accepted Quantity,Rejected Quantity,Status
+GRN001,2026-05-09,PO001,VEN001,SKU001,100,95,5,Received

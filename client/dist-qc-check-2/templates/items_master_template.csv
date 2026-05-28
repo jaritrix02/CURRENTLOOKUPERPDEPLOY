@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Minimum Stock,Maximum Stock,Image URL,Description,Status
+ITEM001,General Rubber Item,RAW_MATERIAL,KG,40051000,Rubber compound sheet,9,9,18,Yes,ITEM001-BATCH,0,0,,Items Master import item,Active

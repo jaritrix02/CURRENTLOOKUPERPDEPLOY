@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+CNC001,CNC Cutter,CNC_TOOLING,Tooling,PCS,82077090,Milling tools,9,9,18,Yes,CNC001-OPENING,0,0,0,,CNC Tooling import item,Active

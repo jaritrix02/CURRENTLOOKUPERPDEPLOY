@@ -1,0 +1,2 @@
+Sales Order Number,Order Date,Client Code,Item Code,Quantity,Rate,Delivery Date,Status
+SO001,2026-05-09,CLI001,SKU001,100,75,2026-05-25,Open

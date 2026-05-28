@@ -1,0 +1,2 @@
+ALTER TABLE "items" ADD COLUMN "batchNumberEnabled" BOOLEAN NOT NULL DEFAULT true;
+ALTER TABLE "items" ADD COLUMN "imageUrl" TEXT;

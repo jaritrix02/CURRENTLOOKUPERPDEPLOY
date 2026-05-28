@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+MI001,Vernier Caliper,MEASUREMENT_INSTRUMENT,Inspection Instrument,PCS,90173010,Measuring instrument,9,9,18,No,MI001-OPENING,0,0,0,,Measurement Instruments import item,Active

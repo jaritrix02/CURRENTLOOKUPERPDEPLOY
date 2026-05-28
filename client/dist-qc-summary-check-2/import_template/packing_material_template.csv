@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+PKG001,Corrugated Box,PACKING_MATERIAL,Packing,PCS,48191010,Cartons and boxes,9,9,18,Yes,PKG001-OPENING,0,0,0,,Packing Material import item,Active

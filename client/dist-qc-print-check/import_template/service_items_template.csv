@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+SRV001,Transport Service,SERVICE_ITEM,Service,NOS,996511,Goods transport service,9,9,18,No,SRV001-OPENING,0,0,0,,Service Items import item,Active

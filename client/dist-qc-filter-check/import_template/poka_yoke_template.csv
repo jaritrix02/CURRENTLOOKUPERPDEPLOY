@@ -1,0 +1,2 @@
+Poka-Yoke Number,Date,Process Name,Department,Defect Prevented,Mechanism,Verification Method,Status
+PY001,2026-05-09,Rolling,Production,Wrong side loading,Fixture lock,Supervisor check,Active

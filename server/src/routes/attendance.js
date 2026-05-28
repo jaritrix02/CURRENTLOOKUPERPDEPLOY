@@ -1,0 +1,15 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/attendanceController');
+const { protect, adminOnly, checkPermission } = require('../middleware/auth');
+router.use(protect);
+router.get('/', c.getAttendance);
+router.get('/summary', c.getDailySummary);
+router.get('/delete-audit', adminOnly, c.getDeleteAudit);
+router.delete('/delete-audit', adminOnly, c.clearDeleteAudit);
+router.post('/bulk', checkPermission('hr_attendance', 'write'), c.markBulkAttendance);
+router.post('/delete-bulk', checkPermission('hr_attendance', 'deleteMulti'), c.deleteBulkAttendance);
+router.post('/', checkPermission('hr_attendance', 'write'), c.markAttendance);
+router.put('/:id', checkPermission('hr_attendance', 'write'), c.modifyAttendance);
+router.delete('/:id', checkPermission('hr_attendance', 'deleteSingle'), c.deleteAttendance);
+module.exports = router;

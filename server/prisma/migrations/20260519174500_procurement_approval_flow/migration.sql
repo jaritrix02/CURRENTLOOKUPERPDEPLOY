@@ -1,0 +1,8 @@
+ALTER TABLE "gate_passes" ALTER COLUMN "poId" DROP NOT NULL;
+ALTER TABLE "gate_passes" ALTER COLUMN "vendorId" DROP NOT NULL;
+
+ALTER TABLE "purchase_bills"
+  ADD COLUMN IF NOT EXISTS "status" "ApprovalStatus" NOT NULL DEFAULT 'PENDING',
+  ADD COLUMN IF NOT EXISTS "approvedById" TEXT,
+  ADD COLUMN IF NOT EXISTS "approvalDate" TIMESTAMP(3),
+  ADD COLUMN IF NOT EXISTS "approvalRemark" TEXT;

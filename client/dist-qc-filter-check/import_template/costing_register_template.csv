@@ -1,0 +1,2 @@
+Costing Number,Costing Date,Client Code,Item Code,Quantity,Material Cost,Labour Cost,Overhead Cost,Margin Percent,Status
+COST001,2026-05-09,CLI001,SKU001,100,4000,1000,500,15,Open

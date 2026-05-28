@@ -1,0 +1,14 @@
+ALTER TABLE "work_orders"
+  ADD COLUMN IF NOT EXISTS "requestedById" TEXT,
+  ADD COLUMN IF NOT EXISTS "requestDepartment" TEXT,
+  ADD COLUMN IF NOT EXISTS "labStatus" "ApprovalStatus" NOT NULL DEFAULT 'PENDING',
+  ADD COLUMN IF NOT EXISTS "labApprovedById" TEXT,
+  ADD COLUMN IF NOT EXISTS "labApprovedAt" TIMESTAMP(3),
+  ADD COLUMN IF NOT EXISTS "labRemark" TEXT,
+  ADD COLUMN IF NOT EXISTS "floorStoreId" TEXT;
+
+ALTER TABLE "material_issues"
+  ADD COLUMN IF NOT EXISTS "toStoreId" TEXT;
+
+ALTER TABLE "material_issue_items"
+  ADD COLUMN IF NOT EXISTS "fromStoreId" TEXT;

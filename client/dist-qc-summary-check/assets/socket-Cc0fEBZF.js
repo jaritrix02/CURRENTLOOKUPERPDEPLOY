@@ -1,0 +1,1 @@
+import{l as c}from"./realtime-BcxXcwBL.js";const e="".replace(/\/api\/?$/,"")||window.location.origin,n=c(e,{autoConnect:!1,reconnection:!0,reconnectionAttempts:5,reconnectionDelay:1e3}),i=o=>{n.connected||(n.auth={token:o},n.connect())},s=()=>{n.connected&&n.disconnect()};export{i as connectSocket,s as disconnectSocket,n as socket};

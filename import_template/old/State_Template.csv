@@ -1,0 +1,5309 @@
+name,code,countryName
+Badakhshan,BDS,Afghanistan
+Badghis,BDG,Afghanistan
+Baghlan,BGL,Afghanistan
+Balkh,BAL,Afghanistan
+Bamyan,BAM,Afghanistan
+Daykundi,DAY,Afghanistan
+Farah,FRA,Afghanistan
+Faryab,FYB,Afghanistan
+Ghazni,GHA,Afghanistan
+Gh?r,GHO,Afghanistan
+Helmand,HEL,Afghanistan
+Herat,HER,Afghanistan
+Jowzjan,JOW,Afghanistan
+Kabul,KAB,Afghanistan
+Kandahar,KAN,Afghanistan
+Kapisa,KAP,Afghanistan
+Khost,KHO,Afghanistan
+Kunar,KNR,Afghanistan
+Kunduz Province,KDZ,Afghanistan
+Laghman,LAG,Afghanistan
+Logar,LOG,Afghanistan
+Nangarhar,NAN,Afghanistan
+Nimruz,NIM,Afghanistan
+Nuristan,NUR,Afghanistan
+Paktia,PIA,Afghanistan
+Paktika,PKA,Afghanistan
+Panjshir,PAN,Afghanistan
+Parwan,PAR,Afghanistan
+Samangan,SAM,Afghanistan
+Sar-e Pol,SAR,Afghanistan
+Takhar,TAK,Afghanistan
+Urozgan,URU,Afghanistan
+Wardak,WAR,Afghanistan
+Zabul,ZAB,Afghanistan
+Brändö,12,Aland Islands
+Eckerö,08,Aland Islands
+Finström,03,Aland Islands
+Föglö,09,Aland Islands
+Geta,10,Aland Islands
+Hammarland,06,Aland Islands
+Jomala,02,Aland Islands
+Kumlinge,14,Aland Islands
+Kökar,15,Aland Islands
+Lemland,04,Aland Islands
+Lumparland,13,Aland Islands
+Mariehamn,01,Aland Islands
+Saltvik,05,Aland Islands
+Sottunga,16,Aland Islands
+Sund,07,Aland Islands
+Vårdö,11,Aland Islands
+Berat,01,Albania
+Dibër,09,Albania
+Durrës,02,Albania
+Elbasan,03,Albania
+Fier,04,Albania
+Gjirokastër,05,Albania
+Korçë,06,Albania
+Kukës,07,Albania
+Lezhë,08,Albania
+Shkodër,10,Albania
+Tirana,11,Albania
+Vlorë,12,Albania
+Adrar,01,Algeria
+Algiers,16,Algeria
+Annaba,23,Algeria
+Aïn Defla,44,Algeria
+Aïn Témouchent,46,Algeria
+Batna,05,Algeria
+Biskra,07,Algeria
+Blida,09,Algeria
+Bordj Baji Mokhtar,52,Algeria
+Bordj Bou Arréridj,34,Algeria
+Boumerdès,35,Algeria
+Bouïra,10,Algeria
+Béchar,08,Algeria
+Béjaïa,06,Algeria
+Béni Abbès,53,Algeria
+Chlef,02,Algeria
+Constantine,25,Algeria
+Djanet,56,Algeria
+Djelfa,17,Algeria
+El Bayadh,32,Algeria
+El M'ghair,49,Algeria
+El Menia,50,Algeria
+El Oued,39,Algeria
+El Tarf,36,Algeria
+Ghardaïa,47,Algeria
+Guelma,24,Algeria
+Illizi,33,Algeria
+In Guezzam,58,Algeria
+In Salah,57,Algeria
+Jijel,18,Algeria
+Khenchela,40,Algeria
+Laghouat,03,Algeria
+M'Sila,28,Algeria
+Mascara,29,Algeria
+Mila,43,Algeria
+Mostaganem,27,Algeria
+Médéa,26,Algeria
+Naama,45,Algeria
+Oran,31,Algeria
+Ouargla,30,Algeria
+Ouled Djellal,51,Algeria
+Oum El Bouaghi,04,Algeria
+Relizane,48,Algeria
+Saïda,20,Algeria
+Sidi Bel Abbès,22,Algeria
+Skikda,21,Algeria
+Souk Ahras,41,Algeria
+Sétif,19,Algeria
+Tamanghasset,11,Algeria
+Tiaret,14,Algeria
+Timimoun,54,Algeria
+Tindouf,37,Algeria
+Tipasa,42,Algeria
+Tissemsilt,38,Algeria
+Tizi Ouzou,15,Algeria
+Tlemcen,13,Algeria
+Touggourt,55,Algeria
+Tébessa,12,Algeria
+Eastern,02,American Samoa
+Manu?a,03,American Samoa
+Rose,05,American Samoa
+Swains,04,American Samoa
+Western,01,American Samoa
+Andorra la Vella,07,Andorra
+Canillo,02,Andorra
+Encamp,03,Andorra
+Escaldes-Engordany,08,Andorra
+La Massana,04,Andorra
+Ordino,05,Andorra
+Sant Julià de Lòria,06,Andorra
+Bengo,BGO,Angola
+Benguela,BGU,Angola
+Bié,BIE,Angola
+Cabinda,CAB,Angola
+Cuando Cubango,CCU,Angola
+Cuanza,CUS,Angola
+Cuanza Norte,CNO,Angola
+Cunene,CNN,Angola
+Huambo,HUA,Angola
+Huíla,HUI,Angola
+Luanda,LUA,Angola
+Lunda Norte,LNO,Angola
+Lunda Sul,LSU,Angola
+Malanje,MAL,Angola
+Moxico,MOX,Angola
+Namibe,NAM,Angola
+Uíge,UIG,Angola
+Zaire,ZAI,Angola
+Blowing Point,01,Anguilla
+East End,02,Anguilla
+George Hill,03,Anguilla
+Island Harbour,04,Anguilla
+North Hill,05,Anguilla
+North Side,06,Anguilla
+Sandy Ground,07,Anguilla
+Sandy Hill,08,Anguilla
+South Hill,09,Anguilla
+Stoney Ground,10,Anguilla
+The Farrington,11,Anguilla
+The Quarter,12,Anguilla
+The Valley,13,Anguilla
+West End,14,Anguilla
+Barbuda,10,Antigua and Barbuda
+Redonda,11,Antigua and Barbuda
+Saint George,03,Antigua and Barbuda
+Saint John,04,Antigua and Barbuda
+Saint Mary,05,Antigua and Barbuda
+Saint Paul,06,Antigua and Barbuda
+Saint Peter,07,Antigua and Barbuda
+Saint Philip,08,Antigua and Barbuda
+Autonomous City of Buenos Aires,C,Argentina
+Buenos Aires,B,Argentina
+Catamarca,K,Argentina
+Chaco,H,Argentina
+Chubut,U,Argentina
+Corrientes,W,Argentina
+Córdoba,X,Argentina
+Entre Ríos,E,Argentina
+Formosa,P,Argentina
+Jujuy,Y,Argentina
+La Pampa,L,Argentina
+La Rioja,F,Argentina
+Mendoza,M,Argentina
+Misiones,N,Argentina
+Neuquén,Q,Argentina
+Río Negro,R,Argentina
+Salta,A,Argentina
+San Juan,J,Argentina
+San Luis,D,Argentina
+Santa Cruz,Z,Argentina
+Santa Fe,S,Argentina
+Santiago del Estero,G,Argentina
+Tierra del Fuego,V,Argentina
+Tucumán,T,Argentina
+Aragatsotn,AG,Armenia
+Ararat,AR,Armenia
+Armavir,AV,Armenia
+Gegharkunik,GR,Armenia
+Kotayk,KT,Armenia
+Lori,LO,Armenia
+Shirak,SH,Armenia
+Syunik,SU,Armenia
+Tavush,TV,Armenia
+Vayots Dzor,VD,Armenia
+Yerevan,ER,Armenia
+Noord,01,Aruba
+Oranjestad,09,Aruba
+Oranjestad East,03,Aruba
+Oranjestad West,02,Aruba
+Paradera,04,Aruba
+San Nicolaas Noord,05,Aruba
+San Nicolaas Zuid,06,Aruba
+Santa Cruz,07,Aruba
+Savaneta,08,Aruba
+Australian Capital Territory,ACT,Australia
+New South Wales,NSW,Australia
+Northern Territory,NT,Australia
+Queensland,QLD,Australia
+South Australia,SA,Australia
+Tasmania,TAS,Australia
+Victoria,VIC,Australia
+Western Australia,WA,Australia
+Burgenland,1,Austria
+Carinthia,2,Austria
+Lower Austria,3,Austria
+Salzburg,5,Austria
+Styria,6,Austria
+Tyrol,7,Austria
+Upper Austria,4,Austria
+Vienna,9,Austria
+Vorarlberg,8,Austria
+Absheron,ABS,Azerbaijan
+Agdam,AGM,Azerbaijan
+Agdash,AGS,Azerbaijan
+Aghjabadi,AGC,Azerbaijan
+Agstafa,AGA,Azerbaijan
+Agsu,AGU,Azerbaijan
+Astara,AST,Azerbaijan
+Babek,BAB,Azerbaijan
+Baku,BA,Azerbaijan
+Balakan,BAL,Azerbaijan
+Barda,BAR,Azerbaijan
+Beylagan,BEY,Azerbaijan
+Bilasuvar,BIL,Azerbaijan
+Dashkasan,DAS,Azerbaijan
+Fizuli,FUZ,Azerbaijan
+Ganja,GA,Azerbaijan
+Gobustan,QOB,Azerbaijan
+Goranboy,GOR,Azerbaijan
+Goychay,GOY,Azerbaijan
+Goygol,GYG,Azerbaijan
+G?d?b?y,GAD,Azerbaijan
+Hajigabul,HAC,Azerbaijan
+Imishli,IMI,Azerbaijan
+Ismailli,ISM,Azerbaijan
+Jabrayil,CAB,Azerbaijan
+Jalilabad,CAL,Azerbaijan
+Julfa,CUL,Azerbaijan
+Kalbajar,KAL,Azerbaijan
+Kangarli,KAN,Azerbaijan
+Khachmaz,XAC,Azerbaijan
+Khankendi,XA,Azerbaijan
+Khizi,XIZ,Azerbaijan
+Khojali,XCI,Azerbaijan
+Kurdamir,KUR,Azerbaijan
+Lachin,LAC,Azerbaijan
+Lankaran,LAN,Azerbaijan
+Lankaran,LA,Azerbaijan
+Lerik,LER,Azerbaijan
+Martuni,XVD,Azerbaijan
+Masally,MAS,Azerbaijan
+Mingachevir,MI,Azerbaijan
+Naftalan,NA,Azerbaijan
+Nakhchivan,NV,Azerbaijan
+Nakhchivan,NX,Azerbaijan
+Neftchala,NEF,Azerbaijan
+Oghuz,OGU,Azerbaijan
+Ordubad,ORD,Azerbaijan
+Qabala,QAB,Azerbaijan
+Qakh,QAX,Azerbaijan
+Qazakh,QAZ,Azerbaijan
+Quba,QBA,Azerbaijan
+Qubadli,QBI,Azerbaijan
+Qusar,QUS,Azerbaijan
+Saatly,SAT,Azerbaijan
+Sabirabad,SAB,Azerbaijan
+Sadarak,SAD,Azerbaijan
+Salyan,SAL,Azerbaijan
+Samukh,SMX,Azerbaijan
+Shabran,SBN,Azerbaijan
+Shahbuz,SAH,Azerbaijan
+Shaki,SA,Azerbaijan
+Shaki,SAK,Azerbaijan
+Shamakhi,SMI,Azerbaijan
+Shamkir,SKR,Azerbaijan
+Sharur,SAR,Azerbaijan
+Shirvan,SR,Azerbaijan
+Shusha,SUS,Azerbaijan
+Siazan,SIY,Azerbaijan
+Sumqayit,SM,Azerbaijan
+Tartar,TAR,Azerbaijan
+Tovuz,TOV,Azerbaijan
+Ujar,UCA,Azerbaijan
+Yardymli,YAR,Azerbaijan
+Yevlakh,YEV,Azerbaijan
+Yevlakh,YE,Azerbaijan
+Zangilan,ZAN,Azerbaijan
+Zaqatala,ZAQ,Azerbaijan
+Zardab,ZAR,Azerbaijan
+Capital,13,Bahrain
+Muharraq,15,Bahrain
+Northern,17,Bahrain
+Southern,14,Bahrain
+Bagerhat,05,Bangladesh
+Bandarban,01,Bangladesh
+Barguna,02,Bangladesh
+Barisal ,A,Bangladesh
+Barishal,06,Bangladesh
+Bhola,07,Bangladesh
+Bogura,03,Bangladesh
+Brahmanbaria,04,Bangladesh
+Chandpur,09,Bangladesh
+Chapai Nawabganj,45,Bangladesh
+Chattogram,10,Bangladesh
+Chittagong ,B,Bangladesh
+Chuadanga,12,Bangladesh
+Cox's Bazar,11,Bangladesh
+Cumilla,08,Bangladesh
+Dhaka,13,Bangladesh
+Dhaka ,C,Bangladesh
+Dinajpur,14,Bangladesh
+Faridpur,15,Bangladesh
+Feni,16,Bangladesh
+Gaibandha,19,Bangladesh
+Gazipur,18,Bangladesh
+Gopalganj,17,Bangladesh
+Habiganj,20,Bangladesh
+Jamalpur,21,Bangladesh
+Jashore,22,Bangladesh
+Jhalakathi,25,Bangladesh
+Jhenaidah,23,Bangladesh
+Joypurhat,24,Bangladesh
+Khagrachhari,29,Bangladesh
+Khulna,27,Bangladesh
+Khulna ,D,Bangladesh
+Kishoreganj,26,Bangladesh
+Kurigram,28,Bangladesh
+Kushtia,30,Bangladesh
+Lakshmipur,31,Bangladesh
+Lalmonirhat,32,Bangladesh
+Madaripur,36,Bangladesh
+Magura,37,Bangladesh
+Manikganj,33,Bangladesh
+Meherpur,39,Bangladesh
+Moulvibazar,38,Bangladesh
+Munshiganj,35,Bangladesh
+Mymensingh,34,Bangladesh
+Mymensingh ,H,Bangladesh
+Naogaon,48,Bangladesh
+Narail,43,Bangladesh
+Narayanganj,40,Bangladesh
+Narsingdi,42,Bangladesh
+Natore,44,Bangladesh
+Netrakona,41,Bangladesh
+Nilphamari,46,Bangladesh
+Noakhali,47,Bangladesh
+Pabna,49,Bangladesh
+Panchagarh,52,Bangladesh
+Patuakhali,51,Bangladesh
+Pirojpur,50,Bangladesh
+Rajbari,53,Bangladesh
+Rajshahi,54,Bangladesh
+Rajshahi ,E,Bangladesh
+Rangamati,56,Bangladesh
+Rangpur,55,Bangladesh
+Rangpur ,F,Bangladesh
+Satkhira,58,Bangladesh
+Shariatpur,62,Bangladesh
+Sherpur,57,Bangladesh
+Sirajganj,59,Bangladesh
+Sunamganj,61,Bangladesh
+Sylhet,60,Bangladesh
+Sylhet ,G,Bangladesh
+Tangail,63,Bangladesh
+Thakurgaon,64,Bangladesh
+Christ Church,01,Barbados
+Saint Andrew,02,Barbados
+Saint George,03,Barbados
+Saint James,04,Barbados
+Saint John,05,Barbados
+Saint Joseph,06,Barbados
+Saint Lucy,07,Barbados
+Saint Michael,08,Barbados
+Saint Peter,09,Barbados
+Saint Philip,10,Barbados
+Saint Thomas,11,Barbados
+Brest,BR,Belarus
+Gomel,HO,Belarus
+Grodno,HR,Belarus
+Minsk,MI,Belarus
+Minsk,HM,Belarus
+Mogilev,MA,Belarus
+Vitebsk,VI,Belarus
+Antwerp,VAN,Belgium
+Brussels-Capital ,BRU,Belgium
+East Flanders,VOV,Belgium
+Flanders,VLG,Belgium
+Flemish Brabant,VBR,Belgium
+Hainaut,WHT,Belgium
+Limburg,VLI,Belgium
+Liège,WLG,Belgium
+Luxembourg,WLX,Belgium
+Namur,WNA,Belgium
+Wallonia,WAL,Belgium
+Walloon Brabant,WBR,Belgium
+West Flanders,VWV,Belgium
+Belize,BZ,Belize
+Cayo,CY,Belize
+Corozal,CZL,Belize
+Orange Walk,OW,Belize
+Stann Creek,SC,Belize
+Toledo,TOL,Belize
+Alibori,AL,Benin
+Atakora,AK,Benin
+Atlantique,AQ,Benin
+Borgou,BO,Benin
+Collines,CO,Benin
+Donga,DO,Benin
+Kouffo,KO,Benin
+Littoral,LI,Benin
+Mono,MO,Benin
+Ouémé,OU,Benin
+Plateau,PL,Benin
+Zou,ZO,Benin
+Devonshire,DEV,Bermuda
+Hamilton,HA,Bermuda
+Paget,PAG,Bermuda
+Pembroke,PEM,Bermuda
+Saint George's,SGE,Bermuda
+Sandys,SAN,Bermuda
+Smith's,SMI,Bermuda
+Southampton,SOU,Bermuda
+Warwick,WAR,Bermuda
+Bumthang ,33,Bhutan
+Chukha ,12,Bhutan
+Dagana ,22,Bhutan
+Gasa ,GA,Bhutan
+Haa ,13,Bhutan
+Lhuntse ,44,Bhutan
+Mongar ,42,Bhutan
+Paro ,11,Bhutan
+Pemagatshel ,43,Bhutan
+Punakha ,23,Bhutan
+Samdrup Jongkhar ,45,Bhutan
+Samtse ,14,Bhutan
+Sarpang ,31,Bhutan
+Thimphu ,15,Bhutan
+"Trashi Yangtse	",TY,Bhutan
+Trashigang ,41,Bhutan
+Trongsa ,32,Bhutan
+Tsirang ,21,Bhutan
+Wangdue Phodrang ,24,Bhutan
+Zhemgang ,34,Bhutan
+Beni,B,Bolivia
+Chuquisaca,H,Bolivia
+Cochabamba,C,Bolivia
+La Paz,L,Bolivia
+Oruro,O,Bolivia
+Pando,N,Bolivia
+Potosí,P,Bolivia
+Santa Cruz,S,Bolivia
+Tarija,T,Bolivia
+Bonaire,BQ1,"Bonaire, Sint Eustatius and Saba"
+Saba,BQ2,"Bonaire, Sint Eustatius and Saba"
+Sint Eustatius,BQ3,"Bonaire, Sint Eustatius and Saba"
+Br?ko,BRC,Bosnia and Herzegovina
+Federation of Bosnia and Herzegovina,BIH,Bosnia and Herzegovina
+Republika Srpska,SRP,Bosnia and Herzegovina
+Central,CE,Botswana
+Chobe,CH,Botswana
+Francistown,FR,Botswana
+Gaborone,GA,Botswana
+Ghanzi,GH,Botswana
+Jwaneng,JW,Botswana
+Kgalagadi,KG,Botswana
+Kgatleng,KL,Botswana
+Kweneng,KW,Botswana
+Lobatse,LO,Botswana
+North-East,NE,Botswana
+North-West,NW,Botswana
+Selibe Phikwe,SP,Botswana
+South-East,SE,Botswana
+Southern,SO,Botswana
+Sowa Town,ST,Botswana
+Acre,AC,Brazil
+Alagoas,AL,Brazil
+Amapá,AP,Brazil
+Amazonas,AM,Brazil
+Bahia,BA,Brazil
+Ceará,CE,Brazil
+Distrito Federal,DF,Brazil
+Espírito Santo,ES,Brazil
+Goiás,GO,Brazil
+Maranhão,MA,Brazil
+Mato Grosso,MT,Brazil
+Mato Grosso do Sul,MS,Brazil
+Minas Gerais,MG,Brazil
+Paraná,PR,Brazil
+Paraíba,PB,Brazil
+Pará,PA,Brazil
+Pernambuco,PE,Brazil
+Piauí,PI,Brazil
+Rio Grande do Norte,RN,Brazil
+Rio Grande do Sul,RS,Brazil
+Rio de Janeiro,RJ,Brazil
+Rondônia,RO,Brazil
+Roraima,RR,Brazil
+Santa Catarina,SC,Brazil
+Sergipe,SE,Brazil
+São Paulo,SP,Brazil
+Tocantins,TO,Brazil
+Belait,BE,Brunei
+Brunei-Muara,BM,Brunei
+Temburong,TE,Brunei
+Tutong,TU,Brunei
+Blagoevgrad,01,Bulgaria
+Burgas,02,Bulgaria
+Dobrich,08,Bulgaria
+Gabrovo,07,Bulgaria
+Haskovo,26,Bulgaria
+Kardzhali,09,Bulgaria
+Kyustendil,10,Bulgaria
+Lovech,11,Bulgaria
+Montana,12,Bulgaria
+Pazardzhik,13,Bulgaria
+Pernik,14,Bulgaria
+Pleven,15,Bulgaria
+Plovdiv,16,Bulgaria
+Razgrad,17,Bulgaria
+Ruse,18,Bulgaria
+Shumen,27,Bulgaria
+Silistra,19,Bulgaria
+Sliven,20,Bulgaria
+Smolyan,21,Bulgaria
+Sofia,23,Bulgaria
+Sofia City,22,Bulgaria
+Stara Zagora,24,Bulgaria
+Targovishte,25,Bulgaria
+Varna,03,Bulgaria
+Veliko Tarnovo,04,Bulgaria
+Vidin,05,Bulgaria
+Vratsa,06,Bulgaria
+Yambol,28,Bulgaria
+Balé,BAL,Burkina Faso
+Bam,BAM,Burkina Faso
+Banwa,BAN,Burkina Faso
+Bazèga,BAZ,Burkina Faso
+Boucle du Mouhoun,01,Burkina Faso
+Bougouriba,BGR,Burkina Faso
+Boulgou,BLG,Burkina Faso
+Boulkiemde,BLK,Burkina Faso
+Cascades,02,Burkina Faso
+Centre,03,Burkina Faso
+Centre-Est,04,Burkina Faso
+Centre-Nord,05,Burkina Faso
+Centre-Ouest,06,Burkina Faso
+Centre-Sud,07,Burkina Faso
+Comoé,COM,Burkina Faso
+Est,08,Burkina Faso
+Ganzourgou,GAN,Burkina Faso
+Gnagna,GNA,Burkina Faso
+Gourma,GOU,Burkina Faso
+Hauts-Bassins,09,Burkina Faso
+Houet,HOU,Burkina Faso
+Ioba,IOB,Burkina Faso
+Kadiogo,KAD,Burkina Faso
+Komondjari,KMD,Burkina Faso
+Kompienga,KMP,Burkina Faso
+Kossi,KOS,Burkina Faso
+Koulpélogo,KOP,Burkina Faso
+Kouritenga,KOT,Burkina Faso
+Kourwéogo,KOW,Burkina Faso
+Kénédougou,KEN,Burkina Faso
+Loroum,LOR,Burkina Faso
+Léraba,LER,Burkina Faso
+Mouhoun,MOU,Burkina Faso
+Nahouri,NAO,Burkina Faso
+Namentenga,NAM,Burkina Faso
+Nayala,NAY,Burkina Faso
+Nord,10,Burkina Faso
+Noumbiel,NOU,Burkina Faso
+Oubritenga,OUB,Burkina Faso
+Oudalan,OUD,Burkina Faso
+Passoré,PAS,Burkina Faso
+Plateau-Central,11,Burkina Faso
+Poni,PON,Burkina Faso
+Sahel,12,Burkina Faso
+Sanguié,SNG,Burkina Faso
+Sanmatenga,SMT,Burkina Faso
+Sissili,SIS,Burkina Faso
+Soum,SOM,Burkina Faso
+Sourou,SOR,Burkina Faso
+Sud-Ouest,13,Burkina Faso
+Séno,SEN,Burkina Faso
+Tapoa,TAP,Burkina Faso
+Tuy,TUI,Burkina Faso
+Yagha,YAG,Burkina Faso
+Yatenga,YAT,Burkina Faso
+Ziro,ZIR,Burkina Faso
+Zondoma,ZON,Burkina Faso
+Zoundwéogo,ZOU,Burkina Faso
+Bubanza,BB,Burundi
+Bujumbura Mairie,BM,Burundi
+Bujumbura Rural,BL,Burundi
+Bururi,BR,Burundi
+Cankuzo,CA,Burundi
+Cibitoke,CI,Burundi
+Gitega,GI,Burundi
+Karuzi,KR,Burundi
+Kayanza,KY,Burundi
+Kirundo,KI,Burundi
+Makamba,MA,Burundi
+Muramvya,MU,Burundi
+Muyinga,MY,Burundi
+Mwaro,MW,Burundi
+Ngozi,NG,Burundi
+Rumonge,RM,Burundi
+Rutana,RT,Burundi
+Ruyigi,RY,Burundi
+Banteay Meanchey,1,Cambodia
+Battambang,2,Cambodia
+Kampong Cham,3,Cambodia
+Kampong Chhnang,4,Cambodia
+Kampong Speu,5,Cambodia
+Kampong Thom,6,Cambodia
+Kampot,7,Cambodia
+Kandal,8,Cambodia
+Kep,23,Cambodia
+Koh Kong,9,Cambodia
+Kratie,10,Cambodia
+Mondulkiri,11,Cambodia
+Oddar Meanchey,22,Cambodia
+Pailin,24,Cambodia
+Phnom Penh,12,Cambodia
+Preah Vihear,13,Cambodia
+Prey Veng,14,Cambodia
+Pursat,15,Cambodia
+Ratanakiri,16,Cambodia
+Siem Reap,17,Cambodia
+Sihanoukville,18,Cambodia
+Stung Treng,19,Cambodia
+Svay Rieng,20,Cambodia
+Takeo,21,Cambodia
+Tboung Khmum,25,Cambodia
+Adamawa,AD,Cameroon
+Centre,CE,Cameroon
+East,ES,Cameroon
+Far North,EN,Cameroon
+Littoral,LT,Cameroon
+North,NO,Cameroon
+Northwest,NW,Cameroon
+South,SU,Cameroon
+Southwest,SW,Cameroon
+West,OU,Cameroon
+Alberta,AB,Canada
+British Columbia,BC,Canada
+Manitoba,MB,Canada
+New Brunswick,NB,Canada
+Newfoundland and Labrador,NL,Canada
+Northwest Territories,NT,Canada
+Nova Scotia,NS,Canada
+Nunavut,NU,Canada
+Ontario,ON,Canada
+Prince Edward Island,PE,Canada
+Quebec,QC,Canada
+Saskatchewan,SK,Canada
+Yukon,YT,Canada
+Barlavento Islands,B,Cape Verde
+Boa Vista,BV,Cape Verde
+Brava,BR,Cape Verde
+Maio,MA,Cape Verde
+Mosteiros,MO,Cape Verde
+Paul,PA,Cape Verde
+Porto Novo,PN,Cape Verde
+Praia,PR,Cape Verde
+Ribeira Brava,RB,Cape Verde
+Ribeira Grande,RG,Cape Verde
+Ribeira Grande de Santiago,RS,Cape Verde
+Sal,SL,Cape Verde
+Santa Catarina,CA,Cape Verde
+Santa Catarina do Fogo,CF,Cape Verde
+Santa Cruz,CR,Cape Verde
+Sotavento Islands,S,Cape Verde
+São Domingos,SD,Cape Verde
+São Filipe,SF,Cape Verde
+São Lourenço dos Órgãos,SO,Cape Verde
+São Miguel,SM,Cape Verde
+São Salvador do Mundo,SS,Cape Verde
+São Vicente,SV,Cape Verde
+Tarrafal,TA,Cape Verde
+Tarrafal de São Nicolau,TS,Cape Verde
+Cayman Brac,02,Cayman Islands
+Grand Cayman,01,Cayman Islands
+Little Cayman,03,Cayman Islands
+Bamingui-Bangoran,BB,Central African Republic
+Bangui,BGF,Central African Republic
+Basse-Kotto,BK,Central African Republic
+Haut-Mbomou,HM,Central African Republic
+Haute-Kotto,HK,Central African Republic
+Kémo,KG,Central African Republic
+Lobaye,LB,Central African Republic
+Mambéré-Kadéï,HS,Central African Republic
+Mbomou,MB,Central African Republic
+Nana-Grébizi,KB,Central African Republic
+Nana-Mambéré,NM,Central African Republic
+Ombella-M'Poko,MP,Central African Republic
+Ouaka,UK,Central African Republic
+Ouham,AC,Central African Republic
+Ouham-Pendé,OP,Central African Republic
+Sangha-Mbaéré,SE,Central African Republic
+Vakaga,VK,Central African Republic
+Bahr el Gazel,BG,Chad
+Batha,BA,Chad
+Borkou,BO,Chad
+Chari-Baguirmi,CB,Chad
+Ennedi-Est,EE,Chad
+Ennedi-Ouest,EO,Chad
+Guéra,GR,Chad
+Hadjer-Lamis,HL,Chad
+Kanem,KA,Chad
+Lac,LC,Chad
+Logone Occidental,LO,Chad
+Logone Oriental,LR,Chad
+Mandoul,MA,Chad
+Mayo-Kebbi Est,ME,Chad
+Mayo-Kebbi Ouest,MO,Chad
+Moyen-Chari,MC,Chad
+N'Djamena,ND,Chad
+Ouaddaï,OD,Chad
+Salamat,SA,Chad
+Sila,SI,Chad
+Tandjilé,TA,Chad
+Tibesti,TI,Chad
+Wadi Fira,WF,Chad
+Aisén del General Carlos Ibañez del Campo,AI,Chile
+Antofagasta,AN,Chile
+Arica y Parinacota,AP,Chile
+Atacama,AT,Chile
+Biobío,BI,Chile
+Coquimbo,CO,Chile
+La Araucanía,AR,Chile
+Libertador General Bernardo O'Higgins,LI,Chile
+Los Lagos,LL,Chile
+Los Ríos,LR,Chile
+Magallanes y de la Antártica Chilena,MA,Chile
+Maule,ML,Chile
+Región Metropolitana de Santiago,RM,Chile
+Tarapacá,TA,Chile
+Valparaíso,VS,Chile
+Ñuble,NB,Chile
+Anhui,AH,China
+Beijing,BJ,China
+Chongqing,CQ,China
+Fujian,FJ,China
+Gansu,GS,China
+Guangdong,GD,China
+Guangxi,GX,China
+Guizhou,GZ,China
+Hainan,HI,China
+Hebei,HE,China
+Heilongjiang,HL,China
+Henan,HA,China
+Hong Kong SAR,HK,China
+Hubei,HB,China
+Hunan,HN,China
+Inner Mongolia,NM,China
+Jiangsu,JS,China
+Jiangxi,JX,China
+Jilin,JL,China
+Liaoning,LN,China
+Macau SAR,MO,China
+Ningxia,NX,China
+Qinghai,QH,China
+Shaanxi,SN,China
+Shandong,SD,China
+Shanghai,SH,China
+Shanxi,SX,China
+Sichuan,SC,China
+Taiwan,TW,China
+Tianjin,TJ,China
+Tibet,XZ,China
+Xinjiang,XJ,China
+Yunnan,YN,China
+Zhejiang,ZJ,China
+Amazonas,AMA,Colombia
+Antioquia,ANT,Colombia
+Arauca,ARA,Colombia
+Atlántico,ATL,Colombia
+Bogotá D.C.,DC,Colombia
+Bolívar,BOL,Colombia
+Boyacá,BOY,Colombia
+Caldas,CAL,Colombia
+Caquetá,CAQ,Colombia
+Casanare,CAS,Colombia
+Cauca,CAU,Colombia
+Cesar,CES,Colombia
+Chocó,CHO,Colombia
+Cundinamarca,CUN,Colombia
+Córdoba,COR,Colombia
+Guainía,GUA,Colombia
+Guaviare,GUV,Colombia
+Huila,HUI,Colombia
+La Guajira,LAG,Colombia
+Magdalena,MAG,Colombia
+Meta,MET,Colombia
+Nariño,NAR,Colombia
+Norte de Santander,NSA,Colombia
+Putumayo,PUT,Colombia
+Quindío,QUI,Colombia
+Risaralda,RIS,Colombia
+"San Andrés, Providencia y Santa Catalina",SAP,Colombia
+Santander,SAN,Colombia
+Sucre,SUC,Colombia
+Tolima,TOL,Colombia
+Valle del Cauca,VAC,Colombia
+Vaupés,VAU,Colombia
+Vichada,VID,Colombia
+Anjouan,A,Comoros
+Grande Comore,G,Comoros
+Mohéli,M,Comoros
+Bouenza,11,Congo
+Brazzaville,BZV,Congo
+Cuvette,8,Congo
+Cuvette-Ouest,15,Congo
+Kouilou,5,Congo
+Likouala,7,Congo
+Lékoumou,2,Congo
+Niari,9,Congo
+Plateaux,14,Congo
+Pointe-Noire,16,Congo
+Pool,12,Congo
+Sangha,13,Congo
+Alajuela,A,Costa Rica
+Cartago,C,Costa Rica
+Guanacaste,G,Costa Rica
+Heredia,H,Costa Rica
+Limón,L,Costa Rica
+Puntarenas,P,Costa Rica
+San José,SJ,Costa Rica
+Bjelovar-Bilogora,07,Croatia
+Brod-Posavina,12,Croatia
+Dubrovnik-Neretva,19,Croatia
+Istria,18,Croatia
+Karlovac,04,Croatia
+Koprivnica-Križevci,06,Croatia
+Krapina-Zagorje,02,Croatia
+Lika-Senj,09,Croatia
+Me?imurje,20,Croatia
+Osijek-Baranja,14,Croatia
+Požega-Slavonia,11,Croatia
+Primorje-Gorski Kotar,08,Croatia
+Sisak-Moslavina,03,Croatia
+Split-Dalmatia,17,Croatia
+Varaždin,05,Croatia
+Virovitica-Podravina,10,Croatia
+Vukovar-Syrmia,16,Croatia
+Zadar,13,Croatia
+Zagreb,01,Croatia
+Šibenik-Knin,15,Croatia
+Artemisa,15,Cuba
+Camagüey,09,Cuba
+Ciego de Ávila,08,Cuba
+Cienfuegos,06,Cuba
+Granma,12,Cuba
+Guantánamo,14,Cuba
+Havana,03,Cuba
+Holguín,11,Cuba
+Isla de la Juventud,99,Cuba
+Las Tunas,10,Cuba
+Matanzas,04,Cuba
+Mayabeque,16,Cuba
+Pinar del Río,01,Cuba
+Sancti Spíritus,07,Cuba
+Santiago de Cuba,13,Cuba
+Villa Clara,05,Cuba
+Famagusta (Ma?usa),04,Cyprus
+Kyrenia (Keryneia),06,Cyprus
+Larnaca (Larnaka),03,Cyprus
+Limassol (Leymasun),02,Cyprus
+Nicosia (Lefko?a),01,Cyprus
+Paphos (Pafos),05,Cyprus
+Benešov,201,Czech Republic
+Beroun,202,Czech Republic
+Blansko,641,Czech Republic
+Brno-m?sto,642,Czech Republic
+Brno-venkov,643,Czech Republic
+Bruntál,801,Czech Republic
+B?eclav,644,Czech Republic
+Cheb,411,Czech Republic
+Chomutov,422,Czech Republic
+Chrudim,531,Czech Republic
+Domažlice,321,Czech Republic
+D??ín,421,Czech Republic
+Frýdek-Místek,802,Czech Republic
+Havlí?k?v Brod,631,Czech Republic
+Hodonín,645,Czech Republic
+Hradec Králové,521,Czech Republic
+Jablonec nad Nisou,512,Czech Republic
+Jeseník,711,Czech Republic
+Jihlava,632,Czech Republic
+Jihomoravský kraj,64,Czech Republic
+Jiho?eský kraj,31,Czech Republic
+Jind?ich?v Hradec,313,Czech Republic
+Ji?ín,522,Czech Republic
+Karlovarský kraj,41,Czech Republic
+Karlovy Vary,412,Czech Republic
+Karviná,803,Czech Republic
+Kladno,203,Czech Republic
+Klatovy,322,Czech Republic
+Kolín,204,Czech Republic
+Kraj Vyso?ina,63,Czech Republic
+Krom??íž,721,Czech Republic
+Královéhradecký kraj,52,Czech Republic
+Kutná Hora,205,Czech Republic
+Liberec,513,Czech Republic
+Liberecký kraj,51,Czech Republic
+Litom??ice,423,Czech Republic
+Louny,424,Czech Republic
+Mladá Boleslav,207,Czech Republic
+Moravskoslezský kraj,80,Czech Republic
+Most,425,Czech Republic
+M?lník,206,Czech Republic
+Nový Ji?ín,804,Czech Republic
+Nymburk,208,Czech Republic
+Náchod,523,Czech Republic
+Olomouc,712,Czech Republic
+Olomoucký kraj,71,Czech Republic
+Opava,805,Czech Republic
+Ostrava-m?sto,806,Czech Republic
+Pardubice,532,Czech Republic
+Pardubický kraj,53,Czech Republic
+Pelh?imov,633,Czech Republic
+Plze?-jih,324,Czech Republic
+Plze?-m?sto,323,Czech Republic
+Plze?-sever,325,Czech Republic
+Plze?ský kraj,32,Czech Republic
+Prachatice,315,Czech Republic
+"Praha, Hlavní m?sto",10,Czech Republic
+Praha-východ,209,Czech Republic
+Praha-západ,20A,Czech Republic
+Prost?jov,713,Czech Republic
+Písek,314,Czech Republic
+P?erov,714,Czech Republic
+P?íbram,20B,Czech Republic
+Rakovník,20C,Czech Republic
+Rokycany,326,Czech Republic
+Rychnov nad Kn?žnou,524,Czech Republic
+Semily,514,Czech Republic
+Sokolov,413,Czech Republic
+Strakonice,316,Czech Republic
+St?edo?eský kraj,20,Czech Republic
+Svitavy,533,Czech Republic
+Tachov,327,Czech Republic
+Teplice,426,Czech Republic
+Trutnov,525,Czech Republic
+Tábor,317,Czech Republic
+T?ebí?,634,Czech Republic
+Uherské Hradišt?,722,Czech Republic
+Vsetín,723,Czech Republic
+Vyškov,646,Czech Republic
+Zlín,724,Czech Republic
+Zlínský kraj,72,Czech Republic
+Znojmo,647,Czech Republic
+Ústecký kraj,42,Czech Republic
+Ústí nad Labem,427,Czech Republic
+Ústí nad Orlicí,534,Czech Republic
+?eská Lípa,511,Czech Republic
+?eské Bud?jovice,311,Czech Republic
+?eský Krumlov,312,Czech Republic
+Šumperk,715,Czech Republic
+Ž?ár nad Sázavou,635,Czech Republic
+Bas-Uélé,BU,Democratic Republic of the Congo
+Haut-Katanga,HK,Democratic Republic of the Congo
+Haut-Lomami,HL,Democratic Republic of the Congo
+Haut-Uélé,HU,Democratic Republic of the Congo
+Ituri,IT,Democratic Republic of the Congo
+Kasaï,KS,Democratic Republic of the Congo
+Kasaï Central,KC,Democratic Republic of the Congo
+Kasaï Oriental,KE,Democratic Republic of the Congo
+Kinshasa,KN,Democratic Republic of the Congo
+Kongo Central,BC,Democratic Republic of the Congo
+Kwango,KG,Democratic Republic of the Congo
+Kwilu,KL,Democratic Republic of the Congo
+Lomami,LO,Democratic Republic of the Congo
+Lualaba,LU,Democratic Republic of the Congo
+Mai-Ndombe,MN,Democratic Republic of the Congo
+Maniema,MA,Democratic Republic of the Congo
+Mongala,MO,Democratic Republic of the Congo
+Nord-Kivu,NK,Democratic Republic of the Congo
+Nord-Ubangi,NU,Democratic Republic of the Congo
+Sankuru,SA,Democratic Republic of the Congo
+Sud-Kivu,SK,Democratic Republic of the Congo
+Sud-Ubangi,SU,Democratic Republic of the Congo
+Tanganyika,TA,Democratic Republic of the Congo
+Tshopo,TO,Democratic Republic of the Congo
+Tshuapa,TU,Democratic Republic of the Congo
+Équateur,EQ,Democratic Republic of the Congo
+Central Denmark,82,Denmark
+Denmark,84,Denmark
+North Denmark,81,Denmark
+Southern Denmark,83,Denmark
+Zealand,85,Denmark
+Ali Sabieh,AS,Djibouti
+Arta,AR,Djibouti
+Dikhil,DI,Djibouti
+Djibouti,DJ,Djibouti
+Obock,OB,Djibouti
+Tadjourah,TA,Djibouti
+Saint Andrew,02,Dominica
+Saint David,03,Dominica
+Saint George,04,Dominica
+Saint John,05,Dominica
+Saint Joseph,06,Dominica
+Saint Luke,07,Dominica
+Saint Mark,08,Dominica
+Saint Patrick,09,Dominica
+Saint Paul,10,Dominica
+Saint Peter,11,Dominica
+Azua,02,Dominican Republic
+Baoruco,03,Dominican Republic
+Barahona,04,Dominican Republic
+Cibao Nordeste,33,Dominican Republic
+Cibao Noroeste,34,Dominican Republic
+Cibao Norte,35,Dominican Republic
+Cibao Sur,36,Dominican Republic
+Dajabón,05,Dominican Republic
+Distrito Nacional,01,Dominican Republic
+Duarte,06,Dominican Republic
+El Seibo,08,Dominican Republic
+El Valle,37,Dominican Republic
+Elías Piña,07,Dominican Republic
+Enriquillo,38,Dominican Republic
+Espaillat,09,Dominican Republic
+Hato Mayor,30,Dominican Republic
+Hermanas Mirabal,19,Dominican Republic
+Higuamo,39,Dominican Republic
+Independencia,10,Dominican Republic
+La Altagracia,11,Dominican Republic
+La Romana,12,Dominican Republic
+La Vega,13,Dominican Republic
+María Trinidad Sánchez,14,Dominican Republic
+Monseñor Nouel,28,Dominican Republic
+Monte Cristi,15,Dominican Republic
+Monte Plata,29,Dominican Republic
+Ozama,40,Dominican Republic
+Pedernales,16,Dominican Republic
+Peravia,17,Dominican Republic
+Puerto Plata,18,Dominican Republic
+Samaná,20,Dominican Republic
+San Cristóbal,21,Dominican Republic
+San José de Ocoa,31,Dominican Republic
+San Juan,22,Dominican Republic
+San Pedro de Macorís,23,Dominican Republic
+Santiago,25,Dominican Republic
+Santiago Rodríguez,26,Dominican Republic
+Santo Domingo,32,Dominican Republic
+Sánchez Ramírez,24,Dominican Republic
+Valdesia,41,Dominican Republic
+Valverde,27,Dominican Republic
+Yuma,42,Dominican Republic
+Azuay,A,Ecuador
+Bolívar,B,Ecuador
+Carchi,C,Ecuador
+Cañar,F,Ecuador
+Chimborazo,H,Ecuador
+Cotopaxi,X,Ecuador
+El Oro,O,Ecuador
+Esmeraldas,E,Ecuador
+Galápagos,W,Ecuador
+Guayas,G,Ecuador
+Imbabura,I,Ecuador
+Loja,L,Ecuador
+Los Ríos,R,Ecuador
+Manabí,M,Ecuador
+Morona-Santiago,S,Ecuador
+Napo,N,Ecuador
+Orellana,D,Ecuador
+Pastaza,Y,Ecuador
+Pichincha,P,Ecuador
+Santa Elena,SE,Ecuador
+Santo Domingo de los Tsáchilas,SD,Ecuador
+Sucumbíos,U,Ecuador
+Tungurahua,T,Ecuador
+Zamora Chinchipe,Z,Ecuador
+Alexandria,ALX,Egypt
+Aswan,ASN,Egypt
+Asyut,AST,Egypt
+Beheira,BH,Egypt
+Beni Suef,BNS,Egypt
+Cairo,C,Egypt
+Dakahlia,DK,Egypt
+Damietta,DT,Egypt
+Faiyum,FYM,Egypt
+Gharbia,GH,Egypt
+Giza,GZ,Egypt
+Ismailia,IS,Egypt
+Kafr El-Sheikh,KFS,Egypt
+Luxor,LX,Egypt
+Matrouh,MT,Egypt
+Minya,MN,Egypt
+Monufia,MNF,Egypt
+New Valley,WAD,Egypt
+North Sinai,SIN,Egypt
+Port Said,PTS,Egypt
+Qalyubia,KB,Egypt
+Qena,KN,Egypt
+Red Sea,BA,Egypt
+Sharqia,SHR,Egypt
+Sohag,SHG,Egypt
+South Sinai,JS,Egypt
+Suez,SUZ,Egypt
+Ahuachapán,AH,El Salvador
+Cabañas,CA,El Salvador
+Chalatenango,CH,El Salvador
+Cuscatlán,CU,El Salvador
+La Libertad,LI,El Salvador
+La Paz,PA,El Salvador
+La Unión ,UN,El Salvador
+Morazán,MO,El Salvador
+San Miguel,SM,El Salvador
+San Salvador,SS,El Salvador
+San Vicente,SV,El Salvador
+Santa Ana,SA,El Salvador
+Sonsonate,SO,El Salvador
+Usulután,US,El Salvador
+Annobón,AN,Equatorial Guinea
+Bioko Norte,BN,Equatorial Guinea
+Bioko Sur,BS,Equatorial Guinea
+Centro Sur,CS,Equatorial Guinea
+Djibloho,DJ,Equatorial Guinea
+Insular,I,Equatorial Guinea
+Kié-Ntem,KN,Equatorial Guinea
+Litoral,LI,Equatorial Guinea
+Río Muni,C,Equatorial Guinea
+Wele-Nzas,WN,Equatorial Guinea
+Anseba,AN,Eritrea
+Debub,DU,Eritrea
+Gash-Barka,GB,Eritrea
+Maekel,MA,Eritrea
+Northern Red Sea,SK,Eritrea
+Southern Red Sea,DK,Eritrea
+Alutaguse,130,Estonia
+Anija,141,Estonia
+Antsla,142,Estonia
+Elva,171,Estonia
+Haapsalu,184,Estonia
+Haljala,191,Estonia
+Harju,37,Estonia
+Harku,198,Estonia
+Hiiu,39,Estonia
+Hiiumaa,205,Estonia
+Häädemeeste,214,Estonia
+Ida-Viru,45,Estonia
+Joelähtme,245,Estonia
+Järva,52,Estonia
+Järva,255,Estonia
+Jõgeva,50,Estonia
+Jõgeva,247,Estonia
+Jõhvi,251,Estonia
+Kadrina,272,Estonia
+Kambja,283,Estonia
+Kanepi,284,Estonia
+Kastre,291,Estonia
+Kehtna,293,Estonia
+Keila,296,Estonia
+Kihnu,303,Estonia
+Kiili,305,Estonia
+Kohila,317,Estonia
+Kohtla-Järve,321,Estonia
+Kose,338,Estonia
+Kuusalu,353,Estonia
+Loksa,424,Estonia
+Luunja,432,Estonia
+Lääne,56,Estonia
+Lääne-Harju,430,Estonia
+Lääne-Nigula,441,Estonia
+Lääne-Viru,60,Estonia
+Lääneranna,431,Estonia
+Lüganuse,442,Estonia
+Maardu,446,Estonia
+Muhu,478,Estonia
+Mulgi,480,Estonia
+Mustvee,486,Estonia
+Märjamaa,503,Estonia
+Narva,511,Estonia
+Narva-Jõesuu,514,Estonia
+Noo,528,Estonia
+Otepää,557,Estonia
+Paide,567,Estonia
+Peipsiääre,586,Estonia
+Poltsamaa,618,Estonia
+Pärnu,68,Estonia
+Pärnu,624,Estonia
+Põhja-Pärnu,638,Estonia
+Põhja-Sakala,615,Estonia
+Põlva,622,Estonia
+Põlva,64,Estonia
+Raasiku,651,Estonia
+Rae,653,Estonia
+Rakvere,663,Estonia
+Rakvere,661,Estonia
+Rapla,668,Estonia
+Rapla,71,Estonia
+Ruhnu,689,Estonia
+Räpina,708,Estonia
+Rõuge,698,Estonia
+Saarde,712,Estonia
+Saare,74,Estonia
+Saaremaa,714,Estonia
+Saku,719,Estonia
+Saue,726,Estonia
+Setomaa,732,Estonia
+Sillamäe,735,Estonia
+Tallinn,784,Estonia
+Tapa,792,Estonia
+Tartu,793,Estonia
+Tartu,79,Estonia
+Tartu,796,Estonia
+Toila,803,Estonia
+Tori,809,Estonia
+Tõrva,824,Estonia
+Türi,834,Estonia
+Valga,855,Estonia
+Valga,81,Estonia
+Viimsi,890,Estonia
+Viljandi,897,Estonia
+Viljandi,84,Estonia
+Viljandi,899,Estonia
+Vinni,901,Estonia
+Viru-Nigula,903,Estonia
+Vormsi,907,Estonia
+Väike-Maarja,928,Estonia
+Võru,917,Estonia
+Võru,87,Estonia
+Võru,919,Estonia
+Hhohho,HH,Eswatini
+Lubombo,LU,Eswatini
+Manzini,MA,Eswatini
+Shiselweni,SH,Eswatini
+Addis Ababa,AA,Ethiopia
+Afar,AF,Ethiopia
+Amhara,AM,Ethiopia
+Benishangul-Gumuz,BE,Ethiopia
+Dire Dawa,DD,Ethiopia
+Gambela,GA,Ethiopia
+Harari,HA,Ethiopia
+Oromia,OR,Ethiopia
+Sidama,SI,Ethiopia
+Somali,SO,Ethiopia
+"Southern Nations, Nationalities, and Peoples",SN,Ethiopia
+Southwest Ethiopia Peoples,SW,Ethiopia
+Tigray,TI,Ethiopia
+Eysturoy,EY,Faroe Islands
+Northern Isles,NO,Faroe Islands
+Sandoy,SA,Faroe Islands
+Streymoy,ST,Faroe Islands
+Suðuroy,SU,Faroe Islands
+Vágar,VA,Faroe Islands
+Ba,01,Fiji Islands
+Bua,02,Fiji Islands
+Cakaudrove,03,Fiji Islands
+Central,C,Fiji Islands
+Eastern,E,Fiji Islands
+Kadavu,04,Fiji Islands
+Lau,05,Fiji Islands
+Lomaiviti,06,Fiji Islands
+Macuata,07,Fiji Islands
+Nadroga-Navosa,08,Fiji Islands
+Naitasiri,09,Fiji Islands
+Namosi,10,Fiji Islands
+Northern,N,Fiji Islands
+Ra,11,Fiji Islands
+Rewa,12,Fiji Islands
+Rotuma,R,Fiji Islands
+Serua,13,Fiji Islands
+Tailevu,14,Fiji Islands
+Western,W,Fiji Islands
+Central Finland,08,Finland
+Central Ostrobothnia,07,Finland
+Finland Proper,19,Finland
+Kainuu,05,Finland
+Kymenlaakso,09,Finland
+Lapland,10,Finland
+North Karelia,13,Finland
+Northern Ostrobothnia,14,Finland
+Northern Savonia,15,Finland
+Ostrobothnia,12,Finland
+Pirkanmaa,11,Finland
+Päijänne Tavastia,16,Finland
+Satakunta,17,Finland
+South Karelia,02,Finland
+Southern Ostrobothnia,03,Finland
+Southern Savonia,04,Finland
+Tavastia Proper,06,Finland
+Uusimaa,18,Finland
+Ain,01,France
+Aisne,02,France
+Allier,03,France
+Alpes-Maritimes,06,France
+Alpes-de-Haute-Provence,04,France
+Alsace,6AE,France
+Ardennes,08,France
+Ardèche,07,France
+Ariège,09,France
+Aube,10,France
+Aude,11,France
+Auvergne-Rhône-Alpes,ARA,France
+Aveyron,12,France
+Bas-Rhin,67,France
+Bouches-du-Rhône,13,France
+Bourgogne-Franche-Comté,BFC,France
+Bretagne,BRE,France
+Calvados,14,France
+Cantal,15,France
+Centre-Val de Loire,CVL,France
+Charente,16,France
+Charente-Maritime,17,France
+Cher,18,France
+Clipperton,CP,France
+Corrèze,19,France
+Corse,20R,France
+Corse-du-Sud,2A,France
+Creuse,23,France
+Côte-d'Or,21,France
+Côtes-d'Armor,22,France
+Deux-Sèvres,79,France
+Dordogne,24,France
+Doubs,25,France
+Drôme,26,France
+Essonne,91,France
+Eure,27,France
+Eure-et-Loir,28,France
+Finistère,29,France
+French Guiana,973,France
+French Polynesia,PF,France
+French Southern and Antarctic Lands,TF,France
+Gard,30,France
+Gers,32,France
+Gironde,33,France
+Grand-Est,GES,France
+Guadeloupe,971,France
+Haut-Rhin,68,France
+Haute-Corse,2B,France
+Haute-Garonne,31,France
+Haute-Loire,43,France
+Haute-Marne,52,France
+Haute-Savoie,74,France
+Haute-Saône,70,France
+Haute-Vienne,87,France
+Hautes-Alpes,05,France
+Hautes-Pyrénées,65,France
+Hauts-de-France,HDF,France
+Hauts-de-Seine,92,France
+Hérault,34,France
+Ille-et-Vilaine,35,France
+Indre,36,France
+Indre-et-Loire,37,France
+Isère,38,France
+Jura,39,France
+La Réunion,974,France
+Landes,40,France
+Loir-et-Cher,41,France
+Loire,42,France
+Loire-Atlantique,44,France
+Loiret,45,France
+Lot,46,France
+Lot-et-Garonne,47,France
+Lozère,48,France
+Maine-et-Loire,49,France
+Manche,50,France
+Marne,51,France
+Martinique,972,France
+Mayenne,53,France
+Mayotte,976,France
+Meurthe-et-Moselle,54,France
+Meuse,55,France
+Morbihan,56,France
+Moselle,57,France
+Métropole de Lyon,69M,France
+Nièvre,58,France
+Nord,59,France
+Normandie,NOR,France
+Nouvelle-Aquitaine,NAQ,France
+Nouvelle-Calédonie,NC,France
+Occitanie,OCC,France
+Oise,60,France
+Orne,61,France
+Paris,75C,France
+Pas-de-Calais,62,France
+Pays-de-la-Loire,PDL,France
+Provence-Alpes-Côte-d’Azur,PAC,France
+Puy-de-Dôme,63,France
+Pyrénées-Atlantiques,64,France
+Pyrénées-Orientales,66,France
+Rhône,69,France
+Saint Pierre and Miquelon,PM,France
+Saint-Barthélemy,BL,France
+Saint-Martin,MF,France
+Sarthe,72,France
+Savoie,73,France
+Saône-et-Loire,71,France
+Seine-Maritime,76,France
+Seine-Saint-Denis,93,France
+Seine-et-Marne,77,France
+Somme,80,France
+Tarn,81,France
+Tarn-et-Garonne,82,France
+Territoire de Belfort,90,France
+Val-d'Oise,95,France
+Val-de-Marne,94,France
+Var,83,France
+Vaucluse,84,France
+Vendée,85,France
+Vienne,86,France
+Vosges,88,France
+Wallis and Futuna,WF,France
+Yonne,89,France
+Yvelines,78,France
+Île-de-France,IDF,France
+Guyane,01,French Guiana
+Austral Islands,01,French Polynesia
+Leeward Islands,02,French Polynesia
+Marquesas Islands,03,French Polynesia
+Tuamotu-Gambier,04,French Polynesia
+Windward Islands,05,French Polynesia
+Adélie Land,01,French Southern Territories
+Crozet Islands,02,French Southern Territories
+Kerguelen Islands,03,French Southern Territories
+Saint-Paul and Amsterdam Islands,04,French Southern Territories
+Scattered Islands,05,French Southern Territories
+Estuaire,1,Gabon
+Haut-Ogooué,2,Gabon
+Moyen-Ogooué,3,Gabon
+Ngounié,4,Gabon
+Nyanga,5,Gabon
+Ogooué-Ivindo,6,Gabon
+Ogooué-Lolo,7,Gabon
+Ogooué-Maritime,8,Gabon
+Woleu-Ntem,9,Gabon
+Abkhazia,AB,Georgia
+Adjara,AJ,Georgia
+Guria,GU,Georgia
+Imereti,IM,Georgia
+Kakheti,KA,Georgia
+Kvemo Kartli,KK,Georgia
+Mtskheta-Mtianeti,MM,Georgia
+Racha-Lechkhumi and Kvemo Svaneti,RL,Georgia
+Samegrelo-Zemo Svaneti,SZ,Georgia
+Samtskhe-Javakheti,SJ,Georgia
+Shida Kartli,SK,Georgia
+Tbilisi,TB,Georgia
+Baden-Württemberg,BW,Germany
+Bavaria,BY,Germany
+Berlin,BE,Germany
+Brandenburg,BB,Germany
+Bremen,HB,Germany
+Hamburg,HH,Germany
+Hessen,HE,Germany
+Lower Saxony,NI,Germany
+Mecklenburg-Vorpommern,MV,Germany
+North Rhine-Westphalia,NW,Germany
+Rhineland-Palatinate,RP,Germany
+Saarland,SL,Germany
+Saxony,SN,Germany
+Saxony-Anhalt,ST,Germany
+Schleswig-Holstein,SH,Germany
+Thuringia,TH,Germany
+Ahafo,AF,Ghana
+Ashanti,AH,Ghana
+Bono,BO,Ghana
+Bono East,BE,Ghana
+Central,CP,Ghana
+Eastern,EP,Ghana
+Greater Accra,AA,Ghana
+North East,NE,Ghana
+Northern,NP,Ghana
+Oti,OT,Ghana
+Savannah,SV,Ghana
+Upper East,UE,Ghana
+Upper West,UW,Ghana
+Volta,TV,Ghana
+Western,WP,Ghana
+Western North,WN,Ghana
+Achaea,13,Greece
+Attica,I,Greece
+Central Greece,H,Greece
+Central Macedonia,B,Greece
+Crete,M,Greece
+East Attica,A2,Greece
+East Macedonia and Thrace,A,Greece
+Epirus,D,Greece
+Ionian Islands,F,Greece
+North Aegean,K,Greece
+Peloponnese,J,Greece
+South Aegean,L,Greece
+Thessaly,E,Greece
+West Greece,G,Greece
+West Macedonia,C,Greece
+Avannaata,AV,Greenland
+Kujalleq,KU,Greenland
+Qeqertalik,QT,Greenland
+Qeqqata,QE,Greenland
+Sermersooq,SM,Greenland
+Carriacou,10,Grenada
+Saint Andrew,01,Grenada
+Saint David,02,Grenada
+Saint George,03,Grenada
+Saint John,04,Grenada
+Saint Mark,05,Grenada
+Saint Patrick,06,Grenada
+Basse-Terre,01,Guadeloupe
+Pointe-à-Pitre,02,Guadeloupe
+Agana Heights,01,Guam
+Asan-Maina,02,Guam
+Barrigada,03,Guam
+Chalan Pago-Ordot,04,Guam
+Dededo,05,Guam
+Hagåtña,12,Guam
+Hågat,06,Guam
+Inarajan (Inalåhan),08,Guam
+Mangilao,10,Guam
+Merizo (Malesso),09,Guam
+Mongmong-Toto-Maite,11,Guam
+Piti,13,Guam
+Santa Rita (Sånta Rita-Sumai),14,Guam
+Sinajana,15,Guam
+Talofofo (Talo'fo'fo),16,Guam
+Tamuning,17,Guam
+Umatac (Humåtak),07,Guam
+Yigo,18,Guam
+Yona,19,Guam
+Alta Verapaz ,16,Guatemala
+Baja Verapaz ,15,Guatemala
+Chimaltenango ,04,Guatemala
+Chiquimula ,20,Guatemala
+El Progreso ,02,Guatemala
+Escuintla ,05,Guatemala
+Guatemala ,01,Guatemala
+Huehuetenango ,13,Guatemala
+Izabal ,18,Guatemala
+Jalapa ,21,Guatemala
+Jutiapa ,22,Guatemala
+Petén ,17,Guatemala
+Quetzaltenango ,09,Guatemala
+Quiché ,14,Guatemala
+Retalhuleu ,11,Guatemala
+Sacatepéquez ,03,Guatemala
+San Marcos ,12,Guatemala
+Santa Rosa ,06,Guatemala
+Sololá ,07,Guatemala
+Suchitepéquez ,10,Guatemala
+Totonicapán ,08,Guatemala
+Zacapa,19,Guatemala
+Alderney,04,Guernsey
+Castel,01,Guernsey
+Forest,02,Guernsey
+Sark,07,Guernsey
+St Andrew,03,Guernsey
+St Martin,05,Guernsey
+St Peter Port,06,Guernsey
+St Pierre du Bois,08,Guernsey
+St Sampson,09,Guernsey
+St Saviour,10,Guernsey
+Torteval,11,Guernsey
+Vale,12,Guernsey
+Beyla,BE,Guinea
+Boffa,BF,Guinea
+Boké,B,Guinea
+Boké,BK,Guinea
+Conakry,C,Guinea
+Coyah,CO,Guinea
+Dabola,DB,Guinea
+Dalaba,DL,Guinea
+Dinguiraye,DI,Guinea
+Dubréka,DU,Guinea
+Faranah,F,Guinea
+Faranah,FA,Guinea
+Forécariah,FO,Guinea
+Fria,FR,Guinea
+Gaoual,GA,Guinea
+Guéckédou,GU,Guinea
+Kankan,KA,Guinea
+Kankan,K,Guinea
+Kindia,D,Guinea
+Kindia,KD,Guinea
+Kissidougou,KS,Guinea
+Koubia,KB,Guinea
+Koundara,KN,Guinea
+Kouroussa,KO,Guinea
+Kérouané,KE,Guinea
+Labé,LA,Guinea
+Labé,L,Guinea
+Lola,LO,Guinea
+Lélouma,LE,Guinea
+Macenta,MC,Guinea
+Mali,ML,Guinea
+Mamou,M,Guinea
+Mamou,MM,Guinea
+Mandiana,MD,Guinea
+Nzérékoré,N,Guinea
+Nzérékoré,NZ,Guinea
+Pita,PI,Guinea
+Siguiri,SI,Guinea
+Tougué,TO,Guinea
+Télimélé,TE,Guinea
+Yomou,YO,Guinea
+Bafatá,BA,Guinea-Bissau
+Biombo,BM,Guinea-Bissau
+Bissau,BS,Guinea-Bissau
+Bolama,BL,Guinea-Bissau
+Cacheu,CA,Guinea-Bissau
+Gabú,GA,Guinea-Bissau
+Leste,L,Guinea-Bissau
+Norte,N,Guinea-Bissau
+Oio,OI,Guinea-Bissau
+Quinara,QU,Guinea-Bissau
+Sul,S,Guinea-Bissau
+Tombali,TO,Guinea-Bissau
+Barima-Waini,BA,Guyana
+Cuyuni-Mazaruni,CU,Guyana
+Demerara-Mahaica,DE,Guyana
+East Berbice-Corentyne,EB,Guyana
+Essequibo Islands-West Demerara,ES,Guyana
+Mahaica-Berbice,MA,Guyana
+Pomeroon-Supenaam,PM,Guyana
+Potaro-Siparuni,PT,Guyana
+Upper Demerara-Berbice,UD,Guyana
+Upper Takutu-Upper Essequibo,UT,Guyana
+Artibonite,AR,Haiti
+Centre,CE,Haiti
+Grand'Anse,GA,Haiti
+Nippes,NI,Haiti
+Nord,ND,Haiti
+Nord-Est,NE,Haiti
+Nord-Ouest,NO,Haiti
+Ouest,OU,Haiti
+Sud,SD,Haiti
+Sud-Est,SE,Haiti
+Atlántida,AT,Honduras
+Bay Islands,IB,Honduras
+Choluteca,CH,Honduras
+Colón,CL,Honduras
+Comayagua,CM,Honduras
+Copán,CP,Honduras
+Cortés,CR,Honduras
+El Paraíso,EP,Honduras
+Francisco Morazán,FM,Honduras
+Gracias a Dios,GD,Honduras
+Intibucá,IN,Honduras
+La Paz,LP,Honduras
+Lempira,LE,Honduras
+Ocotepeque,OC,Honduras
+Olancho,OL,Honduras
+Santa Bárbara,SB,Honduras
+Valle,VA,Honduras
+Yoro,YO,Honduras
+Central and Western,HCW,Hong Kong S.A.R.
+Eastern,HEA,Hong Kong S.A.R.
+Islands,NIS,Hong Kong S.A.R.
+Kowloon City,KKC,Hong Kong S.A.R.
+Kwai Tsing,NKT,Hong Kong S.A.R.
+Kwun Tong,KKT,Hong Kong S.A.R.
+North,NNO,Hong Kong S.A.R.
+Sai Kung,NSK,Hong Kong S.A.R.
+Sha Tin,NST,Hong Kong S.A.R.
+Sham Shui Po,KSS,Hong Kong S.A.R.
+Southern,HSO,Hong Kong S.A.R.
+Tai Po,NTP,Hong Kong S.A.R.
+Tsuen Wan,NTW,Hong Kong S.A.R.
+Tuen Mun,NTM,Hong Kong S.A.R.
+Wan Chai,HWC,Hong Kong S.A.R.
+Wong Tai Sin,KWT,Hong Kong S.A.R.
+Yau Tsim Mong,KYT,Hong Kong S.A.R.
+Yuen Long,NYL,Hong Kong S.A.R.
+Baranya,BA,Hungary
+Borsod-Abaúj-Zemplén,BZ,Hungary
+Budapest,BU,Hungary
+Bács-Kiskun,BK,Hungary
+Békés,BE,Hungary
+Békéscsaba,BC,Hungary
+Csongrád County,CS,Hungary
+Debrecen,DE,Hungary
+Dunaújváros,DU,Hungary
+Eger,EG,Hungary
+Fejér County,FE,Hungary
+Gy?r,GY,Hungary
+Gy?r-Moson-Sopron County,GS,Hungary
+Hajdú-Bihar County,HB,Hungary
+Heves County,HE,Hungary
+Hódmez?vásárhely,HV,Hungary
+Jász-Nagykun-Szolnok County,JN,Hungary
+Kaposvár,KV,Hungary
+Kecskemét,KM,Hungary
+Komárom-Esztergom,KE,Hungary
+Miskolc,MI,Hungary
+Nagykanizsa,NK,Hungary
+Nyíregyháza,NY,Hungary
+Nógrád County,NO,Hungary
+Pest County,PE,Hungary
+Pécs,PS,Hungary
+Salgótarján,ST,Hungary
+Somogy County,SO,Hungary
+Sopron,SN,Hungary
+Szabolcs-Szatmár-Bereg County,SZ,Hungary
+Szeged,SD,Hungary
+Szekszárd,SS,Hungary
+Szolnok,SK,Hungary
+Szombathely,SH,Hungary
+Székesfehérvár,SF,Hungary
+Tatabánya,TB,Hungary
+Tolna County,TO,Hungary
+Vas County,VA,Hungary
+Veszprém,VM,Hungary
+Veszprém County,VE,Hungary
+Zala County,ZA,Hungary
+Zalaegerszeg,ZE,Hungary
+Érd,ER,Hungary
+Akranes,AKN,Iceland
+Akureyri,AKU,Iceland
+Bláskógabyggð,BLA,Iceland
+Bolungarvík,BOL,Iceland
+Borgarbyggð,BOG,Iceland
+Capital,1,Iceland
+Dalabyggð,DAB,Iceland
+Dalvíkurbyggð,DAV,Iceland
+Eastern,7,Iceland
+Eyja- og Miklaholtshreppur,EOM,Iceland
+Eyjafjarðarsveit,EYF,Iceland
+Fjallabyggð,FJL,Iceland
+Fjarðabyggð,FJD,Iceland
+Fljótsdalshreppur,FLR,Iceland
+Flóahreppur,FLA,Iceland
+Garðabær,GAR,Iceland
+Grindavík,GRN,Iceland
+Grundarfjörður,GRU,Iceland
+Grímsnes- og Grafningshreppur,GOG,Iceland
+Grýtubakkahreppur,GRY,Iceland
+Hafnarfjörður,HAF,Iceland
+Hornafjörður,SHF,Iceland
+Hrunamannahreppur,HRU,Iceland
+Hvalfjarðarsveit,HVA,Iceland
+Hveragerði,HVE,Iceland
+Hörðarsveit,HRG,Iceland
+Húnabyggð,HUG,Iceland
+Húnaþing vestra,HUV,Iceland
+Kaldrananeshreppur,KAL,Iceland
+Kjósarhreppur,KJO,Iceland
+Kópavogur,KOP,Iceland
+Langanesbyggð,LAN,Iceland
+Mosfellsbær,MOS,Iceland
+Múlaþing,MUL,Iceland
+Mýrdalshreppur,MYR,Iceland
+Northeastern,6,Iceland
+Northwestern,5,Iceland
+Norðurþing,NOR,Iceland
+Rangárþing eystra,RGE,Iceland
+Rangárþing ytra,RGY,Iceland
+Reykhólahreppur,RHH,Iceland
+Reykjanesbær,RKN,Iceland
+Reykjavík,RKV,Iceland
+Seltjarnarnes,SEL,Iceland
+Skaftárhreppur,SKF,Iceland
+Skagabyggð,SKG,Iceland
+Skagafjörður,SKR,Iceland
+Skagaströnd,SSS,Iceland
+Skeiða- og Gnúpverjahreppur,SOG,Iceland
+Skorradalshreppur,SKO,Iceland
+Snæfellsbær,SNF,Iceland
+Southern,8,Iceland
+Southern Peninsula,2,Iceland
+Strandabyggð,STR,Iceland
+Stykkishólmur,STY,Iceland
+Suðurnesjabær,SDN,Iceland
+Svalbardsstrandarhreppur,SBT,Iceland
+Súðavík,SDV,Iceland
+Tjörneshreppur,TJO,Iceland
+Tálknafjarðarhreppur,TAL,Iceland
+Vestmannaeyjar,VEM,Iceland
+Vesturbyggð,VER,Iceland
+Vogar,SVG,Iceland
+Vopnafjarðarhreppur,VOP,Iceland
+Western,3,Iceland
+Westfjords,4,Iceland
+Árborg,SFA,Iceland
+Árneshreppur,ARN,Iceland
+Ásahreppur,ASA,Iceland
+Ísafjörður,ISA,Iceland
+Ölfus,SOL,Iceland
+Þingeyjarsveit,THG,Iceland
+Andaman and Nicobar Islands,AN,India
+Andhra Pradesh,AP,India
+Arunachal Pradesh,AR,India
+Assam,AS,India
+Bihar,BR,India
+Chandigarh,CH,India
+Chhattisgarh,CT,India
+Dadra and Nagar Haveli and Daman and Diu,DH,India
+Delhi,DL,India
+Goa,GA,India
+Gujarat,GJ,India
+Haryana,HR,India
+Himachal Pradesh,HP,India
+Jammu and Kashmir,JK,India
+Jharkhand,JH,India
+Karnataka,KA,India
+Kerala,KL,India
+Ladakh,LA,India
+Lakshadweep,LD,India
+Madhya Pradesh,MP,India
+Maharashtra,MH,India
+Manipur,MN,India
+Meghalaya,ML,India
+Mizoram,MZ,India
+Nagaland,NL,India
+Odisha,OR,India
+Puducherry,PY,India
+Punjab,PB,India
+Rajasthan,RJ,India
+Sikkim,SK,India
+Tamil Nadu,TN,India
+Telangana,TG,India
+Tripura,TR,India
+Uttar Pradesh,UP,India
+Uttarakhand,UK,India
+West Bengal,WB,India
+Aceh,AC,Indonesia
+Bali,BA,Indonesia
+Banten,BT,Indonesia
+Bengkulu,BE,Indonesia
+DI Yogyakarta,YO,Indonesia
+DKI Jakarta,JK,Indonesia
+Gorontalo,GO,Indonesia
+Jambi,JA,Indonesia
+Jawa,JW,Indonesia
+Jawa Barat,JB,Indonesia
+Jawa Tengah,JT,Indonesia
+Jawa Timur,JI,Indonesia
+Kalimantan,KA,Indonesia
+Kalimantan Barat,KB,Indonesia
+Kalimantan Selatan,KS,Indonesia
+Kalimantan Tengah,KT,Indonesia
+Kalimantan Timur,KI,Indonesia
+Kalimantan Utara,KU,Indonesia
+Kepulauan Bangka Belitung,BB,Indonesia
+Kepulauan Riau,KR,Indonesia
+Lampung,LA,Indonesia
+Maluku,ML,Indonesia
+Maluku,MA,Indonesia
+Maluku Utara,MU,Indonesia
+Nusa Tenggara,NU,Indonesia
+Nusa Tenggara Barat,NB,Indonesia
+Nusa Tenggara Timur,NT,Indonesia
+Papua,PA,Indonesia
+Papua,PP,Indonesia
+Papua Barat,PB,Indonesia
+Papua Barat Daya,PD,Indonesia
+Papua Pegunungan,PE,Indonesia
+Papua Selatan,PS,Indonesia
+Papua Tengah,PT,Indonesia
+Riau,RI,Indonesia
+Sulawesi,SL,Indonesia
+Sulawesi Barat,SR,Indonesia
+Sulawesi Selatan,SN,Indonesia
+Sulawesi Tengah,ST,Indonesia
+Sulawesi Tenggara,SG,Indonesia
+Sulawesi Utara,SA,Indonesia
+Sumatera,SM,Indonesia
+Sumatera Barat,SB,Indonesia
+Sumatera Selatan,SS,Indonesia
+Sumatera Utara,SU,Indonesia
+Alborz,30,Iran
+Ardabil,24,Iran
+Bushehr,18,Iran
+Chaharmahal and Bakhtiari,14,Iran
+East Azerbaijan,03,Iran
+Fars,07,Iran
+Gilan,01,Iran
+Golestan,27,Iran
+Hamadan,13,Iran
+Hormozgan,22,Iran
+Ilam,16,Iran
+Isfahan,10,Iran
+Kerman,08,Iran
+Kermanshah,05,Iran
+Khuzestan,06,Iran
+Kohgiluyeh and Boyer-Ahmad,17,Iran
+Kurdistan,12,Iran
+Lorestan,15,Iran
+Markazi,00,Iran
+Mazandaran,02,Iran
+North Khorasan,28,Iran
+Qazvin,26,Iran
+Qom,25,Iran
+Razavi Khorasan,09,Iran
+Semnan,20,Iran
+Sistan and Baluchestan,11,Iran
+South Khorasan,29,Iran
+Tehran,23,Iran
+West Azarbaijan,04,Iran
+Yazd,21,Iran
+Zanjan,19,Iran
+Al Anbar,AN,Iraq
+Al Muthanna,MU,Iraq
+Al-Q?disiyyah,QA,Iraq
+Babylon,BB,Iraq
+Baghdad,BG,Iraq
+Basra,BA,Iraq
+Dhi Qar,DQ,Iraq
+Diyala,DI,Iraq
+Dohuk,DA,Iraq
+Erbil,AR,Iraq
+Iqlim Kurdistan,KR,Iraq
+Karbala,KA,Iraq
+Kirkuk,KI,Iraq
+Maysan,MA,Iraq
+Najaf,NA,Iraq
+Nineveh,NI,Iraq
+Saladin,SD,Iraq
+Sulaymaniyah,SU,Iraq
+Wasit,WA,Iraq
+Carlow,CW,Ireland
+Cavan,CN,Ireland
+Clare,CE,Ireland
+Connacht,C,Ireland
+Cork,CO,Ireland
+Donegal,DL,Ireland
+Dublin,D,Ireland
+Galway,G,Ireland
+Kerry,KY,Ireland
+Kildare,KE,Ireland
+Kilkenny,KK,Ireland
+Laois,LS,Ireland
+Leinster,L,Ireland
+Leitrim,LM,Ireland
+Limerick,LK,Ireland
+Longford,LD,Ireland
+Louth,LH,Ireland
+Mayo,MO,Ireland
+Meath,MH,Ireland
+Monaghan,MN,Ireland
+Munster,M,Ireland
+Offaly,OY,Ireland
+Roscommon,RN,Ireland
+Sligo,SO,Ireland
+Tipperary,TA,Ireland
+Ulster,U,Ireland
+Waterford,WD,Ireland
+Westmeath,WH,Ireland
+Wexford,WX,Ireland
+Wicklow,WW,Ireland
+Central,M,Israel
+Haifa,HA,Israel
+Jerusalem,JM,Israel
+Northern,Z,Israel
+Southern,D,Israel
+Tel Aviv,TA,Israel
+Abruzzo,65,Italy
+Agrigento,AG,Italy
+Alessandria,AL,Italy
+Ancona,AN,Italy
+Aosta Valley,23,Italy
+Apulia,75,Italy
+Arezzo,AR,Italy
+Ascoli Piceno,AP,Italy
+Asti,AT,Italy
+Avellino,AV,Italy
+Bari,BA,Italy
+Barletta-Andria-Trani,BT,Italy
+Basilicata,77,Italy
+Belluno,BL,Italy
+Benevento,BN,Italy
+Bergamo,BG,Italy
+Biella,BI,Italy
+Bologna,BO,Italy
+Brescia,BS,Italy
+Brindisi,BR,Italy
+Cagliari,CA,Italy
+Calabria,78,Italy
+Caltanissetta,CL,Italy
+Campania,72,Italy
+Campobasso,CB,Italy
+Caserta,CE,Italy
+Catania,CT,Italy
+Catanzaro,CZ,Italy
+Chieti,CH,Italy
+Como,CO,Italy
+Cosenza,CS,Italy
+Cremona,CR,Italy
+Crotone,KR,Italy
+Cuneo,CN,Italy
+Emilia-Romagna,45,Italy
+Enna,EN,Italy
+Fermo,FM,Italy
+Ferrara,FE,Italy
+Florence,FI,Italy
+Foggia,FG,Italy
+Forlì-Cesena,FC,Italy
+Friuli–Venezia Giulia,36,Italy
+Frosinone,FR,Italy
+Genoa,GE,Italy
+Gorizia,GO,Italy
+Grosseto,GR,Italy
+Imperia,IM,Italy
+Isernia,IS,Italy
+L'Aquila,AQ,Italy
+La Spezia,SP,Italy
+Latina,LT,Italy
+Lazio,62,Italy
+Lecce,LE,Italy
+Lecco,LC,Italy
+Liguria,42,Italy
+Livorno,LI,Italy
+Lodi,LO,Italy
+Lombardy,25,Italy
+Lucca,LU,Italy
+Macerata,MC,Italy
+Mantua,MN,Italy
+Marche,57,Italy
+Massa and Carrara,MS,Italy
+Matera,MT,Italy
+Messina,ME,Italy
+Milan,MI,Italy
+Modena,MO,Italy
+Molise,67,Italy
+Monza and Brianza,MB,Italy
+Naples,NA,Italy
+Novara,NO,Italy
+Nuoro,NU,Italy
+Oristano,OR,Italy
+Padua,PD,Italy
+Palermo,PA,Italy
+Parma,PR,Italy
+Pavia,PV,Italy
+Perugia,PG,Italy
+Pesaro and Urbino,PU,Italy
+Pescara,PE,Italy
+Piacenza,PC,Italy
+Piedmont,21,Italy
+Pisa,PI,Italy
+Pistoia,PT,Italy
+Pordenone,PN,Italy
+Potenza,PZ,Italy
+Prato,PO,Italy
+Ragusa,RG,Italy
+Ravenna,RA,Italy
+Reggio Calabria,RC,Italy
+Reggio Emilia,RE,Italy
+Rieti,RI,Italy
+Rimini,RN,Italy
+Rome,RM,Italy
+Rovigo,RO,Italy
+Salerno,SA,Italy
+Sardinia,88,Italy
+Sassari,SS,Italy
+Savona,SV,Italy
+Sicily,82,Italy
+Siena,SI,Italy
+Siracusa,SR,Italy
+Sondrio,SO,Italy
+South Sardinia,SU,Italy
+South Tyrol,BZ,Italy
+Taranto,TA,Italy
+Teramo,TE,Italy
+Terni,TR,Italy
+Trapani,TP,Italy
+Trentino,TN,Italy
+Trentino-South Tyrol,32,Italy
+Treviso,TV,Italy
+Trieste,TS,Italy
+Turin,TO,Italy
+Tuscany,52,Italy
+Udine,UD,Italy
+Umbria,55,Italy
+Varese,VA,Italy
+Veneto,34,Italy
+Venice,VE,Italy
+Verbano-Cusio-Ossola,VB,Italy
+Vercelli,VC,Italy
+Verona,VR,Italy
+Vibo Valentia,VV,Italy
+Vicenza,VI,Italy
+Viterbo,VT,Italy
+Abidjan,AB,Ivory Coast
+Bas-Sassandra,BS,Ivory Coast
+Comoé,CM,Ivory Coast
+Denguélé,DN,Ivory Coast
+Gôh-Djiboua,GD,Ivory Coast
+Lacs,LC,Ivory Coast
+Lagunes,LG,Ivory Coast
+Montagnes,MG,Ivory Coast
+Sassandra-Marahoué,SM,Ivory Coast
+Savanes,SV,Ivory Coast
+Vallée du Bandama,VB,Ivory Coast
+Woroba,WR,Ivory Coast
+Yamoussoukro,YM,Ivory Coast
+Zanzan,ZZ,Ivory Coast
+Clarendon,13,Jamaica
+Hanover,09,Jamaica
+Kingston,01,Jamaica
+Manchester,12,Jamaica
+Portland,04,Jamaica
+Saint Andrew,02,Jamaica
+Saint Ann,06,Jamaica
+Saint Catherine,14,Jamaica
+Saint Elizabeth,11,Jamaica
+Saint James,08,Jamaica
+Saint Mary,05,Jamaica
+Saint Thomas,03,Jamaica
+Trelawny,07,Jamaica
+Westmoreland,10,Jamaica
+Aichi,23,Japan
+Akita,05,Japan
+Aomori,02,Japan
+Chiba,12,Japan
+Ehime,38,Japan
+Fukui,18,Japan
+Fukuoka,40,Japan
+Fukushima,07,Japan
+Gifu,21,Japan
+Gunma,10,Japan
+Hiroshima,34,Japan
+Hokkaid?,01,Japan
+Hy?go,28,Japan
+Ibaraki,08,Japan
+Ishikawa,17,Japan
+Iwate,03,Japan
+Kagawa,37,Japan
+Kagoshima,46,Japan
+Kanagawa,14,Japan
+Kumamoto,43,Japan
+Ky?to,26,Japan
+K?chi,39,Japan
+Mie,24,Japan
+Miyagi,04,Japan
+Miyazaki,45,Japan
+Nagano,20,Japan
+Nagasaki,42,Japan
+Nara,29,Japan
+Niigata,15,Japan
+Okayama,33,Japan
+Okinawa,47,Japan
+Saga,41,Japan
+Saitama,11,Japan
+Shiga,25,Japan
+Shimane,32,Japan
+Shizuoka,22,Japan
+Tochigi,09,Japan
+Tokushima,36,Japan
+Tokyo,13,Japan
+Tottori,31,Japan
+Toyama,16,Japan
+Wakayama,30,Japan
+Yamagata,06,Japan
+Yamaguchi,35,Japan
+Yamanashi,19,Japan
+?ita,44,Japan
+?saka,27,Japan
+Grouville,01,Jersey
+St Brelade,02,Jersey
+St Clement,03,Jersey
+St Helier,04,Jersey
+St John,05,Jersey
+St Lawrence,06,Jersey
+St Martin,07,Jersey
+St Mary,08,Jersey
+St Ouen,09,Jersey
+St Peter,10,Jersey
+St Saviour,11,Jersey
+Trinity,12,Jersey
+Ajloun,AJ,Jordan
+Amman,AM,Jordan
+Aqaba,AQ,Jordan
+Balqa,BA,Jordan
+Irbid,IR,Jordan
+Jerash,JA,Jordan
+Karak,KA,Jordan
+Ma'an,MN,Jordan
+Madaba,MD,Jordan
+Mafraq,MA,Jordan
+Tafilah,AT,Jordan
+Zarqa,AZ,Jordan
+Abai,10,Kazakhstan
+Akmola,11,Kazakhstan
+Aktobe,15,Kazakhstan
+Almaty,19,Kazakhstan
+Almaty,75,Kazakhstan
+Astana,71,Kazakhstan
+Atyrau,23,Kazakhstan
+East Kazakhstan,63,Kazakhstan
+Jambyl,31,Kazakhstan
+Jetisu,33,Kazakhstan
+Karaganda,35,Kazakhstan
+Kostanay,39,Kazakhstan
+Kyzylorda,43,Kazakhstan
+Mangystau,47,Kazakhstan
+North Kazakhstan,59,Kazakhstan
+Pavlodar,55,Kazakhstan
+Shymkent,79,Kazakhstan
+Turkistan,61,Kazakhstan
+Ulytau,62,Kazakhstan
+West Kazakhstan,27,Kazakhstan
+Baringo,01,Kenya
+Bomet,02,Kenya
+Bungoma,03,Kenya
+Busia,04,Kenya
+Elgeyo-Marakwet,05,Kenya
+Embu,06,Kenya
+Garissa,07,Kenya
+Homa Bay,08,Kenya
+Isiolo,09,Kenya
+Kajiado,10,Kenya
+Kakamega,11,Kenya
+Kericho,12,Kenya
+Kiambu,13,Kenya
+Kilifi,14,Kenya
+Kirinyaga,15,Kenya
+Kisii,16,Kenya
+Kisumu,17,Kenya
+Kitui,18,Kenya
+Kwale,19,Kenya
+Laikipia,20,Kenya
+Lamu,21,Kenya
+Machakos,22,Kenya
+Makueni,23,Kenya
+Mandera,24,Kenya
+Marsabit,25,Kenya
+Meru,26,Kenya
+Migori,27,Kenya
+Mombasa,28,Kenya
+Murang'a,29,Kenya
+Nairobi City,30,Kenya
+Nakuru,31,Kenya
+Nandi,32,Kenya
+Narok,33,Kenya
+Nyamira,34,Kenya
+Nyandarua,35,Kenya
+Nyeri,36,Kenya
+Samburu,37,Kenya
+Siaya,38,Kenya
+Taita–Taveta,39,Kenya
+Tana River,40,Kenya
+Tharaka-Nithi,41,Kenya
+Trans Nzoia,42,Kenya
+Turkana,43,Kenya
+Uasin Gishu,44,Kenya
+Vihiga,45,Kenya
+Wajir,46,Kenya
+West Pokot,47,Kenya
+Gilbert,G,Kiribati
+Line,L,Kiribati
+Phoenix,P,Kiribati
+Ferizaj,XUF,Kosovo
+Gjakove,XDG,Kosovo
+Gjilan,XGJ,Kosovo
+Mitrovica,XKM,Kosovo
+Peja,PEJ,Kosovo
+Pristina,XPI,Kosovo
+Prizren,PRI,Kosovo
+Al Ahmadi,AH,Kuwait
+Al Asimah,KU,Kuwait
+Al Farwaniyah,FA,Kuwait
+Al Jahra,JA,Kuwait
+Hawalli,HA,Kuwait
+Mubarak Al-Kabeer,MU,Kuwait
+Batken,B,Kyrgyzstan
+Bishkek,GB,Kyrgyzstan
+Chuy,C,Kyrgyzstan
+Issyk-Kul,Y,Kyrgyzstan
+Jalal-Abad,J,Kyrgyzstan
+Naryn,N,Kyrgyzstan
+Osh,GO,Kyrgyzstan
+Osh,O,Kyrgyzstan
+Talas,T,Kyrgyzstan
+Attapeu,AT,Laos
+Bokeo,BK,Laos
+Bolikhamsai,BL,Laos
+Champasak,CH,Laos
+Houaphanh,HO,Laos
+Khammouane,KH,Laos
+Luang Namtha,LM,Laos
+Luang Prabang,LP,Laos
+Oudomxay,OU,Laos
+Phongsaly,PH,Laos
+Sainyabuli,XA,Laos
+Salavan,SL,Laos
+Savannakhet,SV,Laos
+Sekong,XE,Laos
+Vientiane,VI,Laos
+Vientiane,VT,Laos
+Xaisomboun,XS,Laos
+Xiangkhouang,XI,Laos
+Aizkraukle,002,Latvia
+Al?ksne,007,Latvia
+Augšdaugava,111,Latvia
+Balvi,015,Latvia
+Bauska,016,Latvia
+C?sis,022,Latvia
+Daugavpils,DGV,Latvia
+Dienvidkurzemes,112,Latvia
+Dobele,026,Latvia
+Gulbene,033,Latvia
+Jelgava,041,Latvia
+Jelgava,JEL,Latvia
+J?kabpils,042,Latvia
+J?rmala,JUR,Latvia
+Kr?slava,047,Latvia
+Kuld?ga,050,Latvia
+Liep?ja,LPX,Latvia
+Limbaži,054,Latvia
+Ludza,058,Latvia
+L?v?ni,056,Latvia
+Madona,059,Latvia
+M?rupe,062,Latvia
+Ogre,067,Latvia
+Olaine,068,Latvia
+Prei?i,073,Latvia
+Riga,RIX,Latvia
+Ropaži,080,Latvia
+R?zekne,REZ,Latvia
+R?zekne,077,Latvia
+Salaspils,087,Latvia
+Saldus,088,Latvia
+Saulkrasti,089,Latvia
+Sigulda,091,Latvia
+Smiltene,094,Latvia
+Talsi,097,Latvia
+Tukums,099,Latvia
+Valka,101,Latvia
+Valmiera,113,Latvia
+Varak??ni,102,Latvia
+Ventspils,VEN,Latvia
+Ventspils,106,Latvia
+?daži,011,Latvia
+?ekava,052,Latvia
+Akkar,AK,Lebanon
+Baalbek-Hermel,BH,Lebanon
+Beirut,BA,Lebanon
+Beqaa,BI,Lebanon
+Mount Lebanon,JL,Lebanon
+Nabatieh,NA,Lebanon
+North,AS,Lebanon
+South,JA,Lebanon
+Berea,D,Lesotho
+Butha-Buthe,B,Lesotho
+Leribe,C,Lesotho
+Mafeteng,E,Lesotho
+Maseru,A,Lesotho
+Mohale's Hoek,F,Lesotho
+Mokhotlong,J,Lesotho
+Qacha's Nek,H,Lesotho
+Quthing,G,Lesotho
+Thaba-Tseka,K,Lesotho
+Bomi,BM,Liberia
+Bong,BG,Liberia
+Gbarpolu,GP,Liberia
+Grand Bassa,GB,Liberia
+Grand Cape Mount,CM,Liberia
+Grand Gedeh,GG,Liberia
+Grand Kru,GK,Liberia
+Lofa,LO,Liberia
+Margibi,MG,Liberia
+Maryland,MY,Liberia
+Montserrado,MO,Liberia
+Nimba,NI,Liberia
+River Cess,RI,Liberia
+River Gee,RG,Liberia
+Sinoe,SI,Liberia
+Al Butnan,BU,Libya
+Al Wahat,WA,Libya
+Benghazi,BA,Libya
+Derna,DR,Libya
+Ghat,GT,Libya
+Jabal al Akhdar,JA,Libya
+Jabal al Gharbi,JG,Libya
+Jafara,JI,Libya
+Jufra,JU,Libya
+Kufra,KF,Libya
+Marj,MJ,Libya
+Misrata,MI,Libya
+Murqub,MB,Libya
+Murzuq,MQ,Libya
+Nalut,NL,Libya
+Nuqat al Khams,NQ,Libya
+Sabha,SB,Libya
+Sirte,SR,Libya
+Tripoli,TB,Libya
+Wadi al Hayaa,WD,Libya
+Wadi al Shatii,WS,Libya
+Zawiya,ZA,Libya
+Balzers,01,Liechtenstein
+Eschen,02,Liechtenstein
+Gamprin,03,Liechtenstein
+Mauren,04,Liechtenstein
+Planken,05,Liechtenstein
+Ruggell,06,Liechtenstein
+Schaan,07,Liechtenstein
+Schellenberg,08,Liechtenstein
+Triesen,09,Liechtenstein
+Triesenberg,10,Liechtenstein
+Vaduz,11,Liechtenstein
+Akmen?,01,Lithuania
+Alytus,03,Lithuania
+Alytus,02,Lithuania
+Alytus,AL,Lithuania
+Anykš?iai,04,Lithuania
+Birštonas,05,Lithuania
+Biržai,06,Lithuania
+Druskininkai,07,Lithuania
+Elektr?nai,08,Lithuania
+Ignalina,09,Lithuania
+Jonava,10,Lithuania
+Joniškis,11,Lithuania
+Jurbarkas,12,Lithuania
+Kaišiadorys,13,Lithuania
+Kalvarija,14,Lithuania
+Kaunas,KU,Lithuania
+Kaunas,16,Lithuania
+Kaunas,15,Lithuania
+Kazl? R?da,17,Lithuania
+Kelm?,19,Lithuania
+Klaip?da,KL,Lithuania
+Klaip?da,21,Lithuania
+Klaip?dos miestas,20,Lithuania
+Kretinga,22,Lithuania
+Kupiškis,23,Lithuania
+K?dainiai,18,Lithuania
+Lazdijai,24,Lithuania
+Marijampol?,25,Lithuania
+Marijampol?,MR,Lithuania
+Mažeikiai,26,Lithuania
+Mol?tai,27,Lithuania
+Neringa,28,Lithuania
+Pag?giai,29,Lithuania
+Pakruojis,30,Lithuania
+Palanga,31,Lithuania
+Panev?žio miestas,32,Lithuania
+Panev?žys,33,Lithuania
+Panev?žys,PN,Lithuania
+Pasvalys,34,Lithuania
+Plung?,35,Lithuania
+Prienai,36,Lithuania
+Radviliškis,37,Lithuania
+Raseiniai,38,Lithuania
+Rietavas,39,Lithuania
+Rokiškis,40,Lithuania
+Skuodas,48,Lithuania
+Taurag?,TA,Lithuania
+Taurag?,50,Lithuania
+Telšiai,51,Lithuania
+Telšiai,TE,Lithuania
+Trakai,52,Lithuania
+Ukmerg?,53,Lithuania
+Utena,54,Lithuania
+Utena,UT,Lithuania
+Var?na,55,Lithuania
+Vilkaviškis,56,Lithuania
+Vilnius,58,Lithuania
+Vilnius,57,Lithuania
+Vilnius,VL,Lithuania
+Visaginas,59,Lithuania
+Zarasai,60,Lithuania
+Šakiai,41,Lithuania
+Šal?ininkai,42,Lithuania
+Šiauliai,SA,Lithuania
+Šiauliai,43,Lithuania
+Šiauliai,44,Lithuania
+Šilal? ,45,Lithuania
+Šilut?,46,Lithuania
+Širvintos,47,Lithuania
+Šven?ionys,49,Lithuania
+Capellen,CA,Luxembourg
+Clervaux,CL,Luxembourg
+Diekirch,DI,Luxembourg
+Echternach,EC,Luxembourg
+Esch-sur-Alzette,ES,Luxembourg
+Grevenmacher,G,Luxembourg
+Luxembourg ,L,Luxembourg
+Mersch,ME,Luxembourg
+Redange,RD,Luxembourg
+Remich,RM,Luxembourg
+Vianden,VD,Luxembourg
+Wiltz,WI,Luxembourg
+Antananarivo,T,Madagascar
+Antsiranana,D,Madagascar
+Fianarantsoa,F,Madagascar
+Mahajanga,M,Madagascar
+Toamasina,A,Madagascar
+Toliara,U,Madagascar
+Balaka,BA,Malawi
+Blantyre,BL,Malawi
+Central,C,Malawi
+Chikwawa,CK,Malawi
+Chiradzulu,CR,Malawi
+Chitipa,CT,Malawi
+Dedza,DE,Malawi
+Dowa,DO,Malawi
+Karonga,KR,Malawi
+Kasungu,KS,Malawi
+Likoma,LK,Malawi
+Lilongwe,LI,Malawi
+Machinga,MH,Malawi
+Mangochi,MG,Malawi
+Mchinji,MC,Malawi
+Mulanje,MU,Malawi
+Mwanza,MW,Malawi
+Mzimba,MZ,Malawi
+Neno,NE,Malawi
+Nkhata Bay,NB,Malawi
+Nkhotakota,NK,Malawi
+Northern,N,Malawi
+Nsanje,NS,Malawi
+Ntcheu,NU,Malawi
+Ntchisi,NI,Malawi
+Phalombe,PH,Malawi
+Rumphi,RU,Malawi
+Salima,SA,Malawi
+Southern,S,Malawi
+Thyolo,TH,Malawi
+Zomba,ZO,Malawi
+Johor,01,Malaysia
+Kedah,02,Malaysia
+Kelantan,03,Malaysia
+Kuala Lumpur,14,Malaysia
+Labuan,15,Malaysia
+Malacca,04,Malaysia
+Negeri Sembilan,05,Malaysia
+Pahang,06,Malaysia
+Penang,07,Malaysia
+Perak,08,Malaysia
+Perlis,09,Malaysia
+Putrajaya,16,Malaysia
+Sabah,12,Malaysia
+Sarawak,13,Malaysia
+Selangor,10,Malaysia
+Terengganu,11,Malaysia
+Addu,01,Maldives
+Alif Alif,02,Maldives
+Alif Dhaal,00,Maldives
+Baa,20,Maldives
+Dhaalu,17,Maldives
+Faafu,14,Maldives
+Gaafu Alif,27,Maldives
+Gaafu Dhaalu,28,Maldives
+Gnaviyani,29,Maldives
+Haa Alif,07,Maldives
+Haa Dhaalu,23,Maldives
+Kaafu,26,Maldives
+Laamu,05,Maldives
+Lhaviyani,03,Maldives
+Malé,MLE,Maldives
+Meemu,12,Maldives
+Noonu,25,Maldives
+Raa,13,Maldives
+Shaviyani,24,Maldives
+Thaa,08,Maldives
+Vaavu,04,Maldives
+Bamako,BKO,Mali
+Gao,7,Mali
+Kayes,1,Mali
+Kidal,8,Mali
+Koulikoro,2,Mali
+Mopti,5,Mali
+Ménaka,9,Mali
+Sikasso,3,Mali
+Ségou,4,Mali
+Taoudénit,10,Mali
+Tombouctou,6,Mali
+Attard,01,Malta
+Balzan,02,Malta
+Birgu,03,Malta
+Birkirkara,04,Malta
+Bir?ebbu?a,05,Malta
+Cospicua,06,Malta
+Dingli,07,Malta
+Fgura,08,Malta
+Floriana,09,Malta
+Fontana,10,Malta
+Gudja,11,Malta
+G?ajnsielem,13,Malta
+G?arb,14,Malta
+G?arg?ur,15,Malta
+G?asri,16,Malta
+G?axaq,17,Malta
+G?ira,12,Malta
+Iklin,19,Malta
+Kalkara,21,Malta
+Ker?em,22,Malta
+Kirkop,23,Malta
+Lija,24,Malta
+Luqa,25,Malta
+Marsa,26,Malta
+Marsaskala,27,Malta
+Marsaxlokk,28,Malta
+Mdina,29,Malta
+Mellie?a,30,Malta
+Mosta,32,Malta
+Mqabba,33,Malta
+Msida,34,Malta
+Mtarfa,35,Malta
+Munxar,36,Malta
+M?arr,31,Malta
+Nadur,37,Malta
+Naxxar,38,Malta
+Paola,39,Malta
+Pembroke,40,Malta
+Pietà,41,Malta
+Qala,42,Malta
+Qormi,43,Malta
+Qrendi,44,Malta
+Rabat,46,Malta
+Safi,47,Malta
+San Lawrenz,50,Malta
+San ?wann,49,Malta
+Sannat,52,Malta
+Santa Lu?ija,53,Malta
+Santa Venera,54,Malta
+Senglea,20,Malta
+Si??iewi,55,Malta
+Sliema,56,Malta
+St. Julian's,48,Malta
+St. Paul's Bay,51,Malta
+Swieqi,57,Malta
+Ta' Xbiex,58,Malta
+Tarxien,59,Malta
+Valletta,60,Malta
+Victoria,45,Malta
+Xag?ra,61,Malta
+Xewkija,62,Malta
+Xg?ajra,63,Malta
+?amrun,18,Malta
+?abbar,64,Malta
+?ebbu? Gozo,65,Malta
+?ebbu? Malta,66,Malta
+?ejtun,67,Malta
+?urrieq,68,Malta
+Ayre,01,Man (Isle of)
+Garff,02,Man (Isle of)
+Glenfaba,03,Man (Isle of)
+Michael,04,Man (Isle of)
+Middle,05,Man (Isle of)
+Rushen,06,Man (Isle of)
+Ailinglaplap,ALL,Marshall Islands
+Ailuk,ALK,Marshall Islands
+Arno,ARN,Marshall Islands
+Aur,AUR,Marshall Islands
+Bikini & Kili,KIL,Marshall Islands
+Ebon,EBO,Marshall Islands
+Enewetak & Ujelang,ENI,Marshall Islands
+Jabat,JAB,Marshall Islands
+Jaluit,JAL,Marshall Islands
+Kwajalein,KWA,Marshall Islands
+Lae,LAE,Marshall Islands
+Lib,LIB,Marshall Islands
+Likiep,LIK,Marshall Islands
+Majuro,MAJ,Marshall Islands
+Maloelap,MAL,Marshall Islands
+Mejit,MEJ,Marshall Islands
+Mili,MIL,Marshall Islands
+Namdrik,NMK,Marshall Islands
+Namu,NMU,Marshall Islands
+Ralik,L,Marshall Islands
+Ratak,T,Marshall Islands
+Rongelap,RON,Marshall Islands
+Ujae,UJA,Marshall Islands
+Utrik,UTI,Marshall Islands
+Wotho,WTH,Marshall Islands
+Wotje,WTJ,Marshall Islands
+Fort-de-France,01,Martinique
+La Trinité,02,Martinique
+Le Marin,03,Martinique
+Saint-Pierre,04,Martinique
+Adrar,07,Mauritania
+Assaba,03,Mauritania
+Brakna,05,Mauritania
+Dakhlet Nouadhibou,08,Mauritania
+Gorgol,04,Mauritania
+Guidimaka,10,Mauritania
+Hodh Ech Chargui,01,Mauritania
+Hodh El Gharbi,02,Mauritania
+Inchiri,12,Mauritania
+Nouakchott-Nord,14,Mauritania
+Nouakchott-Ouest,13,Mauritania
+Nouakchott-Sud,15,Mauritania
+Tagant,09,Mauritania
+Tiris Zemmour,11,Mauritania
+Trarza,06,Mauritania
+Agalega Islands,AG,Mauritius
+Black River,BL,Mauritius
+Flacq,FL,Mauritius
+Grand Port,GP,Mauritius
+Moka,MO,Mauritius
+Pamplemousses,PA,Mauritius
+Plaines Wilhems,PW,Mauritius
+Port Louis,PL,Mauritius
+Rivière du Rempart,RR,Mauritius
+Rodrigues Island,RO,Mauritius
+Saint Brandon Islands,CC,Mauritius
+Savanne,SA,Mauritius
+Acoua,14,Mayotte
+Bandraboua,16,Mayotte
+Bandrélé,05,Mayotte
+Boueni,07,Mayotte
+Chiconi,11,Mayotte
+Chirongui,08,Mayotte
+Dembeni,04,Mayotte
+Dzaoudzi,01,Mayotte
+Kani Keli,06,Mayotte
+Koungou,17,Mayotte
+M'Tsangamouji,13,Mayotte
+Mamoudzou,03,Mayotte
+Mtsamboro,15,Mayotte
+Ouangani,10,Mayotte
+Pamandzi,02,Mayotte
+Sada,09,Mayotte
+Tsingoni,12,Mayotte
+Aguascalientes,AGU,Mexico
+Baja California,BCN,Mexico
+Baja California Sur,BCS,Mexico
+Campeche,CAM,Mexico
+Chiapas,CHP,Mexico
+Chihuahua,CHH,Mexico
+Ciudad de México,CMX,Mexico
+Coahuila de Zaragoza,COA,Mexico
+Colima,COL,Mexico
+Durango,DUR,Mexico
+Estado de México,MEX,Mexico
+Guanajuato,GUA,Mexico
+Guerrero,GRO,Mexico
+Hidalgo,HID,Mexico
+Jalisco,JAL,Mexico
+Michoacán de Ocampo,MIC,Mexico
+Morelos,MOR,Mexico
+Nayarit,NAY,Mexico
+Nuevo León,NLE,Mexico
+Oaxaca,OAX,Mexico
+Puebla,PUE,Mexico
+Querétaro,QUE,Mexico
+Quintana Roo,ROO,Mexico
+San Luis Potosí,SLP,Mexico
+Sinaloa,SIN,Mexico
+Sonora,SON,Mexico
+Tabasco,TAB,Mexico
+Tamaulipas,TAM,Mexico
+Tlaxcala,TLA,Mexico
+Veracruz de Ignacio de la Llave,VER,Mexico
+Yucatán,YUC,Mexico
+Zacatecas,ZAC,Mexico
+Chuuk,TRK,Micronesia
+Kosrae,KSA,Micronesia
+Pohnpei,PNI,Micronesia
+Yap,YAP,Micronesia
+Anenii Noi,AN,Moldova
+Basarabeasca,BS,Moldova
+Bender,BD,Moldova
+Briceni,BR,Moldova
+B?l?i,BA,Moldova
+Cahul,CA,Moldova
+Cantemir,CT,Moldova
+Chi?in?u,CU,Moldova
+Cimi?lia,CM,Moldova
+Criuleni,CR,Moldova
+C?l?ra?i,CL,Moldova
+C?u?eni,CS,Moldova
+Dondu?eni,DO,Moldova
+Drochia,DR,Moldova
+Dub?sari,DU,Moldova
+Edine?,ED,Moldova
+Flore?ti,FL,Moldova
+F?le?ti,FA,Moldova
+Gagauzia,GA,Moldova
+Glodeni,GL,Moldova
+Hînce?ti,HI,Moldova
+Ialoveni,IA,Moldova
+Leova,LE,Moldova
+Nisporeni,NI,Moldova
+Ocni?a,OC,Moldova
+Orhei,OR,Moldova
+Rezina,RE,Moldova
+Rî?cani,RI,Moldova
+Soroca,SO,Moldova
+Str??eni,ST,Moldova
+Sîngerei,SI,Moldova
+Taraclia,TA,Moldova
+Telene?ti,TE,Moldova
+Transnistria,SN,Moldova
+Ungheni,UN,Moldova
+?old?ne?ti,SD,Moldova
+?tefan Vod?,SV,Moldova
+Fontvieille,FO,Monaco
+Jardin Exotique,JE,Monaco
+La Colle,CL,Monaco
+La Condamine,CO,Monaco
+La Gare,GA,Monaco
+La Source,SO,Monaco
+Larvotto,LA,Monaco
+Malbousquet,MA,Monaco
+Monaco-Ville,MO,Monaco
+Moneghetti,MG,Monaco
+Monte-Carlo,MC,Monaco
+Moulins,MU,Monaco
+Port-Hercule,PH,Monaco
+Saint-Roman,SR,Monaco
+Sainte-Dévote,SD,Monaco
+Spélugues,SP,Monaco
+Vallon de la Rousse,VR,Monaco
+Arkhangai,073,Mongolia
+Bayan-Ölgii,071,Mongolia
+Bayankhongor,069,Mongolia
+Bulgan,067,Mongolia
+Darkhan-Uul,037,Mongolia
+Dornod,061,Mongolia
+Dornogovi,063,Mongolia
+Dundgovi,059,Mongolia
+Govi-Altai,065,Mongolia
+Govisümber,064,Mongolia
+Khentii,039,Mongolia
+Khovd,043,Mongolia
+Khövsgöl,041,Mongolia
+Orkhon,035,Mongolia
+Selenge,049,Mongolia
+Sükhbaatar,051,Mongolia
+Töv,047,Mongolia
+Ulaanbaatar,001,Mongolia
+Uvs,046,Mongolia
+Zavkhan,057,Mongolia
+Ömnögovi,053,Mongolia
+Övörkhangai,055,Mongolia
+Andrijevica,01,Montenegro
+Bar,02,Montenegro
+Berane,03,Montenegro
+Bijelo Polje,04,Montenegro
+Budva,05,Montenegro
+Danilovgrad,07,Montenegro
+Gusinje,22,Montenegro
+Herceg-Novi,08,Montenegro
+Kolašin,09,Montenegro
+Kotor,10,Montenegro
+Mojkovac,11,Montenegro
+Nikši?,12,Montenegro
+Old Royal Capital Cetinje,06,Montenegro
+Petnjica,23,Montenegro
+Plav,13,Montenegro
+Pljevlja,14,Montenegro
+Plužine,15,Montenegro
+Podgorica,16,Montenegro
+Rožaje,17,Montenegro
+Tivat,19,Montenegro
+Tuzi,24,Montenegro
+Ulcinj,20,Montenegro
+Zeta,25,Montenegro
+Šavnik,18,Montenegro
+Žabljak,21,Montenegro
+Saint Anthony,03,Montserrat
+Saint Georges,02,Montserrat
+Saint Peter,01,Montserrat
+Agadir-Ida-Ou-Tanane,AGD,Morocco
+Al Haouz,HAO,Morocco
+Al Hoceïma,HOC,Morocco
+Aousserd (EH),AOU,Morocco
+Assa-Zag (EH-partial),ASZ,Morocco
+Azilal,AZI,Morocco
+Benslimane,BES,Morocco
+Berkane,BER,Morocco
+Berrechid,BRR,Morocco
+Boujdour (EH),BOD,Morocco
+Boulemane,BOM,Morocco
+Béni Mellal,BEM,Morocco
+Béni Mellal-Khénifra,05,Morocco
+Casablanca,CAS,Morocco
+Casablanca-Settat,06,Morocco
+Chefchaouen,CHE,Morocco
+Chichaoua,CHI,Morocco
+Chtouka-Ait Baha,CHT,Morocco
+Dakhla-Oued Ed-Dahab (EH),12,Morocco
+Driouch,DRI,Morocco
+Drâa-Tafilalet,08,Morocco
+El Hajeb,HAJ,Morocco
+El Jadida,JDI,Morocco
+El Kelâa des Sraghna,KES,Morocco
+Errachidia,ERR,Morocco
+Es-Semara (EH-partial),ESM,Morocco
+Essaouira,ESI,Morocco
+Fahs-Anjra,FAH,Morocco
+Figuig,FIG,Morocco
+Fquih Ben Salah,FQH,Morocco
+Fès,FES,Morocco
+Fès-Meknès,03,Morocco
+Guelmim,GUE,Morocco
+Guelmim-Oued Noun (EH-partial),10,Morocco
+Guercif,GUF,Morocco
+Ifrane,IFR,Morocco
+Inezgane-Ait Melloul,INE,Morocco
+Jerada,JRA,Morocco
+Khouribga,KHO,Morocco
+Khémisset,KHE,Morocco
+Khénifra,KHN,Morocco
+Kénitra,KEN,Morocco
+L'Oriental,02,Morocco
+Larache,LAR,Morocco
+Laâyoune (EH),LAA,Morocco
+Laâyoune-Sakia El Hamra (EH-partial),11,Morocco
+Marrakech,MAR,Morocco
+Marrakesh-Safi,07,Morocco
+Meknès,MEK,Morocco
+Midelt,MID,Morocco
+Mohammadia,MOH,Morocco
+Moulay Yacoub,MOU,Morocco
+Médiouna,MED,Morocco
+M’diq-Fnideq,MDF,Morocco
+Nador,NAD,Morocco
+Nouaceur,NOU,Morocco
+Ouarzazate,OUA,Morocco
+Oued Ed-Dahab (EH),OUD,Morocco
+Ouezzane,OUZ,Morocco
+Oujda-Angad,OUJ,Morocco
+Rabat,RAB,Morocco
+Rabat-Salé-Kénitra,04,Morocco
+Rehamna,REH,Morocco
+Safi,SAF,Morocco
+Salé,SAL,Morocco
+Sefrou,SEF,Morocco
+Settat,SET,Morocco
+Sidi Bennour,SIB,Morocco
+Sidi Ifni,SIF,Morocco
+Sidi Kacem,SIK,Morocco
+Sidi Slimane,SIL,Morocco
+Skhirate-Témara,SKH,Morocco
+Souss-Massa,09,Morocco
+Tan-Tan (EH-partial),TNT,Morocco
+Tanger-Assilah,TNG,Morocco
+Tanger-Tétouan-Al Hoceïma,01,Morocco
+Taounate,TAO,Morocco
+Taourirt,TAI,Morocco
+Tarfaya (EH-partial),TAF,Morocco
+Taroudannt,TAR,Morocco
+Tata,TAT,Morocco
+Taza,TAZ,Morocco
+Tinghir,TIN,Morocco
+Tiznit,TIZ,Morocco
+Tétouan,TET,Morocco
+Youssoufia,YUS,Morocco
+Zagora,ZAG,Morocco
+Cabo Delgado,P,Mozambique
+Gaza,G,Mozambique
+Inhambane,I,Mozambique
+Manica,B,Mozambique
+Maputo,L,Mozambique
+Maputo,MPM,Mozambique
+Nampula,N,Mozambique
+Niassa,A,Mozambique
+Sofala,S,Mozambique
+Tete,T,Mozambique
+Zambezia,Q,Mozambique
+Ayeyarwady,07,Myanmar
+Bago,02,Myanmar
+Chin,14,Myanmar
+Kachin,11,Myanmar
+Kayah,12,Myanmar
+Kayin,13,Myanmar
+Magway,03,Myanmar
+Mandalay,04,Myanmar
+Mon State,15,Myanmar
+Naypyidaw,18,Myanmar
+Rakhine,16,Myanmar
+Sagaing,01,Myanmar
+Shan,17,Myanmar
+Tanintharyi,05,Myanmar
+Yangon,06,Myanmar
+Erongo,ER,Namibia
+Hardap,HA,Namibia
+Karas,KA,Namibia
+Kavango East,KE,Namibia
+Kavango West,KW,Namibia
+Khomas,KH,Namibia
+Kunene,KU,Namibia
+Ohangwena,OW,Namibia
+Omaheke,OH,Namibia
+Omusati,OS,Namibia
+Oshana,ON,Namibia
+Oshikoto,OT,Namibia
+Otjozondjupa,OD,Namibia
+Zambezi,CA,Namibia
+Aiwo,01,Nauru
+Anabar,02,Nauru
+Anetan,03,Nauru
+Anibare,04,Nauru
+Baiti,05,Nauru
+Boe,06,Nauru
+Buada,07,Nauru
+Denigomodu,08,Nauru
+Ewa,09,Nauru
+Ijuw,10,Nauru
+Meneng,11,Nauru
+Nibok,12,Nauru
+Uaboe,13,Nauru
+Yaren,14,Nauru
+Bagmati,P3,Nepal
+Gandaki,P4,Nepal
+Karnali,P6,Nepal
+Koshi,P1,Nepal
+Lumbini,P5,Nepal
+Madhesh,P2,Nepal
+Sudurpashchim,P7,Nepal
+Drenthe,DR,Netherlands
+Flevoland,FL,Netherlands
+Friesland,FR,Netherlands
+Gelderland,GE,Netherlands
+Groningen,GR,Netherlands
+Limburg,LI,Netherlands
+North Brabant,NB,Netherlands
+North Holland,NH,Netherlands
+Overijssel,OV,Netherlands
+South Holland,ZH,Netherlands
+Utrecht,UT,Netherlands
+Zeeland,ZE,Netherlands
+Loyalty Islands Province,03,New Caledonia
+North Province,02,New Caledonia
+South Province,01,New Caledonia
+Auckland,AUK,New Zealand
+Bay of Plenty,BOP,New Zealand
+Canterbury,CAN,New Zealand
+Chatham Islands,CIT,New Zealand
+Gisborne,GIS,New Zealand
+Hawke's Bay,HKB,New Zealand
+Manawatu-Whanganui,MWT,New Zealand
+Marlborough,MBH,New Zealand
+Nelson,NSN,New Zealand
+Northland,NTL,New Zealand
+Otago,OTA,New Zealand
+Southland,STL,New Zealand
+Taranaki,TKI,New Zealand
+Tasman,TAS,New Zealand
+Waikato,WKO,New Zealand
+Wellington,WGN,New Zealand
+West Coast,WTC,New Zealand
+Boaco,BO,Nicaragua
+Carazo,CA,Nicaragua
+Chinandega,CI,Nicaragua
+Chontales,CO,Nicaragua
+Estelí,ES,Nicaragua
+Granada,GR,Nicaragua
+Jinotega,JI,Nicaragua
+León,LE,Nicaragua
+Madriz,MD,Nicaragua
+Managua,MN,Nicaragua
+Masaya,MS,Nicaragua
+Matagalpa,MT,Nicaragua
+North Caribbean Coast,AN,Nicaragua
+Nueva Segovia,NS,Nicaragua
+Rivas,RI,Nicaragua
+Río San Juan,SJ,Nicaragua
+South Caribbean Coast,AS,Nicaragua
+Agadez,1,Niger
+Diffa,2,Niger
+Dosso,3,Niger
+Maradi,4,Niger
+Niamey,8,Niger
+Tahoua,5,Niger
+Tillabéri,6,Niger
+Zinder,7,Niger
+Abia,AB,Nigeria
+Abuja Federal Capital Territory,FC,Nigeria
+Adamawa,AD,Nigeria
+Akwa Ibom,AK,Nigeria
+Anambra,AN,Nigeria
+Bauchi,BA,Nigeria
+Bayelsa,BY,Nigeria
+Benue,BE,Nigeria
+Borno,BO,Nigeria
+Cross River,CR,Nigeria
+Delta,DE,Nigeria
+Ebonyi,EB,Nigeria
+Edo,ED,Nigeria
+Ekiti,EK,Nigeria
+Enugu,EN,Nigeria
+Gombe,GO,Nigeria
+Imo,IM,Nigeria
+Jigawa,JI,Nigeria
+Kaduna,KD,Nigeria
+Kano,KN,Nigeria
+Katsina,KT,Nigeria
+Kebbi,KE,Nigeria
+Kogi,KO,Nigeria
+Kwara,KW,Nigeria
+Lagos,LA,Nigeria
+Nasarawa,NA,Nigeria
+Niger,NI,Nigeria
+Ogun,OG,Nigeria
+Ondo,ON,Nigeria
+Osun,OS,Nigeria
+Oyo,OY,Nigeria
+Plateau,PL,Nigeria
+Rivers,RI,Nigeria
+Sokoto,SO,Nigeria
+Taraba,TA,Nigeria
+Yobe,YO,Nigeria
+Zamfara,ZA,Nigeria
+Alofi North,14,Niue
+Alofi South,13,Niue
+Avatele,11,Niue
+Hakupu,09,Niue
+Hikutavake,04,Niue
+Lakepa,07,Niue
+Liku,08,Niue
+Makefu,01,Niue
+Mutalau,06,Niue
+Namukulu,03,Niue
+Tamakautoga,12,Niue
+Toi,05,Niue
+Tuapa,02,Niue
+Vaiea,10,Niue
+Chagang,04,North Korea
+Kaesong,15,North Korea
+Kangwon,07,North Korea
+Nampho,14,North Korea
+North Hamgyong,09,North Korea
+North Hwanghae,06,North Korea
+North Pyongan,03,North Korea
+Pyongyang,01,North Korea
+Rason,13,North Korea
+Ryanggang,10,North Korea
+South Hamgyong,08,North Korea
+South Hwanghae,05,North Korea
+South Pyongan,02,North Korea
+Aerodrom,801,North Macedonia
+Ara?inovo,802,North Macedonia
+Berovo,201,North Macedonia
+Bitola,501,North Macedonia
+Bogdanci,401,North Macedonia
+Bogovinje,601,North Macedonia
+Bosilovo,402,North Macedonia
+Brvenica,602,North Macedonia
+Butel,803,North Macedonia
+Centar,814,North Macedonia
+Centar Župa,313,North Macedonia
+Debar,303,North Macedonia
+Debarca,304,North Macedonia
+Del?evo,203,North Macedonia
+Demir Hisar,502,North Macedonia
+Demir Kapija,103,North Macedonia
+Dojran,406,North Macedonia
+Dolneni,503,North Macedonia
+Gazi Baba,804,North Macedonia
+Gevgelija,405,North Macedonia
+Gjor?e Petrov,805,North Macedonia
+Gostivar,604,North Macedonia
+Gradsko,102,North Macedonia
+Ilinden,807,North Macedonia
+Jegunovce,606,North Macedonia
+Karbinci,205,North Macedonia
+Karpoš,808,North Macedonia
+Kavadarci,104,North Macedonia
+Kisela Voda,809,North Macedonia
+Ki?evo,307,North Macedonia
+Kon?e,407,North Macedonia
+Ko?ani,206,North Macedonia
+Kratovo,701,North Macedonia
+Kriva Palanka,702,North Macedonia
+Krivogaštani,504,North Macedonia
+Kruševo,505,North Macedonia
+Kumanovo,703,North Macedonia
+Lipkovo,704,North Macedonia
+Lozovo,105,North Macedonia
+Makedonska Kamenica,207,North Macedonia
+Makedonski Brod,308,North Macedonia
+Mavrovo and Rostuša,607,North Macedonia
+Mogila,506,North Macedonia
+Negotino,106,North Macedonia
+Novaci,507,North Macedonia
+Novo Selo,408,North Macedonia
+Ohrid,310,North Macedonia
+Peh?evo,208,North Macedonia
+Petrovec,810,North Macedonia
+Plasnica,311,North Macedonia
+Prilep,508,North Macedonia
+Probištip,209,North Macedonia
+Radoviš,409,North Macedonia
+Rankovce,705,North Macedonia
+Resen,509,North Macedonia
+Rosoman,107,North Macedonia
+Saraj,811,North Macedonia
+Sopište,812,North Macedonia
+Staro Nagori?ane,706,North Macedonia
+Struga,312,North Macedonia
+Strumica,410,North Macedonia
+Studeni?ani,813,North Macedonia
+Sveti Nikole,108,North Macedonia
+Tearce,608,North Macedonia
+Tetovo,609,North Macedonia
+Valandovo,403,North Macedonia
+Vasilevo,404,North Macedonia
+Veles,101,North Macedonia
+Vev?ani,301,North Macedonia
+Vinica,202,North Macedonia
+Vrap?ište,603,North Macedonia
+Zelenikovo,806,North Macedonia
+Zrnovci,204,North Macedonia
+?air,815,North Macedonia
+?aška,109,North Macedonia
+?ešinovo-Obleševo,210,North Macedonia
+?u?er-Sandevo,816,North Macedonia
+Štip,211,North Macedonia
+Šuto Orizari,817,North Macedonia
+Želino,605,North Macedonia
+Agder,42,Norway
+Akershus,32,Norway
+Buskerud,33,Norway
+Finnmark,56,Norway
+Innlandet,34,Norway
+Jan Mayen,22,Norway
+Møre og Romsdal,15,Norway
+Nordland,18,Norway
+Oslo,03,Norway
+Rogaland,11,Norway
+Svalbard,21,Norway
+Telemark,40,Norway
+Troms,55,Norway
+Trøndelag,50,Norway
+Vestfold,39,Norway
+Vestland,46,Norway
+Østfold,31,Norway
+Ad Dakhiliyah,DA,Oman
+Ad Dhahirah,ZA,Oman
+Al Batinah North,BS,Oman
+Al Batinah South,BJ,Oman
+Al Buraimi,BU,Oman
+Al Wusta,WU,Oman
+Ash Sharqiyah North,SS,Oman
+Ash Sharqiyah South,SJ,Oman
+Dhofar,ZU,Oman
+Musandam,MU,Oman
+Muscat,MA,Oman
+Azad Kashmir,JK,Pakistan
+Balochistan,BA,Pakistan
+Gilgit-Baltistan,GB,Pakistan
+Islamabad,IS,Pakistan
+Khyber Pakhtunkhwa,KP,Pakistan
+Punjab,PB,Pakistan
+Sindh,SD,Pakistan
+Aimeliik,002,Palau
+Airai,004,Palau
+Angaur,010,Palau
+Hatohobei,050,Palau
+Kayangel,100,Palau
+Koror,150,Palau
+Melekeok,212,Palau
+Ngaraard,214,Palau
+Ngarchelong,218,Palau
+Ngardmau,222,Palau
+Ngatpang,224,Palau
+Ngchesar,226,Palau
+Ngeremlengui,227,Palau
+Ngiwal,228,Palau
+Peleliu,350,Palau
+Sonsorol,370,Palau
+Bethlehem,BTH,Palestinian Territory Occupied
+Deir El Balah,DEB,Palestinian Territory Occupied
+Gaza,GZA,Palestinian Territory Occupied
+Hebron,HBN,Palestinian Territory Occupied
+Jenin,JEN,Palestinian Territory Occupied
+Jericho ,JRH,Palestinian Territory Occupied
+Jerusalem (Quds),JEM,Palestinian Territory Occupied
+Khan Yunis,KYS,Palestinian Territory Occupied
+Nablus,NBS,Palestinian Territory Occupied
+North Gaza,NGZ,Palestinian Territory Occupied
+Qalqilya,QQA,Palestinian Territory Occupied
+Rafah,RFH,Palestinian Territory Occupied
+Ramallah,RBH,Palestinian Territory Occupied
+Salfit,SLT,Palestinian Territory Occupied
+Tubas,TBS,Palestinian Territory Occupied
+Tulkarm,TKM,Palestinian Territory Occupied
+Bocas del Toro,1,Panama
+Chiriquí Province,4,Panama
+Coclé,2,Panama
+Colón,3,Panama
+Darién,5,Panama
+Emberá-Wounaan Comarca,EM,Panama
+Guna,KY,Panama
+Herrera,6,Panama
+Los Santos,7,Panama
+Naso Tjër Di,NT,Panama
+Ngöbe-Buglé Comarca,NB,Panama
+Panamá,8,Panama
+Panamá Oeste,10,Panama
+Veraguas,9,Panama
+Bougainville,NSB,Papua New Guinea
+Central,CPM,Papua New Guinea
+Chimbu,CPK,Papua New Guinea
+East New Britain,EBR,Papua New Guinea
+East Sepik,ESW,Papua New Guinea
+Eastern Highlands,EHG,Papua New Guinea
+Enga,EPW,Papua New Guinea
+Gulf,GPK,Papua New Guinea
+Hela,HLA,Papua New Guinea
+Jiwaka,JWK,Papua New Guinea
+Madang,MPM,Papua New Guinea
+Manus,MRL,Papua New Guinea
+Milne Bay,MBA,Papua New Guinea
+Morobe,MPL,Papua New Guinea
+New Ireland,NIK,Papua New Guinea
+Oro,NPP,Papua New Guinea
+Port Moresby,NCD,Papua New Guinea
+Sandaun,SAN,Papua New Guinea
+Southern Highlands,SHM,Papua New Guinea
+West New Britain,WBK,Papua New Guinea
+Western,WPD,Papua New Guinea
+Western Highlands,WHM,Papua New Guinea
+Alto Paraguay,16,Paraguay
+Alto Paraná,10,Paraguay
+Amambay,13,Paraguay
+Asuncion,ASU,Paraguay
+Boquerón,19,Paraguay
+Caaguazú,5,Paraguay
+Caazapá,6,Paraguay
+Canindeyú,14,Paraguay
+Central,11,Paraguay
+Concepción,1,Paraguay
+Cordillera,3,Paraguay
+Guairá,4,Paraguay
+Itapúa,7,Paraguay
+Misiones,8,Paraguay
+Paraguarí,9,Paraguay
+Presidente Hayes,15,Paraguay
+San Pedro,2,Paraguay
+Ñeembucú,12,Paraguay
+Amazonas,AMA,Peru
+Apurímac,APU,Peru
+Arequipa,ARE,Peru
+Ayacucho,AYA,Peru
+Cajamarca,CAJ,Peru
+Callao,CAL,Peru
+Cusco,CUS,Peru
+Huancavelica,HUV,Peru
+Huanuco,HUC,Peru
+Ica,ICA,Peru
+Junín,JUN,Peru
+La Libertad,LAL,Peru
+Lambayeque,LAM,Peru
+Lima,LIM,Peru
+Loreto,LOR,Peru
+Madre de Dios,MDD,Peru
+Moquegua,MOQ,Peru
+Municipalidad Metropolitana de Lima,LMA,Peru
+Pasco,PAS,Peru
+Piura,PIU,Peru
+Puno,PUN,Peru
+San Martín,SAM,Peru
+Tacna,TAC,Peru
+Tumbes,TUM,Peru
+Ucayali,UCA,Peru
+Áncash,ANC,Peru
+Abra,ABR,Philippines
+Agusan del Norte,AGN,Philippines
+Agusan del Sur,AGS,Philippines
+Aklan,AKL,Philippines
+Albay,ALB,Philippines
+Antique,ANT,Philippines
+Apayao,APA,Philippines
+Aurora,AUR,Philippines
+Autonomous Region in Muslim Mindanao,14,Philippines
+Basilan,BAS,Philippines
+Bataan,BAN,Philippines
+Batanes,BTN,Philippines
+Batangas,BTG,Philippines
+Benguet,BEN,Philippines
+Bicol,05,Philippines
+Biliran,BIL,Philippines
+Bohol,BOH,Philippines
+Bukidnon,BUK,Philippines
+Bulacan,BUL,Philippines
+Cagayan,CAG,Philippines
+Cagayan Valley,02,Philippines
+Calabarzon,40,Philippines
+Camarines Norte,CAN,Philippines
+Camarines Sur,CAS,Philippines
+Camiguin,CAM,Philippines
+Capiz,CAP,Philippines
+Caraga,13,Philippines
+Catanduanes,CAT,Philippines
+Cavite,CAV,Philippines
+Cebu,CEB,Philippines
+Central Luzon,03,Philippines
+Central Visayas,07,Philippines
+Cordillera Administrative,15,Philippines
+Cotabato,NCO,Philippines
+Davao,11,Philippines
+Davao Occidental,DVO,Philippines
+Davao Oriental,DAO,Philippines
+Davao de Oro,COM,Philippines
+Davao del Norte,DAV,Philippines
+Davao del Sur,DAS,Philippines
+Dinagat Islands,DIN,Philippines
+Eastern Samar,EAS,Philippines
+Eastern Visayas,08,Philippines
+Guimaras,GUI,Philippines
+Ifugao,IFU,Philippines
+Ilocos,01,Philippines
+Ilocos Norte,ILN,Philippines
+Ilocos Sur,ILS,Philippines
+Iloilo,ILI,Philippines
+Isabela,ISA,Philippines
+Kalinga,KAL,Philippines
+La Union,LUN,Philippines
+Laguna,LAG,Philippines
+Lanao del Norte,LAN,Philippines
+Lanao del Sur,LAS,Philippines
+Leyte,LEY,Philippines
+Maguindanao del Norte,MGN,Philippines
+Maguindanao del Sur,MGS,Philippines
+Marinduque,MAD,Philippines
+Masbate,MAS,Philippines
+Mimaropa,41,Philippines
+Misamis Occidental,MSC,Philippines
+Misamis Oriental,MSR,Philippines
+Mountain Province,MOU,Philippines
+National Capital Region (Metro Manila),00,Philippines
+Negros Occidental,NEC,Philippines
+Negros Oriental,NER,Philippines
+Northern Mindanao,10,Philippines
+Northern Samar,NSA,Philippines
+Nueva Ecija,NUE,Philippines
+Nueva Vizcaya,NUV,Philippines
+Occidental Mindoro,MDC,Philippines
+Oriental Mindoro,MDR,Philippines
+Palawan,PLW,Philippines
+Pampanga,PAM,Philippines
+Pangasinan,PAN,Philippines
+Quezon,QUE,Philippines
+Quirino,QUI,Philippines
+Rizal,RIZ,Philippines
+Romblon,ROM,Philippines
+Sarangani,SAR,Philippines
+Siquijor,SIG,Philippines
+Soccsksargen,12,Philippines
+Sorsogon,SOR,Philippines
+South Cotabato,SCO,Philippines
+Southern Leyte,SLE,Philippines
+Sultan Kudarat,SUK,Philippines
+Sulu,SLU,Philippines
+Surigao del Norte,SUN,Philippines
+Surigao del Sur,SUR,Philippines
+Tarlac,TAR,Philippines
+Tawi-Tawi,TAW,Philippines
+Western Samar,WSA,Philippines
+Western Visayas,06,Philippines
+Zambales,ZMB,Philippines
+Zamboanga Peninsula,09,Philippines
+Zamboanga Sibugay,ZSI,Philippines
+Zamboanga del Norte,ZAN,Philippines
+Zamboanga del Sur,ZAS,Philippines
+Greater Poland,30,Poland
+Holy Cross,26,Poland
+Kuyavia-Pomerania,04,Poland
+Lesser Poland,12,Poland
+Lower Silesia,02,Poland
+Lublin,06,Poland
+Lubusz,08,Poland
+Mazovia,14,Poland
+Podlaskie,20,Poland
+Pomerania,22,Poland
+Silesia,24,Poland
+Subcarpathia,18,Poland
+Upper Silesia,16,Poland
+Warmia-Masuria,28,Poland
+West Pomerania,32,Poland
+?ód?,10,Poland
+Aveiro,01,Portugal
+Açores,20,Portugal
+Beja,02,Portugal
+Braga,03,Portugal
+Bragança,04,Portugal
+Castelo Branco,05,Portugal
+Coimbra,06,Portugal
+Faro,08,Portugal
+Guarda,09,Portugal
+Leiria,10,Portugal
+Lisbon,11,Portugal
+Madeira,30,Portugal
+Portalegre,12,Portugal
+Porto,13,Portugal
+Santarém,14,Portugal
+Setúbal,15,Portugal
+Viana do Castelo,16,Portugal
+Vila Real,17,Portugal
+Viseu,18,Portugal
+Évora,07,Portugal
+Adjuntas,001,Puerto Rico
+Aguada,003,Puerto Rico
+Aguadilla,005,Puerto Rico
+Aguas Buenas,007,Puerto Rico
+Aibonito,009,Puerto Rico
+Arecibo,AR,Puerto Rico
+Arroyo,015,Puerto Rico
+Añasco,011,Puerto Rico
+Barceloneta,017,Puerto Rico
+Barranquitas,019,Puerto Rico
+Bayamon,BY,Puerto Rico
+Cabo Rojo,023,Puerto Rico
+Caguas,CG,Puerto Rico
+Camuy,027,Puerto Rico
+Canóvanas,029,Puerto Rico
+Carolina,CL,Puerto Rico
+Cataño,033,Puerto Rico
+Cayey,035,Puerto Rico
+Ceiba,037,Puerto Rico
+Ciales,039,Puerto Rico
+Cidra,041,Puerto Rico
+Coamo,043,Puerto Rico
+Comerío,045,Puerto Rico
+Corozal,047,Puerto Rico
+Culebra,049,Puerto Rico
+Dorado,051,Puerto Rico
+Fajardo,053,Puerto Rico
+Florida,054,Puerto Rico
+Guayama,057,Puerto Rico
+Guayanilla,059,Puerto Rico
+Guaynabo,GN,Puerto Rico
+Gurabo,063,Puerto Rico
+Guánica,055,Puerto Rico
+Hatillo,065,Puerto Rico
+Hormigueros,067,Puerto Rico
+Humacao,069,Puerto Rico
+Isabela,071,Puerto Rico
+Jayuya,073,Puerto Rico
+Juana Díaz,075,Puerto Rico
+Juncos,077,Puerto Rico
+Lajas,079,Puerto Rico
+Lares,081,Puerto Rico
+Las Marías,083,Puerto Rico
+Las Piedras,085,Puerto Rico
+Loíza,087,Puerto Rico
+Luquillo,089,Puerto Rico
+Manatí,091,Puerto Rico
+Maricao,093,Puerto Rico
+Maunabo,095,Puerto Rico
+Mayagüez,MG,Puerto Rico
+Moca,099,Puerto Rico
+Morovis,101,Puerto Rico
+Naguabo,103,Puerto Rico
+Naranjito,105,Puerto Rico
+Orocovis,107,Puerto Rico
+Patillas,109,Puerto Rico
+Peñuelas,111,Puerto Rico
+Ponce,PO,Puerto Rico
+Quebradillas,115,Puerto Rico
+Rincón,117,Puerto Rico
+Río Grande,119,Puerto Rico
+Sabana Grande,121,Puerto Rico
+Salinas,123,Puerto Rico
+San Germán,125,Puerto Rico
+San Juan,SJ,Puerto Rico
+San Lorenzo,129,Puerto Rico
+San Sebastián,131,Puerto Rico
+Santa Isabel,133,Puerto Rico
+Toa Alta,135,Puerto Rico
+Toa Baja,TB,Puerto Rico
+Trujillo Alto,TA,Puerto Rico
+Utuado,141,Puerto Rico
+Vega Alta,143,Puerto Rico
+Vega Baja,145,Puerto Rico
+Vieques,147,Puerto Rico
+Villalba,149,Puerto Rico
+Yabucoa,151,Puerto Rico
+Yauco,153,Puerto Rico
+Al Daayen,ZA,Qatar
+Al Khor,KH,Qatar
+Al Rayyan,RA,Qatar
+Al Wakrah,WA,Qatar
+Al-Shahaniya,SH,Qatar
+Doha,DA,Qatar
+Madinat ash Shamal,MS,Qatar
+Umm Salal,US,Qatar
+Saint-Benoît,01,Reunion
+Saint-Denis,02,Reunion
+Saint-Paul,03,Reunion
+Saint-Pierre,04,Reunion
+Alba,AB,Romania
+Arad,AR,Romania
+Arges,AG,Romania
+Bac?u,BC,Romania
+Bihor,BH,Romania
+Bistri?a-N?s?ud,BN,Romania
+Boto?ani,BT,Romania
+Braila,BR,Romania
+Bra?ov,BV,Romania
+Bucharest,B,Romania
+Buz?u,BZ,Romania
+Cara?-Severin,CS,Romania
+Cluj,CJ,Romania
+Constan?a,CT,Romania
+Covasna,CV,Romania
+C?l?ra?i,CL,Romania
+Dolj,DJ,Romania
+Dâmbovi?a,DB,Romania
+Gala?i,GL,Romania
+Giurgiu,GR,Romania
+Gorj,GJ,Romania
+Harghita,HR,Romania
+Hunedoara,HD,Romania
+Ialomi?a,IL,Romania
+Ia?i,IS,Romania
+Ilfov,IF,Romania
+Maramure?,MM,Romania
+Mehedin?i,MH,Romania
+Mure?,MS,Romania
+Neam?,NT,Romania
+Olt,OT,Romania
+Prahova,PH,Romania
+Satu Mare,SM,Romania
+Sibiu,SB,Romania
+Suceava,SV,Romania
+S?laj,SJ,Romania
+Teleorman,TR,Romania
+Timi?,TM,Romania
+Tulcea,TL,Romania
+Vaslui,VS,Romania
+Vrancea,VN,Romania
+Vâlcea,VL,Romania
+Adygea,AD,Russia
+Altai,ALT,Russia
+Altai,AL,Russia
+Amur,AMU,Russia
+Arkhangelsk,ARK,Russia
+Astrakhan,AST,Russia
+Bashkortostan,BA,Russia
+Belgorod,BEL,Russia
+Bryansk,BRY,Russia
+Buryatia,BU,Russia
+Chechen,CE,Russia
+Chelyabinsk,CHE,Russia
+Chukotka,CHU,Russia
+Chuvash,CU,Russia
+Dagestan,DA,Russia
+Ingushetia,IN,Russia
+Irkutsk,IRK,Russia
+Ivanovo,IVA,Russia
+Jewish,YEV,Russia
+Kabardino-Balkar,KB,Russia
+Kaliningrad,KGD,Russia
+Kalmykia,KL,Russia
+Kaluga,KLU,Russia
+Kamchatka,KAM,Russia
+Karachay-Cherkess,KC,Russia
+Karelia,KR,Russia
+Kemerovo,KEM,Russia
+Khabarovsk,KHA,Russia
+Khakassia,KK,Russia
+Khanty-Mansi,KHM,Russia
+Kirov,KIR,Russia
+Komi,KO,Russia
+Kostroma,KOS,Russia
+Krasnodar,KDA,Russia
+Krasnoyarsk,KYA,Russia
+Kurgan,KGN,Russia
+Kursk,KRS,Russia
+Leningrad,LEN,Russia
+Lipetsk,LIP,Russia
+Magadan,MAG,Russia
+Mari El,ME,Russia
+Mordovia,MO,Russia
+Moscow,MOS,Russia
+Moscow,MOW,Russia
+Murmansk,MUR,Russia
+Nenets,NEN,Russia
+Nizhny Novgorod,NIZ,Russia
+North Ossetia-Alania,SE,Russia
+Novgorod,NGR,Russia
+Novosibirsk,NVS,Russia
+Omsk,OMS,Russia
+Orenburg,ORE,Russia
+Oryol,ORL,Russia
+Penza,PNZ,Russia
+Perm,PER,Russia
+Primorsky,PRI,Russia
+Pskov,PSK,Russia
+Rostov,ROS,Russia
+Ryazan,RYA,Russia
+Saint Petersburg,SPE,Russia
+Sakha,SA,Russia
+Sakhalin,SAK,Russia
+Samara,SAM,Russia
+Saratov,SAR,Russia
+Smolensk,SMO,Russia
+Stavropol,STA,Russia
+Sverdlovsk,SVE,Russia
+Tambov,TAM,Russia
+Tatarstan,TA,Russia
+Tomsk,TOM,Russia
+Tula,TUL,Russia
+Tuva,TY,Russia
+Tver,TVE,Russia
+Tyumen,TYU,Russia
+Udmurt,UD,Russia
+Ulyanovsk,ULY,Russia
+Vladimir,VLA,Russia
+Volgograd Oblast,VGG,Russia
+Vologda,VLG,Russia
+Voronezh,VOR,Russia
+Yamalo-Nenets,YAN,Russia
+Yaroslavl,YAR,Russia
+Zabaykalsky,ZAB,Russia
+Eastern,02,Rwanda
+Kigali,01,Rwanda
+Northern,03,Rwanda
+Southern,05,Rwanda
+Western,04,Rwanda
+Alarm Forest,01,Saint Helena
+Blue Hill,02,Saint Helena
+Half Tree Hollow,03,Saint Helena
+Jamestown,04,Saint Helena
+Levelwood,05,Saint Helena
+Longwood,06,Saint Helena
+Saint Paul's,08,Saint Helena
+Sandy Bay,07,Saint Helena
+Christ Church Nichola Town,01,Saint Kitts and Nevis
+Nevis,N,Saint Kitts and Nevis
+Saint Anne Sandy Point,02,Saint Kitts and Nevis
+Saint George Basseterre,03,Saint Kitts and Nevis
+Saint George Gingerland,04,Saint Kitts and Nevis
+Saint James Windward,05,Saint Kitts and Nevis
+Saint John Capisterre,06,Saint Kitts and Nevis
+Saint John Figtree,07,Saint Kitts and Nevis
+Saint Kitts,K,Saint Kitts and Nevis
+Saint Mary Cayon,08,Saint Kitts and Nevis
+Saint Paul Capisterre,09,Saint Kitts and Nevis
+Saint Paul Charlestown,10,Saint Kitts and Nevis
+Saint Peter Basseterre,11,Saint Kitts and Nevis
+Saint Thomas Lowland,12,Saint Kitts and Nevis
+Saint Thomas Middle Island,13,Saint Kitts and Nevis
+Trinity Palmetto Point,15,Saint Kitts and Nevis
+Anse la Raye,01,Saint Lucia
+Canaries,12,Saint Lucia
+Castries,02,Saint Lucia
+Choiseul,03,Saint Lucia
+Dennery,05,Saint Lucia
+Gros Islet,06,Saint Lucia
+Laborie,07,Saint Lucia
+Micoud,08,Saint Lucia
+Soufrière,10,Saint Lucia
+Vieux Fort,11,Saint Lucia
+Saint-Pierre and Miquelon,01,Saint Pierre and Miquelon
+Charlotte,01,Saint Vincent and the Grenadines
+Grenadines,06,Saint Vincent and the Grenadines
+Saint Andrew,02,Saint Vincent and the Grenadines
+Saint David,03,Saint Vincent and the Grenadines
+Saint George,04,Saint Vincent and the Grenadines
+Saint Patrick,05,Saint Vincent and the Grenadines
+Saint-Barthélemy,01,Saint-Barthelemy
+Saint-Martin,01,Saint-Martin (French part)
+A'ana,AA,Samoa
+Aiga-i-le-Tai,AL,Samoa
+Atua,AT,Samoa
+Fa'asaleleaga,FA,Samoa
+Gaga'emauga,GE,Samoa
+Gaga'ifomauga,GI,Samoa
+Palauli,PA,Samoa
+Satupa'itea,SA,Samoa
+Tuamasaga,TU,Samoa
+Va'a-o-Fonoti,VF,Samoa
+Vaisigano,VS,Samoa
+Acquaviva,01,San Marino
+Borgo Maggiore,06,San Marino
+Chiesanuova,02,San Marino
+Domagnano,03,San Marino
+Faetano,04,San Marino
+Fiorentino,05,San Marino
+Montegiardino,08,San Marino
+San Marino,07,San Marino
+Serravalle,09,San Marino
+Cantagalo,02,Sao Tome and Principe
+Caué,03,Sao Tome and Principe
+Lemba,04,Sao Tome and Principe
+Lobata,05,Sao Tome and Principe
+Mé-Zóchi,06,Sao Tome and Principe
+Príncipe,P,Sao Tome and Principe
+Água Grande,01,Sao Tome and Principe
+Al Bahah,11,Saudi Arabia
+Al Jawf,12,Saudi Arabia
+Al Madinah,03,Saudi Arabia
+Al-Qassim,05,Saudi Arabia
+Asir,14,Saudi Arabia
+Eastern Province,04,Saudi Arabia
+Ha'il,06,Saudi Arabia
+Jizan,09,Saudi Arabia
+Makkah,02,Saudi Arabia
+Najran,10,Saudi Arabia
+Northern Borders,08,Saudi Arabia
+Riyadh,01,Saudi Arabia
+Tabuk,07,Saudi Arabia
+Dakar,DK,Senegal
+Diourbel Region,DB,Senegal
+Fatick,FK,Senegal
+Kaffrine,KA,Senegal
+Kaolack,KL,Senegal
+Kolda,KD,Senegal
+Kédougou,KE,Senegal
+Louga,LG,Senegal
+Matam,MT,Senegal
+Saint-Louis,SL,Senegal
+Sédhiou,SE,Senegal
+Tambacounda Region,TC,Senegal
+Thiès Region,TH,Senegal
+Ziguinchor,ZG,Senegal
+Belgrade,00,Serbia
+Bor,14,Serbia
+Brani?evo,11,Serbia
+Central Banat,02,Serbia
+Jablanica,23,Serbia
+Kolubara,09,Serbia
+Kosovo,25,Serbia
+Kosovo-Metohija,KM,Serbia
+Kosovo-Pomoravlje,29,Serbia
+Kosovska Mitrovica,28,Serbia
+Ma?va,08,Serbia
+Moravica,17,Serbia
+Nišava,20,Serbia
+North Banat,03,Serbia
+North Ba?ka,01,Serbia
+Pe?,26,Serbia
+Pirot,22,Serbia
+Podunavlje,10,Serbia
+Pomoravlje,13,Serbia
+Prizren,27,Serbia
+P?inja,24,Serbia
+Rasina,19,Serbia
+Raška,18,Serbia
+South Banat,04,Serbia
+South Ba?ka,06,Serbia
+Srem,07,Serbia
+Toplica,21,Serbia
+Vojvodina,VO,Serbia
+West Ba?ka,05,Serbia
+Zaje?ar,15,Serbia
+Zlatibor,16,Serbia
+Šumadija,12,Serbia
+Anse Boileau,02,Seychelles
+Anse Etoile,03,Seychelles
+Anse Royale,05,Seychelles
+Anse-aux-Pins,01,Seychelles
+Au Cap,04,Seychelles
+Baie Lazare,06,Seychelles
+Baie Sainte Anne,07,Seychelles
+Beau Vallon,08,Seychelles
+Bel Air,09,Seychelles
+Bel Ombre,10,Seychelles
+Cascade,11,Seychelles
+Glacis,12,Seychelles
+Grand'Anse Mahé,13,Seychelles
+Grand'Anse Praslin,14,Seychelles
+Ile Perseverance I,26,Seychelles
+Ile Perseverance II,27,Seychelles
+La Digue,15,Seychelles
+La Rivière Anglaise,16,Seychelles
+Les Mamelles,24,Seychelles
+Mont Buxton,17,Seychelles
+Mont Fleuri,18,Seychelles
+Plaisance,19,Seychelles
+Pointe La Rue,20,Seychelles
+Port Glaud,21,Seychelles
+Roche Caiman,25,Seychelles
+Saint Louis,22,Seychelles
+Takamaka,23,Seychelles
+Eastern,E,Sierra Leone
+North Western,NW,Sierra Leone
+Northern,N,Sierra Leone
+Southern,S,Sierra Leone
+Western,W,Sierra Leone
+Central Singapore,01,Singapore
+North East,02,Singapore
+North West,03,Singapore
+South East,04,Singapore
+South West,05,Singapore
+Banská Bystrica,BC,Slovakia
+Bratislava,BL,Slovakia
+Košice,KI,Slovakia
+Nitra,NI,Slovakia
+Prešov,PV,Slovakia
+Tren?ín,TC,Slovakia
+Trnava,TA,Slovakia
+Žilina,ZI,Slovakia
+Ajdovš?ina,001,Slovenia
+Ankaran,213,Slovenia
+Apa?e,195,Slovenia
+Beltinci,002,Slovenia
+Benedikt,148,Slovenia
+Bistrica ob Sotli,149,Slovenia
+Bled,003,Slovenia
+Bloke,150,Slovenia
+Bohinj,004,Slovenia
+Borovnica,005,Slovenia
+Bovec,006,Slovenia
+Braslov?e,151,Slovenia
+Brda,007,Slovenia
+Brezovica,008,Slovenia
+Brežice,009,Slovenia
+Cankova,152,Slovenia
+Celje,011,Slovenia
+Cerklje na Gorenjskem,012,Slovenia
+Cerknica,013,Slovenia
+Cerkno,014,Slovenia
+Cerkvenjak,153,Slovenia
+Cirkulane,196,Slovenia
+Destrnik,018,Slovenia
+Diva?a,019,Slovenia
+Dobje,154,Slovenia
+Dobrepolje,020,Slovenia
+Dobrna,155,Slovenia
+Dobrova–Polhov Gradec,021,Slovenia
+Dobrovnik,156,Slovenia
+Dol pri Ljubljani,022,Slovenia
+Dolenjske Toplice,157,Slovenia
+Domžale,023,Slovenia
+Dornava,024,Slovenia
+Dravograd,025,Slovenia
+Duplek,026,Slovenia
+Gorenja Vas–Poljane,027,Slovenia
+Gorišnica,028,Slovenia
+Gorje,207,Slovenia
+Gornja Radgona,029,Slovenia
+Gornji Grad,030,Slovenia
+Gornji Petrovci,031,Slovenia
+Grad,158,Slovenia
+Grosuplje,032,Slovenia
+Hajdina,159,Slovenia
+Hodoš,161,Slovenia
+Horjul,162,Slovenia
+Ho?e–Slivnica,160,Slovenia
+Hrastnik,034,Slovenia
+Hrpelje–Kozina,035,Slovenia
+Idrija,036,Slovenia
+Ig,037,Slovenia
+Ilirska Bistrica,038,Slovenia
+Ivan?na Gorica,039,Slovenia
+Izola,040,Slovenia
+Jesenice,041,Slovenia
+Jezersko,163,Slovenia
+Juršinci,042,Slovenia
+Kamnik,043,Slovenia
+Kanal ob So?i,044,Slovenia
+Kidri?evo,045,Slovenia
+Kobarid,046,Slovenia
+Kobilje,047,Slovenia
+Komen,049,Slovenia
+Komenda,164,Slovenia
+Koper,050,Slovenia
+Kostanjevica na Krki,197,Slovenia
+Kostel,165,Slovenia
+Kozje,051,Slovenia
+Ko?evje,048,Slovenia
+Kranj,052,Slovenia
+Kranjska Gora,053,Slovenia
+Križevci,166,Slovenia
+Krško,054,Slovenia
+Kungota,055,Slovenia
+Kuzma,056,Slovenia
+Laško,057,Slovenia
+Lenart,058,Slovenia
+Lendava,059,Slovenia
+Litija,060,Slovenia
+Ljubljana,061,Slovenia
+Ljubno,062,Slovenia
+Ljutomer,063,Slovenia
+Logatec,064,Slovenia
+Log–Dragomer,208,Slovenia
+Lovrenc na Pohorju,167,Slovenia
+Loška Dolina,065,Slovenia
+Loški Potok,066,Slovenia
+Lukovica,068,Slovenia
+Lu?e,067,Slovenia
+Majšperk,069,Slovenia
+Makole,198,Slovenia
+Maribor,070,Slovenia
+Markovci,168,Slovenia
+Medvode,071,Slovenia
+Mengeš,072,Slovenia
+Metlika,073,Slovenia
+Mežica,074,Slovenia
+Miklavž na Dravskem Polju,169,Slovenia
+Miren–Kostanjevica,075,Slovenia
+Mirna,212,Slovenia
+Mirna Pe?,170,Slovenia
+Mislinja,076,Slovenia
+Mokronog–Trebelno,199,Slovenia
+Moravske Toplice,078,Slovenia
+Morav?e,077,Slovenia
+Mozirje,079,Slovenia
+Murska Sobota,080,Slovenia
+Muta,081,Slovenia
+Naklo,082,Slovenia
+Nazarje,083,Slovenia
+Nova Gorica,084,Slovenia
+Novo Mesto,085,Slovenia
+Odranci,086,Slovenia
+Oplotnica,171,Slovenia
+Ormož,087,Slovenia
+Osilnica,088,Slovenia
+Pesnica,089,Slovenia
+Piran,090,Slovenia
+Pivka,091,Slovenia
+Podlehnik,172,Slovenia
+Podvelka,093,Slovenia
+Pod?etrtek,092,Slovenia
+Polj?ane,200,Slovenia
+Polzela,173,Slovenia
+Postojna,094,Slovenia
+Prebold,174,Slovenia
+Preddvor,095,Slovenia
+Prevalje,175,Slovenia
+Ptuj,096,Slovenia
+Puconci,097,Slovenia
+Radenci,100,Slovenia
+Rade?e,099,Slovenia
+Radlje ob Dravi,101,Slovenia
+Radovljica,102,Slovenia
+Ravne na Koroškem,103,Slovenia
+Razkrižje,176,Slovenia
+Ra?e–Fram,098,Slovenia
+Ren?e–Vogrsko,201,Slovenia
+Re?ica ob Savinji,209,Slovenia
+Ribnica,104,Slovenia
+Ribnica na Pohorju,177,Slovenia
+Rogatec,107,Slovenia
+Rogaška Slatina,106,Slovenia
+Rogašovci,105,Slovenia
+Ruše,108,Slovenia
+Selnica ob Dravi,178,Slovenia
+Semi?,109,Slovenia
+Sevnica,110,Slovenia
+Sežana,111,Slovenia
+Slovenj Gradec,112,Slovenia
+Slovenska Bistrica,113,Slovenia
+Slovenske Konjice,114,Slovenia
+Sodražica,179,Slovenia
+Sol?ava,180,Slovenia
+Središ?e ob Dravi,202,Slovenia
+Starše,115,Slovenia
+Straža,203,Slovenia
+Sveta Ana,181,Slovenia
+Sveta Trojica v Slovenskih Goricah,204,Slovenia
+Sveti Andraž v Slovenskih Goricah,182,Slovenia
+Sveti Jurij ob Š?avnici,116,Slovenia
+Sveti Jurij v Slovenskih Goricah,210,Slovenia
+Sveti Tomaž,205,Slovenia
+Tabor,184,Slovenia
+Tišina,010,Slovenia
+Tolmin,128,Slovenia
+Trbovlje,129,Slovenia
+Trebnje,130,Slovenia
+Trnovska Vas,185,Slovenia
+Trzin,186,Slovenia
+Trži?,131,Slovenia
+Turniš?e,132,Slovenia
+Velenje,133,Slovenia
+Velika Polana,187,Slovenia
+Velike Laš?e,134,Slovenia
+Veržej,188,Slovenia
+Videm,135,Slovenia
+Vipava,136,Slovenia
+Vitanje,137,Slovenia
+Vodice,138,Slovenia
+Vojnik,139,Slovenia
+Vransko,189,Slovenia
+Vrhnika,140,Slovenia
+Vuzenica,141,Slovenia
+Zagorje ob Savi,142,Slovenia
+Zavr?,143,Slovenia
+Zre?e,144,Slovenia
+?renšovci,015,Slovenia
+?rna na Koroškem,016,Slovenia
+?rnomelj,017,Slovenia
+Šalovci,033,Slovenia
+Šempeter–Vrtojba,183,Slovenia
+Šentilj,118,Slovenia
+Šentjernej,119,Slovenia
+Šentjur,120,Slovenia
+Šentrupert,211,Slovenia
+Šen?ur,117,Slovenia
+Škocjan,121,Slovenia
+Škofja Loka,122,Slovenia
+Škofljica,123,Slovenia
+Šmarje pri Jelšah,124,Slovenia
+Šmarješke Toplice,206,Slovenia
+Šmartno ob Paki,125,Slovenia
+Šmartno pri Litiji,194,Slovenia
+Šoštanj,126,Slovenia
+Štore,127,Slovenia
+Žalec,190,Slovenia
+Železniki,146,Slovenia
+Žetale,191,Slovenia
+Žiri,147,Slovenia
+Žirovnica,192,Slovenia
+Žužemberk,193,Slovenia
+Central,CE,Solomon Islands
+Choiseul,CH,Solomon Islands
+Guadalcanal,GU,Solomon Islands
+Honiara,CT,Solomon Islands
+Isabel,IS,Solomon Islands
+Makira-Ulawa,MK,Solomon Islands
+Malaita,ML,Solomon Islands
+Rennell and Bellona,RB,Solomon Islands
+Temotu,TE,Solomon Islands
+Western,WE,Solomon Islands
+Awdal,AW,Somalia
+Bakool,BK,Somalia
+Banaadir,BN,Somalia
+Bari,BR,Somalia
+Bay,BY,Somalia
+Galguduud,GA,Somalia
+Gedo,GE,Somalia
+Hiran,HI,Somalia
+Lower Juba,JH,Somalia
+Lower Shebelle,SH,Somalia
+Middle Juba,JD,Somalia
+Middle Shebelle,SD,Somalia
+Mudug,MU,Somalia
+Nugal,NU,Somalia
+Sanaag,SA,Somalia
+Sool,SO,Somalia
+Togdheer,TO,Somalia
+Woqooyi Galbeed,WO,Somalia
+Eastern Cape,EC,South Africa
+Free State,FS,South Africa
+Gauteng,GP,South Africa
+KwaZulu-Natal,KZN,South Africa
+Limpopo,LP,South Africa
+Mpumalanga,MP,South Africa
+North West,NW,South Africa
+Northern Cape,NC,South Africa
+Western Cape,WC,South Africa
+Busan,26,South Korea
+Daegu,27,South Korea
+Daejeon,30,South Korea
+Gangwon,42,South Korea
+Gwangju,29,South Korea
+Gyeonggi,41,South Korea
+Incheon,28,South Korea
+Jeju,49,South Korea
+North Chungcheong,43,South Korea
+North Gyeongsang,47,South Korea
+North Jeolla,45,South Korea
+Sejong City,50,South Korea
+Seoul,11,South Korea
+South Chungcheong,44,South Korea
+South Gyeongsang,48,South Korea
+South Jeolla,46,South Korea
+Ulsan,31,South Korea
+Central Equatoria,EC,South Sudan
+Eastern Equatoria,EE,South Sudan
+Jonglei State,JG,South Sudan
+Lakes,LK,South Sudan
+Northern Bahr el Ghazal,BN,South Sudan
+Unity,UY,South Sudan
+Upper Nile,NU,South Sudan
+Warrap,WR,South Sudan
+Western Bahr el Ghazal,BW,South Sudan
+Western Equatoria,EW,South Sudan
+A Coruña,C,Spain
+Albacete,AB,Spain
+Alicante,A,Spain
+Almeria,AL,Spain
+Andalusia,AN,Spain
+Araba,VI,Spain
+Aragon,AR,Spain
+Asturias,O,Spain
+"Asturias, Principality of",AS,Spain
+Badajoz,BA,Spain
+Balearic Islands,IB,Spain
+Barcelona,B,Spain
+Basque Country,PV,Spain
+Bizkaia,BI,Spain
+Burgos,BU,Spain
+Caceres,CC,Spain
+Canary Islands,CN,Spain
+Cantabria,S,Spain
+Cantabria,CB,Spain
+Castellón,CS,Spain
+Castile and Leon,CL,Spain
+Castilla-La Mancha,CM,Spain
+Catalonia,CT,Spain
+Ceuta,CE,Spain
+Ciudad Real,CR,Spain
+Community of Madrid,MD,Spain
+Cuenca,CU,Spain
+Cádiz,CA,Spain
+Córdoba,CO,Spain
+Estremadura,EX,Spain
+Galicia,GA,Spain
+Gipuzkoa,SS,Spain
+Girona,GI,Spain
+Granada,GR,Spain
+Guadalajara,GU,Spain
+Huelva,H,Spain
+Huesca,HU,Spain
+Islas Baleares,PM,Spain
+Jaén,J,Spain
+La Rioja,RI,Spain
+La Rioja,LO,Spain
+Las Palmas,GC,Spain
+León,LE,Spain
+Lleida,L,Spain
+Lugo,LU,Spain
+Madrid,M,Spain
+Melilla,ML,Spain
+Murcia,MU,Spain
+Málaga,MA,Spain
+Navarra,NA,Spain
+Navarre,NC,Spain
+Ourense,OR,Spain
+Palencia,P,Spain
+Pontevedra,PO,Spain
+Region of Murcia,MC,Spain
+Salamanca,SA,Spain
+Santa Cruz de Tenerife,TF,Spain
+Segovia,SG,Spain
+Sevilla,SE,Spain
+Soria,SO,Spain
+Tarragona,T,Spain
+Teruel,TE,Spain
+Toledo,TO,Spain
+Valencia,V,Spain
+Valencian Community,VC,Spain
+Valladolid,VA,Spain
+Zamora,ZA,Spain
+Zaragoza,Z,Spain
+Ávila,AV,Spain
+Ampara,52,Sri Lanka
+Anuradhapura,71,Sri Lanka
+Badulla,81,Sri Lanka
+Batticaloa,51,Sri Lanka
+Central,2,Sri Lanka
+Colombo,11,Sri Lanka
+Eastern,5,Sri Lanka
+Galle,31,Sri Lanka
+Gampaha,12,Sri Lanka
+Hambantota,33,Sri Lanka
+Jaffna,41,Sri Lanka
+Kalutara,13,Sri Lanka
+Kandy,21,Sri Lanka
+Kegalle,92,Sri Lanka
+Kilinochchi,42,Sri Lanka
+Kurunegala,61,Sri Lanka
+Mannar,43,Sri Lanka
+Matale,22,Sri Lanka
+Matara,32,Sri Lanka
+Monaragala,82,Sri Lanka
+Mullaitivu,45,Sri Lanka
+North Central,7,Sri Lanka
+North Western,6,Sri Lanka
+Northern,4,Sri Lanka
+Nuwara Eliya,23,Sri Lanka
+Polonnaruwa,72,Sri Lanka
+Puttalam,62,Sri Lanka
+Ratnapura,91,Sri Lanka
+Sabaragamuwa,9,Sri Lanka
+Southern,3,Sri Lanka
+Trincomalee,53,Sri Lanka
+Uva,8,Sri Lanka
+Vavuniya,44,Sri Lanka
+Western,1,Sri Lanka
+Al Jazirah,GZ,Sudan
+Al Qadarif,GD,Sudan
+Blue Nile,NB,Sudan
+Central Darfur,DC,Sudan
+East Darfur,DE,Sudan
+Kassala,KA,Sudan
+Khartoum,KH,Sudan
+North Darfur,DN,Sudan
+North Kordofan,KN,Sudan
+Northern,NO,Sudan
+Red Sea,RS,Sudan
+River Nile,NR,Sudan
+Sennar,SI,Sudan
+South Darfur,DS,Sudan
+South Kordofan,KS,Sudan
+West Darfur,DW,Sudan
+West Kordofan,GK,Sudan
+White Nile,NW,Sudan
+Brokopondo,BR,Suriname
+Commewijne,CM,Suriname
+Coronie,CR,Suriname
+Marowijne,MA,Suriname
+Nickerie,NI,Suriname
+Para,PR,Suriname
+Paramaribo,PM,Suriname
+Saramacca,SA,Suriname
+Sipaliwini,SI,Suriname
+Wanica,WA,Suriname
+Blekinge,K,Sweden
+Dalarna,W,Sweden
+Gotland,I,Sweden
+Gävleborg,X,Sweden
+Halland,N,Sweden
+Jämtland,Z,Sweden
+Jönköping,F,Sweden
+Kalmar,H,Sweden
+Kronoberg,G,Sweden
+Norrbotten,BD,Sweden
+Skåne,M,Sweden
+Stockholm,AB,Sweden
+Södermanland,D,Sweden
+Uppsala,C,Sweden
+Värmland,S,Sweden
+Västerbotten,AC,Sweden
+Västernorrland,Y,Sweden
+Västmanland,U,Sweden
+Västra Götaland,O,Sweden
+Örebro,T,Sweden
+Östergötland,E,Sweden
+Aargau,AG,Switzerland
+Appenzell Ausserrhoden,AR,Switzerland
+Appenzell Innerrhoden,AI,Switzerland
+Basel-Land,BL,Switzerland
+Basel-Stadt,BS,Switzerland
+Bern,BE,Switzerland
+Fribourg,FR,Switzerland
+Geneva,GE,Switzerland
+Glarus,GL,Switzerland
+Graubünden,GR,Switzerland
+Jura,JU,Switzerland
+Lucerne,LU,Switzerland
+Neuchâtel,NE,Switzerland
+Nidwalden,NW,Switzerland
+Obwalden,OW,Switzerland
+Schaffhausen,SH,Switzerland
+Schwyz,SZ,Switzerland
+Solothurn,SO,Switzerland
+St. Gallen,SG,Switzerland
+Thurgau,TG,Switzerland
+Ticino,TI,Switzerland
+Uri,UR,Switzerland
+Valais,VS,Switzerland
+Vaud,VD,Switzerland
+Zug,ZG,Switzerland
+Zürich,ZH,Switzerland
+Al-Hasakah,HA,Syria
+Al-Raqqah,RA,Syria
+Aleppo,HL,Syria
+As-Suwayda,SU,Syria
+Damascus,DI,Syria
+Daraa,DR,Syria
+Deir ez-Zor,DY,Syria
+Hama,HM,Syria
+Homs,HI,Syria
+Idlib,ID,Syria
+Latakia,LA,Syria
+Quneitra,QU,Syria
+Rif Dimashq,RD,Syria
+Tartus,TA,Syria
+Changhua,CHA,Taiwan
+Chiayi,CYI,Taiwan
+Chiayi County,CYQ,Taiwan
+Hsinchu,HSZ,Taiwan
+Hsinchu County,HSQ,Taiwan
+Hualien,HUA,Taiwan
+Kaohsiung,KHH,Taiwan
+Keelung,KEE,Taiwan
+Kinmen,KIN,Taiwan
+Lienchiang,LIE,Taiwan
+Miaoli,MIA,Taiwan
+Nantou,NAN,Taiwan
+New Taipei,NWT,Taiwan
+Penghu,PEN,Taiwan
+Pingtung,PIF,Taiwan
+Taichung,TXG,Taiwan
+Tainan,TNN,Taiwan
+Taipei,TPE,Taiwan
+Taitung,TTT,Taiwan
+Taoyuan,TAO,Taiwan
+Yilan,ILA,Taiwan
+Yunlin,YUN,Taiwan
+Dushanbe,DU,Tajikistan
+Gorno-Badakhshan,GB,Tajikistan
+Khatlon,KT,Tajikistan
+Nohiyahoi Tobei Jumhurí ,RA,Tajikistan
+Sughd ,SU,Tajikistan
+Arusha,01,Tanzania
+Dar es Salaam,02,Tanzania
+Dodoma,03,Tanzania
+Geita,27,Tanzania
+Iringa,04,Tanzania
+Kagera,05,Tanzania
+Katavi,28,Tanzania
+Kigoma,08,Tanzania
+Kilimanjaro,09,Tanzania
+Lindi,12,Tanzania
+Manyara,26,Tanzania
+Mara,13,Tanzania
+Mbeya,14,Tanzania
+Morogoro,16,Tanzania
+Mtwara,17,Tanzania
+Mwanza,18,Tanzania
+Njombe,29,Tanzania
+Pemba North,06,Tanzania
+Pemba South,10,Tanzania
+Pwani,19,Tanzania
+Rukwa,20,Tanzania
+Ruvuma,21,Tanzania
+Shinyanga,22,Tanzania
+Simiyu,30,Tanzania
+Singida,23,Tanzania
+Songwe,31,Tanzania
+Tabora,24,Tanzania
+Tanga,25,Tanzania
+Zanzibar North,07,Tanzania
+Zanzibar South,11,Tanzania
+Zanzibar West,15,Tanzania
+Amnat Charoen,37,Thailand
+Ang Thong,15,Thailand
+Bangkok,10,Thailand
+Bueng Kan,38,Thailand
+Buri Ram,31,Thailand
+Chachoengsao,24,Thailand
+Chai Nat,18,Thailand
+Chaiyaphum,36,Thailand
+Chanthaburi,22,Thailand
+Chiang Mai,50,Thailand
+Chiang Rai,57,Thailand
+Chon Buri,20,Thailand
+Chumphon,86,Thailand
+Kalasin,46,Thailand
+Kamphaeng Phet,62,Thailand
+Kanchanaburi,71,Thailand
+Khon Kaen,40,Thailand
+Krabi,81,Thailand
+Lampang,52,Thailand
+Lamphun,51,Thailand
+Loei,42,Thailand
+Lop Buri,16,Thailand
+Mae Hong Son,58,Thailand
+Maha Sarakham,44,Thailand
+Mukdahan,49,Thailand
+Nakhon Nayok,26,Thailand
+Nakhon Pathom,73,Thailand
+Nakhon Phanom,48,Thailand
+Nakhon Ratchasima,30,Thailand
+Nakhon Sawan,60,Thailand
+Nakhon Si Thammarat,80,Thailand
+Nan,55,Thailand
+Narathiwat,96,Thailand
+Nong Bua Lam Phu,39,Thailand
+Nong Khai,43,Thailand
+Nonthaburi,12,Thailand
+Pathum Thani,13,Thailand
+Pattani,94,Thailand
+Pattaya,S,Thailand
+Phangnga,82,Thailand
+Phatthalung,93,Thailand
+Phayao,56,Thailand
+Phetchabun,67,Thailand
+Phetchaburi,76,Thailand
+Phichit,66,Thailand
+Phitsanulok,65,Thailand
+Phra Nakhon Si Ayutthaya,14,Thailand
+Phrae,54,Thailand
+Phuket,83,Thailand
+Prachin Buri,25,Thailand
+Prachuap Khiri Khan,77,Thailand
+Ranong,85,Thailand
+Ratchaburi,70,Thailand
+Rayong,21,Thailand
+Roi Et,45,Thailand
+Sa Kaeo,27,Thailand
+Sakon Nakhon,47,Thailand
+Samut Prakan,11,Thailand
+Samut Sakhon,74,Thailand
+Samut Songkhram,75,Thailand
+Saraburi,19,Thailand
+Satun,91,Thailand
+Si Sa Ket,33,Thailand
+Sing Buri,17,Thailand
+Songkhla,90,Thailand
+Sukhothai,64,Thailand
+Suphan Buri,72,Thailand
+Surat Thani,84,Thailand
+Surin,32,Thailand
+Tak,63,Thailand
+Trang,92,Thailand
+Trat,23,Thailand
+Ubon Ratchathani,34,Thailand
+Udon Thani,41,Thailand
+Uthai Thani,61,Thailand
+Uttaradit,53,Thailand
+Yala,95,Thailand
+Yasothon,35,Thailand
+Acklins,AK,The Bahamas
+Berry Islands,BY,The Bahamas
+Bimini,BI,The Bahamas
+Black Point,BP,The Bahamas
+Cat Island,CI,The Bahamas
+Central Abaco,CO,The Bahamas
+Central Andros,CS,The Bahamas
+Central Eleuthera,CE,The Bahamas
+Crooked Island,CK,The Bahamas
+East Grand Bahama,EG,The Bahamas
+Exuma,EX,The Bahamas
+Freeport,FP,The Bahamas
+Grand Cay,GC,The Bahamas
+Harbour Island,HI,The Bahamas
+Hope Town,HT,The Bahamas
+Inagua,IN,The Bahamas
+Long Island,LI,The Bahamas
+Mangrove Cay,MC,The Bahamas
+Mayaguana,MG,The Bahamas
+Moore's Island,MI,The Bahamas
+New Providence,NP,The Bahamas
+North Abaco,NO,The Bahamas
+North Andros,NS,The Bahamas
+North Eleuthera,NE,The Bahamas
+Ragged Island,RI,The Bahamas
+Rum Cay,RC,The Bahamas
+San Salvador Island,SS,The Bahamas
+South Abaco,SO,The Bahamas
+South Andros,SA,The Bahamas
+South Eleuthera,SE,The Bahamas
+Spanish Wells,SW,The Bahamas
+West Grand Bahama,WG,The Bahamas
+Banjul,B,The Gambia
+Central River,M,The Gambia
+Lower River,L,The Gambia
+North Bank,N,The Gambia
+Upper River,U,The Gambia
+West Coast,W,The Gambia
+Aileu,AL,Timor-Leste
+Ainaro,AN,Timor-Leste
+Baucau,BA,Timor-Leste
+Bobonaro,BO,Timor-Leste
+Cova Lima,CO,Timor-Leste
+Dili,DI,Timor-Leste
+Ermera,ER,Timor-Leste
+Lautém,LA,Timor-Leste
+Liquiçá,LI,Timor-Leste
+Manatuto,MT,Timor-Leste
+Manufahi,MF,Timor-Leste
+Oecusse,OE,Timor-Leste
+Viqueque,VI,Timor-Leste
+Centrale,C,Togo
+Kara,K,Togo
+Maritime,M,Togo
+Plateaux,P,Togo
+Savanes,S,Togo
+Ha?apai,02,Tonga
+Niuas,03,Tonga
+Tongatapu,04,Tonga
+Vava?u,05,Tonga
+?Eua,01,Tonga
+Arima,ARI,Trinidad and Tobago
+Chaguanas,CHA,Trinidad and Tobago
+Couva-Tabaquite-Talparo,CTT,Trinidad and Tobago
+Diego Martin,DMN,Trinidad and Tobago
+Eastern Tobago,ETO,Trinidad and Tobago
+Penal-Debe,PED,Trinidad and Tobago
+Point Fortin,PTF,Trinidad and Tobago
+Port of Spain,POS,Trinidad and Tobago
+Princes Town,PRT,Trinidad and Tobago
+Rio Claro-Mayaro,MRC,Trinidad and Tobago
+San Fernando,SFO,Trinidad and Tobago
+San Juan-Laventille,SJL,Trinidad and Tobago
+Sangre Grande,SGE,Trinidad and Tobago
+Siparia,SIP,Trinidad and Tobago
+Tobago,TOB,Trinidad and Tobago
+Tunapuna-Piarco,TUP,Trinidad and Tobago
+Western Tobago,WTO,Trinidad and Tobago
+Ariana,12,Tunisia
+Ben Arous,13,Tunisia
+Bizerte,23,Tunisia
+Béja,31,Tunisia
+Gabès,81,Tunisia
+Gafsa,71,Tunisia
+Jendouba,32,Tunisia
+Kairouan,41,Tunisia
+Kasserine,42,Tunisia
+Kebili,73,Tunisia
+Kef,33,Tunisia
+Mahdia,53,Tunisia
+Manouba,14,Tunisia
+Medenine,82,Tunisia
+Monastir,52,Tunisia
+Nabeul,21,Tunisia
+Sfax,61,Tunisia
+Sidi Bouzid,43,Tunisia
+Siliana,34,Tunisia
+Sousse,51,Tunisia
+Tataouine,83,Tunisia
+Tozeur,72,Tunisia
+Tunis,11,Tunisia
+Zaghouan,22,Tunisia
+Adana,01,Turkey
+Ad?yaman,02,Turkey
+Afyonkarahisar,03,Turkey
+Aksaray,68,Turkey
+Amasya,05,Turkey
+Ankara,06,Turkey
+Antalya,07,Turkey
+Ardahan,75,Turkey
+Artvin,08,Turkey
+Ayd?n,09,Turkey
+A?r?,04,Turkey
+Bal?kesir,10,Turkey
+Bart?n,74,Turkey
+Batman,72,Turkey
+Bayburt,69,Turkey
+Bilecik,11,Turkey
+Bingöl,12,Turkey
+Bitlis,13,Turkey
+Bolu,14,Turkey
+Burdur,15,Turkey
+Bursa,16,Turkey
+Denizli,20,Turkey
+Diyarbak?r,21,Turkey
+Düzce,81,Turkey
+Edirne,22,Turkey
+Elaz??,23,Turkey
+Erzincan,24,Turkey
+Erzurum,25,Turkey
+Eski?ehir,26,Turkey
+Gaziantep,27,Turkey
+Giresun,28,Turkey
+Gümü?hane,29,Turkey
+Hakkâri,30,Turkey
+Hatay,31,Turkey
+Isparta,32,Turkey
+I?d?r,76,Turkey
+Kahramanmara?,46,Turkey
+Karabük,78,Turkey
+Karaman,70,Turkey
+Kars,36,Turkey
+Kastamonu,37,Turkey
+Kayseri,38,Turkey
+Kilis,79,Turkey
+Kocaeli,41,Turkey
+Konya,42,Turkey
+Kütahya,43,Turkey
+K?rklareli,39,Turkey
+K?r?kkale,71,Turkey
+K?r?ehir,40,Turkey
+Malatya,44,Turkey
+Manisa,45,Turkey
+Mardin,47,Turkey
+Mersin,33,Turkey
+Mu?la,48,Turkey
+Mu?,49,Turkey
+Nev?ehir,50,Turkey
+Ni?de,51,Turkey
+Ordu,52,Turkey
+Osmaniye,80,Turkey
+Rize,53,Turkey
+Sakarya,54,Turkey
+Samsun,55,Turkey
+Siirt,56,Turkey
+Sinop,57,Turkey
+Sivas,58,Turkey
+Tekirda?,59,Turkey
+Tokat,60,Turkey
+Trabzon,61,Turkey
+Tunceli,62,Turkey
+U?ak,64,Turkey
+Van,65,Turkey
+Yalova,77,Turkey
+Yozgat,66,Turkey
+Zonguldak,67,Turkey
+Çanakkale,17,Turkey
+Çank?r?,18,Turkey
+Çorum,19,Turkey
+?stanbul,34,Turkey
+?zmir,35,Turkey
+?anl?urfa,63,Turkey
+??rnak,73,Turkey
+Ahal,A,Turkmenistan
+Ashgabat,S,Turkmenistan
+Balkan,B,Turkmenistan
+Da?oguz,D,Turkmenistan
+Lebap,L,Turkmenistan
+Mary,M,Turkmenistan
+Grand Turk,05,Turks and Caicos Islands
+Middle Caicos,03,Turks and Caicos Islands
+North Caicos,02,Turks and Caicos Islands
+Providenciales,01,Turks and Caicos Islands
+Salt Cay,06,Turks and Caicos Islands
+South Caicos,04,Turks and Caicos Islands
+Funafuti,FUN,Tuvalu
+Nanumanga,NMG,Tuvalu
+Nanumea,NMA,Tuvalu
+Niutao Island Council,NIT,Tuvalu
+Nui,NUI,Tuvalu
+Nukufetau,NKF,Tuvalu
+Nukulaelae,NKL,Tuvalu
+Vaitupu,VAI,Tuvalu
+Abim,314,Uganda
+Adjumani,301,Uganda
+Agago,322,Uganda
+Alebtong,323,Uganda
+Amolatar,315,Uganda
+Amudat,324,Uganda
+Amuria,216,Uganda
+Amuru,316,Uganda
+Apac,302,Uganda
+Arua,303,Uganda
+Budaka,217,Uganda
+Bududa,218,Uganda
+Bugiri,201,Uganda
+Bugweri,235,Uganda
+Buhweju,420,Uganda
+Buikwe,117,Uganda
+Bukedea,219,Uganda
+Bukomansimbi,118,Uganda
+Bukwo,220,Uganda
+Bulambuli,225,Uganda
+Buliisa,416,Uganda
+Bundibugyo,401,Uganda
+Bunyangabu,430,Uganda
+Bushenyi,402,Uganda
+Busia,202,Uganda
+Butaleja,221,Uganda
+Butambala,119,Uganda
+Butebo,233,Uganda
+Buvuma,120,Uganda
+Buyende,226,Uganda
+Central,C,Uganda
+Dokolo,317,Uganda
+Eastern,E,Uganda
+Gomba,121,Uganda
+Gulu,304,Uganda
+Hoima,403,Uganda
+Ibanda,417,Uganda
+Iganga,203,Uganda
+Isingiro,418,Uganda
+Jinja,204,Uganda
+Kaabong,318,Uganda
+Kabale,404,Uganda
+Kabarole,405,Uganda
+Kaberamaido,213,Uganda
+Kagadi,427,Uganda
+Kakumiro,428,Uganda
+Kalaki,237,Uganda
+Kalangala,101,Uganda
+Kaliro,222,Uganda
+Kalungu,122,Uganda
+Kampala,102,Uganda
+Kamuli,205,Uganda
+Kamwenge,413,Uganda
+Kanungu,414,Uganda
+Kapchorwa,206,Uganda
+Kapelebyong,236,Uganda
+Karenga,335,Uganda
+Kasanda,126,Uganda
+Kasese,406,Uganda
+Katakwi,207,Uganda
+Kayunga,112,Uganda
+Kazo,433,Uganda
+Kibaale,407,Uganda
+Kiboga,103,Uganda
+Kibuku,227,Uganda
+Kikuube,432,Uganda
+Kiruhura,419,Uganda
+Kiryandongo,421,Uganda
+Kisoro,408,Uganda
+Kitagwenda,434,Uganda
+Kitgum,305,Uganda
+Koboko,319,Uganda
+Kole,325,Uganda
+Kotido,306,Uganda
+Kumi,208,Uganda
+Kwania,333,Uganda
+Kween,228,Uganda
+Kyankwanzi,123,Uganda
+Kyegegwa,422,Uganda
+Kyenjojo,415,Uganda
+Kyotera,125,Uganda
+Lamwo,326,Uganda
+Lira,307,Uganda
+Luuka,229,Uganda
+Luwero,104,Uganda
+Lwengo,124,Uganda
+Lyantonde,114,Uganda
+Madi-Okollo,336,Uganda
+Manafwa,223,Uganda
+Maracha,320,Uganda
+Masaka,105,Uganda
+Masindi,409,Uganda
+Mayuge,214,Uganda
+Mbale,209,Uganda
+Mbarara,410,Uganda
+Mitooma,423,Uganda
+Mityana,115,Uganda
+Moroto,308,Uganda
+Moyo,309,Uganda
+Mpigi,106,Uganda
+Mubende,107,Uganda
+Mukono,108,Uganda
+Nabilatuk,334,Uganda
+Nakapiripirit,311,Uganda
+Nakaseke,116,Uganda
+Nakasongola,109,Uganda
+Namayingo,230,Uganda
+Namisindwa,234,Uganda
+Namutumba,224,Uganda
+Napak,327,Uganda
+Nebbi,310,Uganda
+Ngora,231,Uganda
+Northern,N,Uganda
+Ntoroko,424,Uganda
+Ntungamo,411,Uganda
+Nwoya,328,Uganda
+Obongi,337,Uganda
+Omoro,331,Uganda
+Otuke,329,Uganda
+Oyam,321,Uganda
+Pader,312,Uganda
+Pakwach,332,Uganda
+Pallisa,210,Uganda
+Rakai,110,Uganda
+Rubanda,429,Uganda
+Rubirizi,425,Uganda
+Rukiga,431,Uganda
+Rukungiri,412,Uganda
+Rwampara,435,Uganda
+Sembabule,111,Uganda
+Serere,232,Uganda
+Sheema,426,Uganda
+Sironko,215,Uganda
+Soroti,211,Uganda
+Tororo,212,Uganda
+Wakiso,113,Uganda
+Western,W,Uganda
+Yumbe,313,Uganda
+Zombo,330,Uganda
+Autonomous Republic of Crimea,43,Ukraine
+Cherkaska,71,Ukraine
+Chernihivska,74,Ukraine
+Chernivetska,77,Ukraine
+Dnipropetrovska,12,Ukraine
+Donetska,14,Ukraine
+Ivano-Frankivska,26,Ukraine
+Kharkivska,63,Ukraine
+Khersonska,65,Ukraine
+Khmelnytska,68,Ukraine
+Kirovohradska,35,Ukraine
+Kyiv,30,Ukraine
+Kyivska,32,Ukraine
+Luhanska,09,Ukraine
+Lvivska,46,Ukraine
+Mykolaivska,48,Ukraine
+Odeska,51,Ukraine
+Poltavska,53,Ukraine
+Rivnenska,56,Ukraine
+Sevastopol,40,Ukraine
+Sumska,59,Ukraine
+Ternopilska,61,Ukraine
+Vinnytska,05,Ukraine
+Volynska,07,Ukraine
+Zakarpatska,21,Ukraine
+Zaporizka,23,Ukraine
+Zhytomyrska,18,Ukraine
+Abu Dhabi,AZ,United Arab Emirates
+Ajman,AJ,United Arab Emirates
+Dubai,DU,United Arab Emirates
+Fujairah,FU,United Arab Emirates
+Ras Al Khaimah,RK,United Arab Emirates
+Sharjah,SH,United Arab Emirates
+Umm Al Quwain,UQ,United Arab Emirates
+Aberdeen,ABE,United Kingdom
+Aberdeenshire,ABD,United Kingdom
+Angus,ANS,United Kingdom
+Antrim and Newtownabbey,ANN,United Kingdom
+Ards and North Down,AND,United Kingdom
+Argyll and Bute,AGB,United Kingdom
+"Armagh, Banbridge and Craigavon",ABC,United Kingdom
+Barking and Dagenham,BDG,United Kingdom
+Barnet,BNE,United Kingdom
+Barnsley,BNS,United Kingdom
+Bath and North East Somerset,BAS,United Kingdom
+Bedford,BDF,United Kingdom
+Belfast,BFS,United Kingdom
+Bexley,BEX,United Kingdom
+Birmingham,BIR,United Kingdom
+Blackburn with Darwen,BBD,United Kingdom
+Blackpool,BPL,United Kingdom
+Blaenau Gwent,BGW,United Kingdom
+Bolton,BOL,United Kingdom
+"Bournemouth, Christchurch and Poole",BCP,United Kingdom
+Bracknell Forest,BRC,United Kingdom
+Bradford,BRD,United Kingdom
+Brent,BEN,United Kingdom
+Bridgend,BGE,United Kingdom
+Brighton and Hove,BNH,United Kingdom
+Bristol,BST,United Kingdom
+Bromley,BRY,United Kingdom
+Buckinghamshire,BKM,United Kingdom
+Bury,BUR,United Kingdom
+Caerphilly,CAY,United Kingdom
+Calderdale,CLD,United Kingdom
+Cambridgeshire,CAM,United Kingdom
+Camden,CMD,United Kingdom
+Cardiff,CRF,United Kingdom
+Carmarthenshire,CMN,United Kingdom
+Causeway Coast and Glens,CCG,United Kingdom
+Central Bedfordshire,CBF,United Kingdom
+Ceredigion,CGN,United Kingdom
+Cheshire East,CHE,United Kingdom
+Cheshire West and Chester,CHW,United Kingdom
+City of Kingston upon Hull,KHL,United Kingdom
+City of Southampton,STH,United Kingdom
+Clackmannanshire,CLK,United Kingdom
+Conwy,CWY,United Kingdom
+Cornwall,CON,United Kingdom
+Coventry,COV,United Kingdom
+Croydon,CRY,United Kingdom
+Cumbria,CMA,United Kingdom
+Darlington,DAL,United Kingdom
+Denbighshire,DEN,United Kingdom
+Derby,DER,United Kingdom
+Derbyshire,DBY,United Kingdom
+Derry City and Strabane,DRS,United Kingdom
+Devon,DEV,United Kingdom
+Doncaster,DNC,United Kingdom
+Dorset,DOR,United Kingdom
+Dudley,DUD,United Kingdom
+Dumfries and Galloway,DGY,United Kingdom
+Dundee,DND,United Kingdom
+Durham,DUR,United Kingdom
+Ealing,EAL,United Kingdom
+East Ayrshire,EAY,United Kingdom
+East Dunbartonshire,EDU,United Kingdom
+East Lothian,ELN,United Kingdom
+East Renfrewshire,ERW,United Kingdom
+East Riding of Yorkshire,ERY,United Kingdom
+East Sussex,ESX,United Kingdom
+Edinburgh,EDH,United Kingdom
+Enfield,ENF,United Kingdom
+England,ENG,United Kingdom
+Essex,ESS,United Kingdom
+Falkirk,FAL,United Kingdom
+Fermanagh and Omagh,FMO,United Kingdom
+Fife,FIF,United Kingdom
+Flintshire,FLN,United Kingdom
+Gateshead,GAT,United Kingdom
+Glasgow,GLG,United Kingdom
+Gloucestershire,GLS,United Kingdom
+Greenwich,GRE,United Kingdom
+Gwynedd,GWN,United Kingdom
+Hackney,HCK,United Kingdom
+Halton,HAL,United Kingdom
+Hammersmith and Fulham,HMF,United Kingdom
+Hampshire,HAM,United Kingdom
+Haringey,HRY,United Kingdom
+Harrow,HRW,United Kingdom
+Hartlepool,HPL,United Kingdom
+Havering,HAV,United Kingdom
+Herefordshire,HEF,United Kingdom
+Hertfordshire,HRT,United Kingdom
+Highland,HLD,United Kingdom
+Hillingdon,HIL,United Kingdom
+Hounslow,HNS,United Kingdom
+Inverclyde,IVC,United Kingdom
+Isle of Anglesey,AGY,United Kingdom
+Isle of Wight,IOW,United Kingdom
+Isles of Scilly,IOS,United Kingdom
+Islington,ISL,United Kingdom
+Kensington and Chelsea,KEC,United Kingdom
+Kent,KEN,United Kingdom
+Kingston upon Thames,KTT,United Kingdom
+Kirklees,KIR,United Kingdom
+Knowsley,KWL,United Kingdom
+Lambeth,LBH,United Kingdom
+Lancashire,LAN,United Kingdom
+Leeds,LDS,United Kingdom
+Leicester,LCE,United Kingdom
+Leicestershire,LEC,United Kingdom
+Lewisham,LEW,United Kingdom
+Lincolnshire,LIN,United Kingdom
+Lisburn and Castlereagh,LBC,United Kingdom
+Liverpool,LIV,United Kingdom
+London,LND,United Kingdom
+Luton,LUT,United Kingdom
+Manchester,MAN,United Kingdom
+Medway,MDW,United Kingdom
+Merthyr Tydfil,MTY,United Kingdom
+Merton,MRT,United Kingdom
+Mid Ulster,MUL,United Kingdom
+Mid and East Antrim,MEA,United Kingdom
+Middlesbrough,MDB,United Kingdom
+Midlothian,MLN,United Kingdom
+Milton Keynes,MIK,United Kingdom
+Monmouthshire,MON,United Kingdom
+Moray,MRY,United Kingdom
+Neath Port Talbot,NTL,United Kingdom
+Newcastle upon Tyne,NET,United Kingdom
+Newham,NWM,United Kingdom
+Newport,NWP,United Kingdom
+"Newry, Mourne and Down",NMD,United Kingdom
+Norfolk,NFK,United Kingdom
+North Ayrshire,NAY,United Kingdom
+North East Lincolnshire,NEL,United Kingdom
+North Lanarkshire,NLK,United Kingdom
+North Lincolnshire,NLN,United Kingdom
+North Northamptonshire,NNH,United Kingdom
+North Somerset,NSM,United Kingdom
+North Tyneside,NTY,United Kingdom
+North Yorkshire,NYK,United Kingdom
+Northern Ireland,NIR,United Kingdom
+Northumberland,NBL,United Kingdom
+Nottingham,NGM,United Kingdom
+Nottinghamshire,NTT,United Kingdom
+Oldham,OLD,United Kingdom
+Orkney Islands,ORK,United Kingdom
+Outer Hebrides,ELS,United Kingdom
+Oxfordshire,OXF,United Kingdom
+Pembrokeshire,PEM,United Kingdom
+Perth and Kinross,PKN,United Kingdom
+Peterborough,PTE,United Kingdom
+Plymouth,PLY,United Kingdom
+Portsmouth,POR,United Kingdom
+Powys,POW,United Kingdom
+Reading,RDG,United Kingdom
+Redbridge,RDB,United Kingdom
+Redcar and Cleveland,RCC,United Kingdom
+Renfrewshire,RFW,United Kingdom
+Rhondda Cynon Taf,RCT,United Kingdom
+Richmond upon Thames,RIC,United Kingdom
+Rochdale,RCH,United Kingdom
+Rotherham,ROT,United Kingdom
+Rutland,RUT,United Kingdom
+Salford,SLF,United Kingdom
+Sandwell,SAW,United Kingdom
+Scotland,SCT,United Kingdom
+Scottish Borders,SCB,United Kingdom
+Sefton,SFT,United Kingdom
+Sheffield,SHF,United Kingdom
+Shetland Islands,ZET,United Kingdom
+Shropshire,SHR,United Kingdom
+Slough,SLG,United Kingdom
+Solihull,SOL,United Kingdom
+Somerset,SOM,United Kingdom
+South Ayrshire,SAY,United Kingdom
+South Gloucestershire,SGC,United Kingdom
+South Lanarkshire,SLK,United Kingdom
+South Tyneside,STY,United Kingdom
+Southend-on-Sea,SOS,United Kingdom
+Southwark,SWK,United Kingdom
+St Helens,SHN,United Kingdom
+Staffordshire,STS,United Kingdom
+Stirling,STG,United Kingdom
+Stockport,SKP,United Kingdom
+Stockton-on-Tees,STT,United Kingdom
+Stoke-on-Trent,STE,United Kingdom
+Suffolk,SFK,United Kingdom
+Sunderland,SND,United Kingdom
+Surrey,SRY,United Kingdom
+Sutton,STN,United Kingdom
+Swansea,SWA,United Kingdom
+Swindon,SWD,United Kingdom
+Tameside,TAM,United Kingdom
+Telford and Wrekin,TFW,United Kingdom
+Thurrock,THR,United Kingdom
+Torbay,TOB,United Kingdom
+Torfaen,TOF,United Kingdom
+Tower Hamlets,TWH,United Kingdom
+Trafford,TRF,United Kingdom
+Vale of Glamorgan,VGL,United Kingdom
+Wakefield,WKF,United Kingdom
+Wales,WLS,United Kingdom
+Walsall,WLL,United Kingdom
+Waltham Forest,WFT,United Kingdom
+Wandsworth,WND,United Kingdom
+Warrington,WRT,United Kingdom
+Warwickshire,WAR,United Kingdom
+West Berkshire,WBK,United Kingdom
+West Dunbartonshire,WDU,United Kingdom
+West Lothian,WLN,United Kingdom
+West Northamptonshire,WNH,United Kingdom
+West Sussex,WSX,United Kingdom
+Westminster,WSM,United Kingdom
+Wigan,WGN,United Kingdom
+Wiltshire,WIL,United Kingdom
+Windsor and Maidenhead,WNM,United Kingdom
+Wirral,WRL,United Kingdom
+Wokingham,WOK,United Kingdom
+Wolverhampton,WLV,United Kingdom
+Worcestershire,WOR,United Kingdom
+Wrexham,WRX,United Kingdom
+York,YOR,United Kingdom
+Alabama,AL,United States
+Alaska,AK,United States
+American Samoa,AS,United States
+Arizona,AZ,United States
+Arkansas,AR,United States
+Armed Forces Europe,AE,United States
+Armed Forces Pacific,AP,United States
+Armed Forces of the Americas,AA,United States
+California,CA,United States
+Colorado,CO,United States
+Connecticut,CT,United States
+Delaware,DE,United States
+District of Columbia,DC,United States
+Florida,FL,United States
+Georgia,GA,United States
+Guam,GU,United States
+Hawaii,HI,United States
+Idaho,ID,United States
+Illinois,IL,United States
+Indiana,IN,United States
+Iowa,IA,United States
+Kansas,KS,United States
+Kentucky,KY,United States
+Louisiana,LA,United States
+Maine,ME,United States
+Maryland,MD,United States
+Massachusetts,MA,United States
+Michigan,MI,United States
+Minnesota,MN,United States
+Mississippi,MS,United States
+Missouri,MO,United States
+Montana,MT,United States
+Nebraska,NE,United States
+Nevada,NV,United States
+New Hampshire,NH,United States
+New Jersey,NJ,United States
+New Mexico,NM,United States
+New York,NY,United States
+North Carolina,NC,United States
+North Dakota,ND,United States
+Northern Mariana Islands,MP,United States
+Ohio,OH,United States
+Oklahoma,OK,United States
+Oregon,OR,United States
+Pennsylvania,PA,United States
+Puerto Rico,PR,United States
+Rhode Island,RI,United States
+South Carolina,SC,United States
+South Dakota,SD,United States
+Tennessee,TN,United States
+Texas,TX,United States
+United States Minor Outlying Islands,UM,United States
+United States Virgin Islands,VI,United States
+Utah,UT,United States
+Vermont,VT,United States
+Virginia,VA,United States
+Washington,WA,United States
+West Virginia,WV,United States
+Wisconsin,WI,United States
+Wyoming,WY,United States
+Baker Island,81,United States Minor Outlying Islands
+Howland Island,84,United States Minor Outlying Islands
+Jarvis Island,86,United States Minor Outlying Islands
+Johnston Atoll,67,United States Minor Outlying Islands
+Kingman Reef,89,United States Minor Outlying Islands
+Midway Islands,71,United States Minor Outlying Islands
+Navassa Island,76,United States Minor Outlying Islands
+Palmyra Atoll,95,United States Minor Outlying Islands
+Wake Island,79,United States Minor Outlying Islands
+Artigas,AR,Uruguay
+Canelones,CA,Uruguay
+Cerro Largo,CL,Uruguay
+Colonia,CO,Uruguay
+Durazno,DU,Uruguay
+Flores,FS,Uruguay
+Florida,FD,Uruguay
+Lavalleja,LA,Uruguay
+Maldonado,MA,Uruguay
+Montevideo,MO,Uruguay
+Paysandú,PA,Uruguay
+Rivera,RV,Uruguay
+Rocha,RO,Uruguay
+Río Negro,RN,Uruguay
+Salto,SA,Uruguay
+San José,SJ,Uruguay
+Soriano,SO,Uruguay
+Tacuarembó,TA,Uruguay
+Treinta y Tres,TT,Uruguay
+Andijan,AN,Uzbekistan
+Bukhara,BU,Uzbekistan
+Fergana,FA,Uzbekistan
+Jizzakh,JI,Uzbekistan
+Karakalpakstan,QR,Uzbekistan
+Namangan,NG,Uzbekistan
+Navoiy,NW,Uzbekistan
+Qashqadaryo,QA,Uzbekistan
+Samarqand,SA,Uzbekistan
+Sirdaryo,SI,Uzbekistan
+Surxondaryo,SU,Uzbekistan
+Tashkent,TK,Uzbekistan
+Tashkent,TO,Uzbekistan
+Xorazm,XO,Uzbekistan
+Malampa,MAP,Vanuatu
+Penama,PAM,Vanuatu
+Sanma,SAM,Vanuatu
+Shefa,SEE,Vanuatu
+Tafea,TAE,Vanuatu
+Torba,TOB,Vanuatu
+Amazonas,Z,Venezuela
+Anzoátegui,B,Venezuela
+Apure,C,Venezuela
+Aragua,D,Venezuela
+Barinas,E,Venezuela
+Bolívar,F,Venezuela
+Carabobo,G,Venezuela
+Cojedes,H,Venezuela
+Delta Amacuro,Y,Venezuela
+Distrito Capital,A,Venezuela
+Falcón,I,Venezuela
+Guárico,J,Venezuela
+La Guaira,X,Venezuela
+Lara,K,Venezuela
+Miranda,M,Venezuela
+Monagas,N,Venezuela
+Mérida,L,Venezuela
+Nueva Esparta,O,Venezuela
+Portuguesa,P,Venezuela
+Sucre,R,Venezuela
+Trujillo,T,Venezuela
+Táchira,S,Venezuela
+Venezuela,W,Venezuela
+Yaracuy,U,Venezuela
+Zulia,V,Venezuela
+An Giang,44,Vietnam
+B?c Ninh,56,Vietnam
+Cao B?ng,04,Vietnam
+Cà Mau,59,Vietnam
+C?n Th?,CT,Vietnam
+Gia Lai,30,Vietnam
+Hà N?i,HN,Vietnam
+Hà T?nh,23,Vietnam
+H?ng Yên,66,Vietnam
+H?i Phòng,HP,Vietnam
+H? Chí Minh,SG,Vietnam
+Khánh Hòa,34,Vietnam
+Lai Châu,01,Vietnam
+Lào Cai,02,Vietnam
+Lâm ??ng,35,Vietnam
+L?ng S?n,09,Vietnam
+Ngh? An,22,Vietnam
+Ninh Bình,18,Vietnam
+Phú Th?,68,Vietnam
+Qu?ng Ngãi,29,Vietnam
+Qu?ng Ninh,13,Vietnam
+Qu?ng Tr?,25,Vietnam
+S?n La,05,Vietnam
+Thanh Hóa,21,Vietnam
+Thái Nguyên,69,Vietnam
+Th?a Thiên-Hu?,26,Vietnam
+Tuyên Quang,07,Vietnam
+Tây Ninh,37,Vietnam
+V?nh Long,49,Vietnam
+?i?n Biên,71,Vietnam
+?à N?ng,DN,Vietnam
+??k L?k,33,Vietnam
+??ng Nai,39,Vietnam
+??ng Tháp,45,Vietnam
+Saint Croix,SC,Virgin Islands (US)
+Saint John,SJ,Virgin Islands (US)
+Saint Thomas,ST,Virgin Islands (US)
+Alo,AL,Wallis and Futuna Islands
+Sigave,SG,Wallis and Futuna Islands
+Uvea,UV,Wallis and Futuna Islands
+Abyan,AB,Yemen
+Ad Dali',DA,Yemen
+Adan,AD,Yemen
+Al Bayda',BA,Yemen
+Al Hudaydah,HU,Yemen
+Al Jawf,JA,Yemen
+Al Mahrah,MR,Yemen
+Al Mahwit,MW,Yemen
+Amanat Al Asimah,SA,Yemen
+Amran,AM,Yemen
+Dhamar,DH,Yemen
+Hadhramaut,HD,Yemen
+Hajjah,HJ,Yemen
+Ibb,IB,Yemen
+Lahij,LA,Yemen
+Ma'rib,MA,Yemen
+Raymah,RA,Yemen
+Saada,SD,Yemen
+Sana'a,SN,Yemen
+Shabwah,SH,Yemen
+Socotra,SU,Yemen
+Ta'izz,TA,Yemen
+Central,02,Zambia
+Copperbelt,08,Zambia
+Eastern,03,Zambia
+Luapula,04,Zambia
+Lusaka,09,Zambia
+Muchinga,10,Zambia
+Northern,05,Zambia
+Northwestern,06,Zambia
+Southern,07,Zambia
+Western,01,Zambia
+Bulawayo,BU,Zimbabwe
+Harare,HA,Zimbabwe
+Manicaland,MA,Zimbabwe
+Mashonaland Central,MC,Zimbabwe
+Mashonaland East,ME,Zimbabwe
+Mashonaland West,MW,Zimbabwe
+Masvingo,MV,Zimbabwe
+Matabeleland North,MN,Zimbabwe
+Matabeleland South,MS,Zimbabwe
+Midlands,MI,Zimbabwe

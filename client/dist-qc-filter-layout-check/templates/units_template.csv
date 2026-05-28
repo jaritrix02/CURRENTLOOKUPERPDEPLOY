@@ -1,0 +1,30 @@
+UnitCode,UnitName,Description,DecimalPlaces,IsBaseUnit,ConversionFactor
+BAG,Bag,Standard Bag,1,TRUE,1
+BTL,Bottle,Standard Bottle,1,TRUE,1
+BOX,Box,Standard Box,1,TRUE,1
+BDL,Bundle,Bundle of items,1,TRUE,1
+CMP,Campers,Campers Unit,1,TRUE,1
+CAN,Can,Standard Can,1,TRUE,1
+EA,Each,Single Unit,1,TRUE,1
+FT,Feet,Linear Feet,2,TRUE,1
+IN,Inches,Linear Inches,2,TRUE,1
+KG,Kilogram,Weight in KG,3,TRUE,1
+LOT,Lot,Lot Quantity,1,TRUE,1
+LTR,Liter,Volume in Liters,3,TRUE,1
+MTR,Meter,Linear Meters,2,TRUE,1
+NOS,Numbers,Numeric Count,1,TRUE,1
+PKT,Packet,Small Packet,1,TRUE,1
+PR,Pair,Two Pieces,2,TRUE,1
+PCS,Pieces,Individual Pieces,1,TRUE,1
+ROLL,Roll,Rolled Material,1,TRUE,1
+SET,Set,Set of items,1,TRUE,1
+SQFT,Square Feet,Area Measurement,2,TRUE,1
+GMS,Grams,Weight in Grams,2,TRUE,1
+MM,Millimeters,Linear Millimeters,2,TRUE,1
+MT,Metric Tonne,Bulk Weight,3,TRUE,1
+DZ,Dozen,12 Quantity,1,TRUE,1
+CTN,Carton,Outer Box/Carton,1,TRUE,1
+PLT,Pallet,Large Pallet,1,TRUE,1
+ML,Milliliter,Liquid Volume,2,TRUE,1
+YD,Yard,Linear Yard,2,TRUE,1
+LBS,Pounds,Weight in Pounds,2,TRUE,1

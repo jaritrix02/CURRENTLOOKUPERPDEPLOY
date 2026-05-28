@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+RPM001,Machine Repair Kit,REPAIR_MAINTENANCE,Maintenance,SET,84879000,Machinery parts,9,9,18,Yes,RPM001-OPENING,0,0,0,,Repair And Maintenance import item,Active

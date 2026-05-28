@@ -1,0 +1,25 @@
+node_modules/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs and local process output
+*.log
+*.out.log
+*.err.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build/tooling cache
+dist/
+build/
+*.timestamp-*.mjs
+.vite/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

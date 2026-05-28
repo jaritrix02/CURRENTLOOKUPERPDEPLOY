@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/indentsController');
+const { protect } = require('../middleware/auth');
+router.use(protect);
+router.get('/', c.getIndents);
+router.get('/sales-order-references', c.getSalesOrderReferences);
+router.get('/material-options', c.getMaterialOptions);
+router.get('/:id', c.getIndentById);
+router.post('/', c.createIndent);
+router.put('/:id', c.updateIndent);
+router.put('/:id/approve', c.approveIndent);
+router.put('/:id/reopen-approval', c.reopenIndentApproval);
+router.put('/:id/short', c.shortIndent);
+router.put('/:id/close', c.closeIndent);
+router.delete('/:id', c.deleteIndent);
+module.exports = router;

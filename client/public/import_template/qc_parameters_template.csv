@@ -1,0 +1,3 @@
+Parameter Name,Parameter Type,Standard Value,Tolerance,Unit,Status
+Thickness,Numeric,10,+/- 0.5,MM,Active
+Visual Approval,YES_NO,YES,,,

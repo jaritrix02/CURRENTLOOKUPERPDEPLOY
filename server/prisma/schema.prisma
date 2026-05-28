@@ -1,0 +1,1705 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── ENUMS ───────────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  HOD
+  MANAGER
+  SUPERVISOR
+  PURCHASE
+  STORE
+  HR
+  QC
+  GATE
+  SALES
+  MAINTENANCE
+  STAFF
+}
+
+enum IndentType {
+  OPEN_INDENT
+  AGAINST_ORDER
+  PRODUCTION
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+enum StoreType {
+  RAW_MATERIAL
+  SEMI_FINISHED_1
+  SEMI_FINISHED_2
+  FINISHED
+  FLOOR
+  CONSUMABLE
+  FIXED_ASSET
+  TOOLS_FIXTURES
+  MEASUREMENT_INSTRUMENT
+  SERVICE_ITEM
+  PACKING_MATERIAL
+  REPAIR_MAINTENANCE
+  CNC_TOOLING
+  VMC_TOOLING
+  TOOLING
+  WASTAGE_SCRAP
+}
+
+enum ItemType {
+  RAW_MATERIAL
+  SEMI_FINISHED
+  FINISHED
+  CONSUMABLE
+  FIXED_ASSET
+  TOOLS_FIXTURES
+  MEASUREMENT_INSTRUMENT
+  SERVICE_ITEM
+  PACKING_MATERIAL
+  REPAIR_MAINTENANCE
+  CNC_TOOLING
+  VMC_TOOLING
+  TOOLING
+  WASTAGE_SCRAP
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  HALF_DAY
+  LATE
+  LEAVE
+  WEEKOFF
+  HOLIDAY
+}
+
+enum QCStage {
+  INCOMING
+  RAW_MATERIAL_TEST
+  SEMI_FINISHED
+  PROCESS
+  FINAL
+}
+
+enum MovementType {
+  IN
+  OUT
+  TRANSFER
+}
+
+enum GSTType {
+  CGST
+  SGST
+  IGST
+}
+
+enum LeaveType {
+  ANNUAL
+  SICK
+  MATERNITY
+  PATERNITY
+  COMPASSIONATE
+  UNPAID
+  WFH
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum DocumentCategory {
+  ID_PROOF
+  ADDRESS_PROOF
+  EDUCATION
+  EXPERIENCE
+  MEDICAL
+  BANK
+  OTHERS
+}
+
+enum PerformanceRating {
+  POOR
+  NEEDS_IMPROVEMENT
+  MEETS_EXPECTATIONS
+  EXCEEDS_EXPECTATIONS
+  OUTSTANDING
+}
+
+enum GoalStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+// ─── USER & PERMISSIONS ──────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(STAFF)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  permissions   ModulePermission[]
+  employee      Employee?
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("GENERAL") // LEAVE, ADVANCE, GATE_PASS, etc.
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model ModulePermission {
+  id              String  @id @default(uuid())
+  userId          String
+  moduleName      String
+  canRead         Boolean @default(false)
+  canWrite        Boolean @default(false)
+  canExecute      Boolean @default(false)
+  canImport       Boolean @default(false)
+  canExport       Boolean @default(false)
+  canDeleteSingle Boolean @default(false)
+  canDeleteMulti  Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleName])
+  @@map("module_permissions")
+}
+
+model AccessLevelOption {
+  id        String   @id @default(uuid())
+  label     String   @unique
+  value     String   @unique
+  baseRole  Role     @default(STAFF)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("access_level_options")
+}
+
+// ─── HR MODULE ────────────────────────────────────────────────────────────────
+
+model Employee {
+  id                    String    @id @default(uuid())
+  employeeCode          String    @unique
+  userId                String?   @unique
+  name                  String
+  fatherName            String?
+  department            String
+  designation           String
+  employeeCategory      String?   @default("Staff")
+  employeeType          String?   @default("Full-Time")
+  salary                Float
+  phone                 String    @db.VarChar(10)
+  email                 String
+  uanNumber             String?
+  esiNumber             String?
+  aadharNumber          String?   @unique @db.VarChar(12)
+  panNumber             String?   @unique @db.Char(10)
+  alternativeNumber     String?
+  accountNo             String?
+  bankName              String?
+  ifscCode              String?
+  memberId              String?
+  biometricId           String?   @unique
+  paymode               String?   @default("Bank Transfer")
+  dateOfBirth           DateTime? @db.Date
+  joiningDate           DateTime
+  resignationDate       DateTime?
+  profileImage          String?
+  aadharFile            String?
+  panFile               String?
+  aadharNumberEncrypted String?   @db.Text
+  panNumberEncrypted    String?   @db.Text
+  aadharIv              String?   @db.Char(24)
+  panIv                 String?   @db.Char(24)
+  isActive              Boolean   @default(true)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user               User?              @relation(fields: [userId], references: [id])
+  attendance         Attendance[]
+  biometricLogs      AttendanceRawLog[]
+  issuedMaterial     MaterialIssue[]    @relation("IssuedBy")
+  indents            Indent[]
+  salarySlips        SalarySlip[]
+  employeeAdvances   EmployeeAdvance[]
+  employeeGatePasses EmployeeGatePass[]
+
+  documents          EmployeeDocument[]
+  leaveRequests      LeaveRequest[]      @relation("LeaveRequests")
+  leaveBalances      LeaveBalance[]      @relation("LeaveBalances")
+  performanceReviews PerformanceReview[] @relation("EmployeeReviews")
+  goals              Goal[]              @relation("EmployeeGoals")
+  reviewerOf         PerformanceReview[] @relation("ReviewerOf")
+  trainings          EmployeeTraining[]
+
+  @@map("employees")
+}
+
+// ─── LEAVE MANAGEMENT MODULE ───────────────────────────────────────────────────
+
+model LeavePolicy {
+  id                 String   @id @default(uuid())
+  name               String   @unique // e.g., "Annual Leave", "Sick Leave"
+  description        String?
+  paid               Boolean  @default(true)
+  allowedDays        Int      @default(0) // 0 = unlimited
+  carryForward       Boolean  @default(false)
+  requiresAttachment Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  balances LeaveBalance[]
+  requests LeaveRequest[]
+
+  @@map("leave_policies")
+}
+
+model LeaveBalance {
+  id            String   @id @default(uuid())
+  employeeId    String
+  leavePolicyId String
+  year          Int
+  totalDays     Float    @default(0)
+  usedDays      Float    @default(0)
+  pendingDays   Float    @default(0)
+  carriedOver   Float    @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  employee    Employee    @relation("LeaveBalances", fields: [employeeId], references: [id], onDelete: Cascade)
+  leavePolicy LeavePolicy @relation(fields: [leavePolicyId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, leavePolicyId, year])
+  @@map("leave_balances")
+}
+
+model LeaveRequest {
+  id                String      @id @default(uuid())
+  employeeId        String
+  leavePolicyId     String
+  fromDate          DateTime    @db.Date
+  toDate            DateTime    @db.Date
+  totalDays         Float
+  requestedFromDate DateTime?   @db.Date
+  requestedToDate   DateTime?   @db.Date
+  approvedFromDate  DateTime?   @db.Date
+  approvedToDate    DateTime?   @db.Date
+  approvedDays      Float?
+  reason            String?
+  status            LeaveStatus @default(PENDING)
+  approvedBy        String?
+  approvedAt        DateTime?
+  rejectionReason   String?
+  attachmentUrl     String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  employee    Employee    @relation("LeaveRequests", fields: [employeeId], references: [id])
+  leavePolicy LeavePolicy @relation(fields: [leavePolicyId], references: [id])
+
+  @@map("leave_requests")
+}
+
+// ─── PERFORMANCE MANAGEMENT MODULE ────────────────────────────────────────────
+
+model ReviewCycle {
+  id        String   @id @default(uuid())
+  name      String // e.g., "H1 2026", "Annual 2026"
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reviews PerformanceReview[]
+  goals   Goal[]
+
+  @@map("review_cycles")
+}
+
+model PerformanceReview {
+  id            String             @id @default(uuid())
+  employeeId    String
+  reviewCycleId String
+  reviewerId    String? // Manager/HR conducting review
+  overallRating PerformanceRating?
+  summary       String?
+  strengths     String? // JSON array
+  improvements  String? // JSON array
+  status        LeaveStatus        @default(PENDING) // PENDING, COMPLETED
+  submittedAt   DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  employee    Employee    @relation("EmployeeReviews", fields: [employeeId], references: [id])
+  reviewCycle ReviewCycle @relation(fields: [reviewCycleId], references: [id])
+  reviewer    Employee?   @relation("ReviewerOf", fields: [reviewerId], references: [id])
+  goals       Goal[]      @relation("GoalPerformanceReview")
+
+  @@unique([employeeId, reviewCycleId])
+  @@map("performance_reviews")
+}
+
+model Goal {
+  id                  String     @id @default(uuid())
+  employeeId          String
+  reviewCycleId       String?
+  performanceReviewId String?
+  title               String
+  description         String?
+  startDate           DateTime   @db.Date
+  dueDate             DateTime   @db.Date
+  status              GoalStatus @default(NOT_STARTED)
+  priority            Int        @default(2) // 1=High, 2=Medium, 3=Low
+  weight              Float?     @default(1.0) // Weight in overall rating
+  completionDate      DateTime?
+  progressNotes       String?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  employee          Employee           @relation("EmployeeGoals", fields: [employeeId], references: [id], onDelete: Cascade)
+  reviewCycle       ReviewCycle?       @relation(fields: [reviewCycleId], references: [id])
+  performanceReview PerformanceReview? @relation("GoalPerformanceReview", fields: [performanceReviewId], references: [id])
+  kpis              KPI[]
+
+  @@map("goals")
+}
+
+model KPI {
+  id        String   @id @default(uuid())
+  goalId    String
+  title     String
+  target    Float
+  actual    Float?
+  unit      String? // e.g., "%", "units", "$"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  goal Goal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@map("kpis")
+}
+
+// ─── SALARY SLIP ─────────────────────────────────────────────────────────────────
+
+model SalarySlip {
+  id            String   @id @default(uuid())
+  employeeId    String
+  employee      Employee @relation(fields: [employeeId], references: [id])
+  month         Int
+  year          Int
+  earnings      String // JSON string
+  deductions    String // JSON string
+  advances      String? // JSON string
+  attendance    String // JSON string
+  netPayable    Float
+  modifyHistory String? // JSON string
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([employeeId, month, year])
+  @@map("salary_slips")
+}
+
+model EmployeeAdvance {
+  id             String    @id @default(uuid())
+  employeeId     String
+  amount         Float
+  approvedAmount Float?
+  date           DateTime  @db.Date
+  purpose        String?
+  paymentMode    String?   @default("Cash") // Cash, Bank Transfer, Cheque
+  referenceNo    String? // Cheque/UTR/Voucher No
+  approvedBy     String? // Name of approving authority
+  approvedAt     DateTime? // Approval/decline timestamp
+  status         String    @default("PENDING") // PENDING, APPROVED, RECOVERED
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@map("employee_advances")
+}
+
+model EmployeeGatePass {
+  id            String    @id @default(uuid())
+  employeeId    String
+  gatePassNo    String?   @unique // Auto-generated gate pass number
+  passType      String?   @default("Personal") // Personal, Official, Medical, Bank
+  date          DateTime  @db.Date
+  outTime       DateTime?
+  inTime        DateTime?
+  reason        String?
+  status        String    @default("OUT") // OUT, RETURNED
+  approvedBy    String?
+  modifyHistory String? // JSON string to track changes
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@map("employee_gate_passes")
+}
+
+model Department {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  location  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("departments")
+}
+
+model Designation {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("designations")
+}
+
+model EmployeeCategory {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("employee_categories")
+}
+
+model EmployeeDocument {
+  id               String           @id @default(uuid())
+  employeeId       String
+  documentCategory DocumentCategory @default(OTHERS)
+  customCategory   String? // Allow custom category name if needed
+  fileName         String
+  fileUrl          String
+  fileSize         Int? // Size in bytes
+  fileType         String? // MIME type
+  uploadedAt       DateTime         @default(now())
+  uploadedBy       String? // Admin/user who uploaded
+  isEncrypted      Boolean          @default(false) // Mark if encrypted
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@map("employee_documents")
+}
+
+model Attendance {
+  id             String           @id @default(uuid())
+  employeeId     String
+  date           DateTime         @db.Date
+  status         AttendanceStatus
+  checkIn        DateTime?
+  checkOut       DateTime?
+  hoursWorked    Float?
+  modifiedBy     String?
+  modifyReason   String?
+  source         String?          @default("MANUAL")
+  sourceDeviceId String?
+  sourceLogId    String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@unique([employeeId, date])
+  @@map("attendance")
+}
+
+model AttendanceDevice {
+  id           String    @id @default(uuid())
+  name         String
+  serialNumber String    @unique
+  deviceType   String    @default("GENERIC")
+  ipAddress    String?
+  port         Int?
+  location     String?
+  authToken    String    @unique
+  isActive     Boolean   @default(true)
+  lastStatus   String    @default("UNKNOWN")
+  lastMessage  String?
+  lastSeenAt   DateTime?
+  lastSyncAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  rawLogs AttendanceRawLog[]
+
+  @@map("attendance_devices")
+}
+
+model AttendanceRawLog {
+  id          String    @id @default(uuid())
+  deviceId    String
+  employeeId  String?
+  biometricId String
+  punchTime   DateTime
+  punchType   String    @default("AUTO")
+  verifyMode  String    @default("UNKNOWN")
+  rawPayload  String?
+  status      String    @default("PENDING")
+  message     String?
+  syncedAt    DateTime?
+  createdAt   DateTime  @default(now())
+
+  device   AttendanceDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  employee Employee?        @relation(fields: [employeeId], references: [id])
+
+  @@unique([deviceId, biometricId, punchTime])
+  @@index([biometricId])
+  @@index([employeeId])
+  @@map("attendance_raw_logs")
+}
+
+model AttendanceDeleteAudit {
+  id             String    @id
+  attendanceId   String    @map("attendance_id")
+  employeeId     String?   @map("employee_id")
+  employeeCode   String?   @map("employee_code")
+  employeeName   String?   @map("employee_name")
+  department     String?
+  attendanceDate DateTime? @map("attendance_date") @db.Date
+  status         String?
+  checkIn        DateTime? @map("check_in")
+  checkOut       DateTime? @map("check_out")
+  hoursWorked    Float?    @map("hours_worked")
+  reason         String
+  deletedById    String?   @map("deleted_by_id")
+  deletedByName  String?   @map("deleted_by_name")
+  deletedByEmail String?   @map("deleted_by_email")
+  deletedAt      DateTime  @default(now()) @map("deleted_at")
+
+  @@map("attendance_delete_audit")
+}
+
+// ─── MASTERS ─────────────────────────────────────────────────────────────────
+
+model UnitOfMeasurement {
+  id               String   @id @default(uuid())
+  unitName         String   @unique
+  unitCode         String   @unique
+  description      String?
+  decimalPlaces    Int      @default(0)
+  isBaseUnit       Boolean  @default(true)
+  conversionFactor Float    @default(1)
+  createdAt        DateTime @default(now())
+
+  items Item[]
+
+  @@map("units")
+}
+
+model GSTRate {
+  id        String   @id @default(uuid())
+  type      GSTType
+  rateName  String
+  rate      Float
+  hsnCode   String?
+  hsnName   String?
+  sgstRate  Float    @default(0)
+  cgstRate  Float    @default(0)
+  igstRate  Float    @default(0)
+  status    String   @default("Active")
+  createdAt DateTime @default(now())
+
+  items Item[]
+
+  @@index([hsnCode])
+  @@map("gst_rates")
+}
+
+model TermsAndConditions {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+
+  vendors Vendor[]
+
+  @@map("terms_conditions")
+}
+
+model Country {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  code      String?  @unique
+  createdAt DateTime @default(now())
+  states    State[]
+
+  @@map("countries")
+}
+
+model State {
+  id        String  @id @default(uuid())
+  name      String
+  code      String?
+  countryId String
+  country   Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  cities    City[]
+
+  @@unique([name, countryId])
+  @@map("states")
+}
+
+model City {
+  id      String  @id @default(uuid())
+  name    String
+  pinCode String?
+  stateId String
+  state   State   @relation(fields: [stateId], references: [id], onDelete: Cascade)
+
+  @@unique([name, stateId])
+  @@map("cities")
+}
+
+model Item {
+  id                 String   @id @default(uuid())
+  itemCode           String   @unique
+  itemName           String
+  itemType           ItemType
+  unitId             String
+  gstId              String?
+  description        String?
+  minStockLevel      Float    @default(0)
+  maxStockLevel      Float    @default(0)
+  batchNumberEnabled Boolean  @default(true)
+  defaultBatchNo     String?
+  imageUrl           String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  unit                UnitOfMeasurement    @relation(fields: [unitId], references: [id])
+  gst                 GSTRate?             @relation(fields: [gstId], references: [id])
+  products            Product[]
+  indentItems         IndentItem[]
+  bomItems            BOMItem[]
+  stockMovements      StockMovement[]
+  purchaseBills       PurchaseBill[]
+  poItems             POItem[]
+  materialIssueItems  MaterialIssueItem[]
+  itemOpenings        ItemOpening[]
+  incomingInspections IncomingInspection[]
+  qcStandards         ItemQCStandard[]
+
+  @@map("items")
+}
+
+model Vendor {
+  id            String  @id @default(uuid())
+  vendorCode    String  @unique
+  companyName   String
+  contactPerson String
+  phone         String?
+  email         String
+  address       String
+
+  // Newly Added Fields
+  printName  String?
+  category   String? @default("Creditor")
+  groupName  String?
+  mobile     String?
+  address2   String?
+  address3   String?
+  city       String?
+  state      String?
+  country    String?
+  pinCode    String?
+  website    String?
+  fax        String?
+  panNumber  String?
+  creditDays Int?    @default(0)
+
+  // Statutory Dates & Extras
+  tanNumber  String?
+  cinNumber  String?
+  msmeNumber String?
+  cstNumber  String?
+  tinNumber  String?
+  gstRegDate DateTime? @db.Date
+  tinDate    DateTime? @db.Date
+  cstDate    DateTime? @db.Date
+
+  // Financials
+  creditLimit    Float?  @default(0)
+  openingBalance Float?  @default(0)
+  currency       String? @default("INR")
+  paymentTerms   String?
+
+  // Bank Details
+  bankName      String?
+  accountNumber String?
+  ifscCode      String?
+  branch        String?
+
+  // Other Settings
+  transporterName   String?
+  purchaseExecutive String?
+
+  gstNumber String?
+  termsId   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  terms          TermsAndConditions? @relation(fields: [termsId], references: [id])
+  purchaseOrders PurchaseOrder[]
+  gatePasses     GatePass[]
+  purchaseBills  PurchaseBill[]
+
+  groupId String?
+  group   PartnerGroup? @relation(fields: [groupId], references: [id])
+
+  @@map("vendors")
+}
+
+// ─── STORE & INVENTORY ────────────────────────────────────────────────────────
+
+model Store {
+  id            String    @id @default(uuid())
+  storeCode     String    @unique
+  storeName     String
+  storeType     StoreType
+  floorLocation String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+
+  products      Product[]
+  fromMovements StockMovement[] @relation("FromStore")
+  toMovements   StockMovement[] @relation("ToStore")
+  itemOpenings  ItemOpening[]
+  purchaseBills PurchaseBill[]   @relation("PurchaseBillReceivingStore")
+
+  @@map("stores")
+}
+
+model Product {
+  id             String    @id @default(uuid())
+  itemId         String
+  storeId        String
+  purchaseBillId String?
+  barcode        String    @unique
+  batchNo        String?
+  mfgDate        DateTime?
+  expDate        DateTime?
+  quantity       Float     @default(0)
+  rate           Float     @default(0)
+  size           String?
+  remark         String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  item           Item            @relation(fields: [itemId], references: [id])
+  store          Store           @relation(fields: [storeId], references: [id])
+  purchaseBill   PurchaseBill?   @relation(fields: [purchaseBillId], references: [id], onDelete: SetNull)
+  stockMovements StockMovement[]
+  itemOpenings   ItemOpening[]
+
+  @@index([purchaseBillId])
+  @@map("products")
+}
+
+model ItemOpening {
+  id          String   @id @default(uuid())
+  openingNo   String   @unique
+  category    String
+  itemId      String
+  storeId     String
+  productId   String?
+  quantity    Float
+  rate        Float    @default(0)
+  batchNo     String?
+  openingDate DateTime @db.Date
+  remark      String?
+  createdBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  item    Item     @relation(fields: [itemId], references: [id])
+  store   Store    @relation(fields: [storeId], references: [id])
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([category])
+  @@index([itemId])
+  @@index([storeId])
+  @@map("item_openings")
+}
+
+model StockMovement {
+  id           String       @id @default(uuid())
+  productId    String
+  itemId       String
+  fromStoreId  String?
+  toStoreId    String?
+  movementType MovementType
+  quantity     Float
+  date         DateTime     @default(now())
+  remark       String?
+  createdBy    String
+
+  product   Product @relation(fields: [productId], references: [id])
+  item      Item    @relation(fields: [itemId], references: [id])
+  fromStore Store?  @relation("FromStore", fields: [fromStoreId], references: [id])
+  toStore   Store?  @relation("ToStore", fields: [toStoreId], references: [id])
+
+  @@map("stock_movements")
+}
+
+// ─── PURCHASE WORKFLOW ────────────────────────────────────────────────────────
+
+model Indent {
+  id                  String         @id @default(uuid())
+  indentNo            String         @unique
+  indentType          IndentType
+  requestMode         String         @default("BOTH_LEVEL")
+  sourceReferenceType String?
+  sourceReferenceId   String?
+  requestedById       String
+  orderId             String?
+  dueDate             DateTime?
+  status              ApprovalStatus @default(PENDING)
+  approvedById        String?
+  approvalDate        DateTime?
+  approvalRemark      String?
+  isClosed            Boolean        @default(false)
+  remarks             String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  requestedBy    Employee        @relation(fields: [requestedById], references: [id])
+  items          IndentItem[]
+  purchaseOrders PurchaseOrder[]
+  materialIssues MaterialIssue[]
+
+  @@map("indents")
+}
+
+model IndentItem {
+  id               String    @id @default(uuid())
+  indentId         String
+  itemId           String
+  stockInHand      Float     @default(0)
+  requestQty       Float
+  shortQty         Float     @default(0)
+  closedQty        Float     @default(0)
+  lastVendor       String?
+  lastPurchaseDate DateTime?
+  lastPrice        Float?
+  remark           String?
+
+  indent Indent @relation(fields: [indentId], references: [id], onDelete: Cascade)
+  item   Item   @relation(fields: [itemId], references: [id])
+
+  @@map("indent_items")
+}
+
+model PurchaseOrder {
+  id              String         @id @default(uuid())
+  poNo            String         @unique
+  indentId        String?
+  vendorId        String
+  transporterId   String?
+  transporterName String?
+  status          ApprovalStatus @default(PENDING)
+  approvedById    String?
+  approvalDate    DateTime?
+  approvalRemark  String?
+  expectedDeliveryDate DateTime?
+  deliveryTime    String?
+  orderReferenceNo String?
+  quotationNo     String?
+  modeOfDispatch  String?
+  paymentMode     String?
+  deliveryTerms   String?
+  orderSchedule   String?
+  termsConditions String?
+  attachmentRefs  String?
+  chargesBreakup  Json?
+  paymentTerms    String?
+  validity        String?
+  warranty        String?
+  freight         String?
+  packing         String?
+  remarks         String?
+  totalAmount     Float          @default(0)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  indent        Indent?        @relation(fields: [indentId], references: [id])
+  vendor        Vendor         @relation(fields: [vendorId], references: [id])
+  items         POItem[]
+  gatePasses    GatePass[]
+  grns          GRN[]
+  purchaseBills PurchaseBill[]
+
+  @@map("purchase_orders")
+}
+
+model POItem {
+  id     String @id @default(uuid())
+  poId   String
+  itemId String
+  qty    Float
+  rate   Float
+  cgst   Float  @default(0)
+  sgst   Float  @default(0)
+  igst   Float  @default(0)
+  amount Float
+
+  po   PurchaseOrder @relation(fields: [poId], references: [id], onDelete: Cascade)
+  item Item          @relation(fields: [itemId], references: [id])
+
+  @@map("po_items")
+}
+
+model GatePass {
+  id            String    @id @default(uuid())
+  gatePassNo    String    @unique
+  poId          String?
+  vendorId      String?
+  vehicleNo     String?
+  driverName    String?
+  receivedQty   Float
+  date          DateTime  @default(now())
+  remark        String?
+  manualPoRefNo String?
+  manualPoDate  DateTime?
+  manualQty     Float?
+  manualRate    Float?
+
+  po     PurchaseOrder? @relation(fields: [poId], references: [id])
+  vendor Vendor?        @relation(fields: [vendorId], references: [id])
+  grns   GRN[]
+
+  @@map("gate_passes")
+}
+
+model GRN {
+  id          String         @id @default(uuid())
+  grnNo       String         @unique
+  poId        String?
+  gatePassId  String?
+  receivedQty Float
+  acceptedQty Float
+  rejectedQty Float          @default(0)
+  lineItems   Json?
+  date        DateTime       @default(now())
+  status      ApprovalStatus @default(PENDING)
+
+  po                  PurchaseOrder?       @relation(fields: [poId], references: [id])
+  gatePass            GatePass?            @relation(fields: [gatePassId], references: [id])
+  incomingInspections IncomingInspection[]
+  qcReports           QCReport[]
+  purchaseBills       PurchaseBill[]
+  purchaseReturns     PurchaseReturn[]
+
+  @@map("grns")
+}
+
+model IncomingInspection {
+  id             String         @id @default(uuid())
+  inspectionNo   String         @unique
+  grnId          String
+  itemId         String?
+  receivedQty    Float          @default(0)
+  acceptedQty    Float          @default(0)
+  rejectedQty    Float          @default(0)
+  status         ApprovalStatus @default(PENDING)
+  date           DateTime       @default(now())
+  remark         String?
+  qcParameters   Json?
+  qcObservations Json?
+  qcResult       String?
+  inspectedBy    String?
+
+  grn  GRN   @relation(fields: [grnId], references: [id])
+  item Item? @relation(fields: [itemId], references: [id])
+
+  @@map("incoming_inspections")
+}
+
+model PurchaseBill {
+  id             String         @id @default(uuid())
+  billNo         String         @unique
+  poId           String
+  grnId          String?
+  vendorId       String
+  itemId         String
+  receivingStoreId String?
+  invoiceNo      String
+  invoiceDate    DateTime
+  batchNo        String?
+  mfgDate        DateTime?
+  expDate        DateTime?
+  qty            Float
+  rate           Float
+  cgst           Float          @default(0)
+  sgst           Float          @default(0)
+  igst           Float          @default(0)
+  totalAmount    Float
+  status         ApprovalStatus @default(PENDING)
+  approvedById   String?
+  approvalDate   DateTime?
+  approvalRemark String?
+  createdAt      DateTime       @default(now())
+
+  po            PurchaseOrder @relation(fields: [poId], references: [id])
+  grn           GRN?          @relation(fields: [grnId], references: [id], onDelete: SetNull)
+  vendor        Vendor        @relation(fields: [vendorId], references: [id])
+  item          Item          @relation(fields: [itemId], references: [id])
+  receivingStore Store?       @relation("PurchaseBillReceivingStore", fields: [receivingStoreId], references: [id], onDelete: SetNull)
+  stockProducts Product[]
+
+  @@index([receivingStoreId])
+  @@map("purchase_bills")
+}
+
+model PurchaseReturn {
+  id             String         @id @default(uuid())
+  returnNo       String         @unique
+  grnId          String
+  returnQty      Float
+  reason         String
+  status         ApprovalStatus @default(PENDING)
+  approvedById   String?
+  approvalDate   DateTime?
+  approvalRemark String?
+  date           DateTime       @default(now())
+
+  grn GRN @relation(fields: [grnId], references: [id])
+
+  @@index([grnId])
+  @@index([status])
+  @@map("purchase_returns")
+}
+
+model SalesOrder {
+  id           String    @id @default(uuid())
+  orderNo      String    @unique
+  customerName String
+  customerCode String?
+  productName  String
+  quantity     Float
+  unitPrice    Float     @default(0)
+  totalAmount  Float     @default(0)
+  orderDate    DateTime  @db.Date
+  dueDate      DateTime? @db.Date
+  status       String    @default("OPEN") // OPEN, CONFIRMED, IN_PRODUCTION, READY_TO_DISPATCH, DISPATCHED, CLOSED, ON_HOLD
+  priority     String    @default("MEDIUM") // LOW, MEDIUM, HIGH, CRITICAL
+  channel      String    @default("DIRECT")
+  assignedTo   String?
+  remarks      String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id])
+
+  @@map("sales_orders")
+}
+
+model CostingJob {
+  id                String   @id @default(uuid())
+  drawingNo         String   @unique
+  departmentType    String   @default("RUBBER")
+  projectName       String?
+  purchaseOrderId   String?
+  purchaseOrderNo   String?
+  sourceItemId      String?
+  sourceItemCode    String?
+  sourceItemName    String?
+  materialName      String
+  density           Float
+  items             Json
+  totalArea         Float    @default(0)
+  totalVolume       Float    @default(0)
+  totalWeight       Float    @default(0)
+  totalLineItems    Int      @default(0)
+  sheetLength       Float    @default(900)
+  sheetWidth        Float    @default(600)
+  sheetThickness    Float    @default(8)
+  sheetCostPerSheet Float    @default(0)
+  baseSheets        Float    @default(0)
+  addonSheets       Float    @default(0)
+  totalSheets       Float    @default(0)
+  utilizationPct    Float    @default(0)
+  wastagePct        Float    @default(0.25)
+  profitPct         Float    @default(0.10)
+  designPct         Float    @default(0.10)
+  holesPct          Float    @default(0.05)
+  rejectionPct      Float    @default(0.03)
+  packagingCost     Float    @default(0)
+  totalSetCost      Float    @default(0)
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("costing_jobs")
+}
+
+// ─── QUALITY CONTROL ──────────────────────────────────────────────────────────
+
+model QCTemplate {
+  id        String   @id @default(uuid())
+  stage     QCStage
+  name      String
+  fields    Json
+  createdAt DateTime @default(now())
+
+  reports QCReport[]
+
+  @@map("qc_templates")
+}
+
+model QCReport {
+  id         String    @id @default(uuid())
+  qcNo       String    @unique
+  grnId      String?
+  woId       String?
+  processId  String?
+  stage      QCStage
+  templateId String
+  parameters Json
+  result     String?
+  passOrFail Boolean   @default(false)
+  status     String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  approvedBy String?
+  approvedAt DateTime?
+  createdBy  String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  grn       GRN?       @relation(fields: [grnId], references: [id])
+  workOrder WorkOrder? @relation(fields: [woId], references: [id])
+  template  QCTemplate @relation(fields: [templateId], references: [id])
+
+  @@map("qc_reports")
+}
+
+// ─── BOM & PRODUCTION ─────────────────────────────────────────────────────────
+
+model BOM {
+  id                  String   @id @default(uuid())
+  bomCode             String   @unique
+  productName         String
+  version             String
+  kneader1TransferQty Float    @default(0)
+  kneader1TransferUnit String  @default("KG")
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+
+  items      BOMItem[]
+  workOrders WorkOrder[]
+
+  @@map("boms")
+}
+
+model BOMItem {
+  id     String @id @default(uuid())
+  bomId  String
+  itemId String
+  qty    Float
+  level  Int    @default(1)
+  unit   String
+
+  bom  BOM  @relation(fields: [bomId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id])
+
+  @@map("bom_items")
+}
+
+model WorkOrder {
+  id                String         @id @default(uuid())
+  woNo              String         @unique
+  bomId             String
+  formulaRevision   Int            @default(1)
+  plannedQty        Float
+  status            ApprovalStatus @default(PENDING)
+  startDate         DateTime
+  endDate           DateTime?
+  requestedById     String?
+  requestDepartment String?
+  labStatus         ApprovalStatus @default(PENDING)
+  labApprovedById   String?
+  labApprovedAt     DateTime?
+  labRemark         String?
+  floorStoreId      String?
+  createdAt         DateTime       @default(now())
+
+  bom            BOM                      @relation(fields: [bomId], references: [id])
+  qcReports      QCReport[]
+  issues         MaterialIssue[]
+  processes      WorkOrderProcess[]
+  dailyOutputs   DailyOutput[]
+  formulaReviews WorkOrderFormulaReview[]
+
+  @@map("work_orders")
+}
+
+model WorkOrderFormulaReview {
+  id               String         @id @default(uuid())
+  workOrderId      String
+  previousBomId    String
+  approvedBomId    String
+  reviewedById     String?
+  reviewedByName   String?
+  status           ApprovalStatus
+  revisionBefore   Int            @default(1)
+  revisionAfter    Int            @default(1)
+  formulaChanged   Boolean        @default(false)
+  previousSnapshot Json?
+  approvedSnapshot Json?
+  remark           String?
+  createdAt        DateTime       @default(now())
+
+  workOrder WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+
+  @@map("work_order_formula_reviews")
+}
+
+model WorkOrderProcess {
+  id           String    @id @default(uuid())
+  woId         String
+  workOrder    WorkOrder @relation(fields: [woId], references: [id], onDelete: Cascade)
+  processName  String
+  sequence     Int
+  status       String    @default("PENDING")
+  startTime    DateTime?
+  endTime      DateTime?
+  operatorName String?
+  plannedQty   Float
+  actualQty    Float     @default(0)
+  rejectQty    Float     @default(0)
+  qcRequired   Boolean   @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("work_order_processes")
+}
+
+model DailyOutput {
+  id           String    @id @default(uuid())
+  woId         String
+  workOrder    WorkOrder @relation(fields: [woId], references: [id], onDelete: Cascade)
+  date         DateTime  @default(now())
+  processName  String
+  qtyProduced  Float
+  qtyRejected  Float     @default(0)
+  operatorName String
+  shift        String?
+  remarks      String?
+
+  createdAt DateTime @default(now())
+
+  @@map("daily_outputs")
+}
+
+model MaterialIssue {
+  id           String         @id @default(uuid())
+  issueNo      String         @unique
+  woId         String
+  indentId     String?
+  toStoreId    String?
+  issuedById   String
+  receivedById String?
+  status       ApprovalStatus @default(PENDING)
+  date         DateTime       @default(now())
+
+  workOrder WorkOrder           @relation(fields: [woId], references: [id])
+  indent    Indent?             @relation(fields: [indentId], references: [id])
+  issuedBy  Employee            @relation("IssuedBy", fields: [issuedById], references: [id])
+  items     MaterialIssueItem[]
+
+  @@map("material_issues")
+}
+
+model MaterialIssueItem {
+  id              String  @id @default(uuid())
+  materialIssueId String
+  itemId          String
+  fromStoreId     String?
+  issueQty        Float
+
+  materialIssue MaterialIssue @relation(fields: [materialIssueId], references: [id], onDelete: Cascade)
+  item          Item          @relation(fields: [itemId], references: [id])
+
+  @@map("material_issue_items")
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  date        DateTime @db.Date
+  priority    String   @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  category    String   @default("GENERAL") // MEETING, LEGAL, DAILY, NOTICE
+  status      String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+  completion  Int      @default(0) // 0 to 100
+
+  // Audit & Timing
+  deadline       DateTime?
+  estimatedHours Int       @default(0)
+  assignedTo     String?
+  completedBy    String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  completedAt    DateTime?
+  timerActive    Boolean   @default(false)
+  timerStart     DateTime?
+  totalSeconds   Int       @default(0)
+
+  @@map("tasks")
+}
+
+// ─── CONTINUOUS IMPROVEMENT (CI) MASTERS ──────────────────────────────────────
+
+model ChecklistMaster {
+  id         String   @id @default(uuid())
+  title      String   @unique
+  department String?
+  type       String   @default("QUALITY") // QUALITY, SAFETY, MAINTENANCE, PROCESS
+  points     Json // Array of points to check
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("checklist_masters")
+}
+
+model Kaizen {
+  id               String    @id @default(uuid())
+  kaizenNo         String    @unique
+  title            String
+  department       String?
+  area             String?
+  problemStatement String
+  solution         String
+  benefits         String?
+  implementedBy    String?
+  implementedDate  DateTime?
+  status           String    @default("OPEN") // OPEN, IMPLEMENTED, REJECTED
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@map("kaizen_masters")
+}
+
+model PokaYoke {
+  id                 String   @id @default(uuid())
+  pyNo               String   @unique
+  processName        String
+  department         String?
+  defectPrevented    String
+  mechanism          String
+  verificationMethod String?
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("pokayoke_masters")
+}
+
+// ─── QUALITY CONTROL MASTERS ──────────────────────────────────────────────────
+
+model QCParameter {
+  id            String           @id @default(uuid())
+  name          String           @unique
+  unit          String?
+  minValue      Float?
+  maxValue      Float?
+  isRange       Boolean          @default(true)
+  type          String           @default("RANGE") // RANGE, MIN_ONLY, MAX_ONLY, FIXED, YES_NO, OBSERVATION
+  instrument    String? // Measuring device/instrument
+  method        String? // Testing method/standard
+  description   String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  itemStandards ItemQCStandard[]
+
+  @@map("qc_parameters")
+}
+
+model ItemQCStandard {
+  id            String   @id @default(uuid())
+  itemId        String
+  parameterId   String
+  type          String
+  minValue      Float?
+  maxValue      Float?
+  expectedValue String?
+  remark        String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  item      Item        @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  parameter QCParameter @relation(fields: [parameterId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, parameterId])
+  @@index([itemId])
+  @@map("item_qc_standards")
+}
+
+// ─── PLANT MAINTENANCE ────────────────────────────────────────────────────────
+
+model Machine {
+  id          String    @id @default(uuid())
+  code        String    @unique
+  name        String
+  location    String?
+  department  String?
+  status      String    @default("OPERATIONAL") // OPERATIONAL, DOWN, UNDER_MAINTENANCE
+  make        String?
+  model       String?
+  installDate DateTime?
+  lastService DateTime?
+  nextService DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  checkpoints MaintenanceCheckpoint[]
+  breakdowns  BreakdownReport[]
+
+  @@map("machines")
+}
+
+model MaintenanceCheckpoint {
+  id          String  @id @default(uuid())
+  machineId   String
+  parameter   String
+  description String?
+  frequency   String  @default("DAILY") // DAILY, WEEKLY, MONTHLY
+
+  machine Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@map("maintenance_checkpoints")
+}
+
+model BreakdownReport {
+  id            String    @id @default(uuid())
+  reportNo      String    @unique
+  machineId     String
+  breakdownDate DateTime
+  downTimeStart DateTime
+  downTimeEnd   DateTime?
+  type          String    @default("RUNNING") // RUNNING, CRITICAL
+  reason        String
+  reportedBy    String
+  approvedBy    String?
+  actionTaken   String?
+  partsChanged  Json? // Array of parts and costs
+  totalCharge   Float     @default(0)
+  status        String    @default("OPEN") // OPEN, RESOLVED
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  machine Machine @relation(fields: [machineId], references: [id])
+
+  @@map("breakdown_reports")
+}
+
+model VisitorGatePass {
+  id          String    @id @default(uuid())
+  visitorName String
+  contactNo   String
+  idProof     String?
+  whomToMeet  String
+  purpose     String
+  date        DateTime  @db.Date
+  inTime      DateTime?
+  outTime     DateTime?
+  status      String    @default("IN")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("visitor_gate_passes")
+}
+
+// ─── NEW ADDITIONS (HR, PARTNERS) ─────────────────────────────────────────────
+
+model JobPosting {
+  id            String    @id @default(uuid())
+  jobCode       String    @unique
+  title         String
+  department    String
+  designation   String
+  vacancies     Int       @default(1)
+  experienceReq String?
+  status        String    @default("OPEN") // OPEN, CLOSED, ON_HOLD
+  postedDate    DateTime  @default(now())
+  closingDate   DateTime?
+  description   String?
+
+  candidates Candidate[]
+
+  @@map("job_postings")
+}
+
+model Candidate {
+  id            String    @id @default(uuid())
+  candidateCode String    @unique
+  jobId         String
+  firstName     String
+  lastName      String?
+  email         String
+  phone         String
+  resumeUrl     String?
+  status        String    @default("APPLIED") // APPLIED, INTERVIEWING, OFFERED, REJECTED, HIRED
+  interviewDate DateTime?
+  interviewerId String?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  job JobPosting @relation(fields: [jobId], references: [id])
+
+  @@map("candidates")
+}
+
+model TrainingProgram {
+  id          String   @id @default(uuid())
+  programCode String   @unique
+  title       String
+  trainerName String?
+  startDate   DateTime @db.Date
+  endDate     DateTime @db.Date
+  status      String   @default("SCHEDULED") // SCHEDULED, IN_PROGRESS, COMPLETED, CANCELLED
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  participants EmployeeTraining[]
+
+  @@map("training_programs")
+}
+
+model EmployeeTraining {
+  id         String  @id @default(uuid())
+  employeeId String
+  programId  String
+  status     String  @default("ENROLLED") // ENROLLED, COMPLETED, DROPPED
+  feedback   String?
+  rating     Int? // 1 to 5
+
+  employee Employee        @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  program  TrainingProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, programId])
+  @@map("employee_trainings")
+}
+
+model PartnerGroup {
+  id          String   @id @default(uuid())
+  groupName   String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  customers Customer[]
+  vendors   Vendor[]
+
+  @@map("partner_groups")
+}
+
+model Transporter {
+  id              String   @id @default(uuid())
+  transporterCode String   @unique
+  name            String
+  contactPerson   String?
+  phone           String?
+  email           String?
+  address         String?
+  gstNumber       String?
+  vehicleTypes    String? // e.g., "Truck, LCV"
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("transporters")
+}
+
+model Customer {
+  id            String   @id @default(uuid())
+  customerCode  String   @unique
+  companyName   String
+  contactPerson String
+  phone         String
+  email         String
+  address       String
+  city          String?
+  state         String?
+  country       String?
+  pinCode       String?
+  gstNumber     String?
+  panNumber     String?
+  groupId       String?
+  creditDays    Int?     @default(0)
+  creditLimit   Float?   @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  group       PartnerGroup? @relation(fields: [groupId], references: [id])
+  salesOrders SalesOrder[]
+
+  @@map("customers")
+}
+
+model SystemAuditLog {
+  id              String   @id @default(uuid())
+  module          String
+  action          String
+  method          String?
+  route           String?
+  recordId        String?  @map("record_id")
+  recordLabel     String?  @map("record_label")
+  summary         String?
+  reason          String?
+  statusCode      Int?     @map("status_code")
+  userId          String?  @map("user_id")
+  userName        String?  @map("user_name")
+  userEmail       String?  @map("user_email")
+  requestPayload  Json?    @map("request_payload")
+  responsePayload Json?    @map("response_payload")
+  beforeSnapshot  Json?    @map("before_snapshot")
+  afterSnapshot   Json?    @map("after_snapshot")
+  happenedAt      DateTime @default(now()) @map("happened_at")
+
+  @@map("system_audit_logs")
+}

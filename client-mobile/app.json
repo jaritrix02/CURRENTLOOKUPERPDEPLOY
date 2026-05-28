@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "NexusERP",
+    "slug": "nexuserp-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1E3A5F"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.nexuserp.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "NexusERP needs camera access to capture product and document images.",
+        "NSPhotoLibraryUsageDescription": "NexusERP needs photo library access to upload images.",
+        "NSFaceIDUsageDescription": "NexusERP uses Face ID for secure biometric login."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundColor": "#1E3A5F"
+      },
+      "package": "com.nexuserp.mobile",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/images/logo.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-local-authentication",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/logo.png",
+          "color": "#1E3A5F"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "nexuserp-mobile"
+      }
+    }
+  }
+}

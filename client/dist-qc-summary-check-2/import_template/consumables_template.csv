@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+CON001,Cutting Oil,CONSUMABLE,Consumables,LTR,34031900,Lubricating preparation,9,9,18,No,CON001-OPENING,0,0,0,,Consumables import item,Active

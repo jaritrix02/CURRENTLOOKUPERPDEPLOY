@@ -1,0 +1,2 @@
+QC Number,QC Date,GRN Number,Item Code,Sample Quantity,Accepted Quantity,Rejected Quantity,QC Result,Remarks
+QC001,2026-05-09,GRN001,RM001,10,9,1,Pass,Accepted

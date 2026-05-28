@@ -1,0 +1,2 @@
+QC Number,QC Date,Semi Finished Item Code,Batch Number,Checked Quantity,Accepted Quantity,Rejected Quantity,QC Result,Remarks
+SFQC001,2026-05-09,SFG001,BATCH001,100,98,2,Pass,Approved

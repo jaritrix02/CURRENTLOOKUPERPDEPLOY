@@ -1,0 +1,2 @@
+Item Code,Item Name,Item Type,Category,Unit,Item HSN Code,Item HSN Name,SGST Rate,CGST Rate,IGST Rate,Batch Number Required,Default Batch No,Opening Stock,Minimum Stock,Maximum Stock,Image URL,Description,Status
+TOOL001,General Tool,TOOLING,Tooling,PCS,82055990,Hand tools,9,9,18,Yes,TOOL001-OPENING,0,0,0,,Tooling import item,Active
