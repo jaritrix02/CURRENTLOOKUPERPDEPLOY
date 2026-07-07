@@ -450,89 +450,89 @@ const Items = () => {
       {/* ─── Stat cards (single row, gradient per theme) ─── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3">
         <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-blue-500 to-indigo-500 dark:from-blue-800 dark:to-indigo-800">
-          <div className="flex items-start justify-between p-5">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Total Items</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{items.length}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <Boxes size={20} />
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-emerald-500 to-green-500 dark:from-emerald-800 dark:to-green-800">
-          <div className="flex items-start justify-between p-5">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-emerald-500 to-green-500 dark:from-emerald-800 dark:to-green-800">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Raw Material</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{rawMaterialCount}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <Package size={20} />
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-amber-500 to-orange-500 dark:from-amber-800 dark:to-orange-800">
-          <div className="flex items-start justify-between p-5">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-amber-500 to-orange-500 dark:from-amber-800 dark:to-orange-800">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Finished Goods</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{finishedGoodsCount}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <Layers size={20} />
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-rose-500 to-pink-500 dark:from-rose-800 dark:to-pink-800">
-          <div className="flex items-start justify-between p-5">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-rose-500 to-pink-500 dark:from-rose-800 dark:to-pink-800">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Others Items</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{othersItemsCount}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <AlertTriangle size={20} />
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-indigo-500 to-purple-500 dark:from-indigo-800 dark:to-purple-800">
-          <div className="flex items-start justify-between p-5">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-indigo-500 to-purple-500 dark:from-indigo-800 dark:to-purple-800">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Filtered Items</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{filteredItems.length}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <Search size={20} />
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-red-500 to-rose-500 dark:from-red-800 dark:to-rose-800">
-          <div className="flex items-start justify-between p-5">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-red-500 to-rose-500 dark:from-red-800 dark:to-rose-800">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Stock Alerts</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{items.filter(i => Number(i.minStockLevel) > 0).length}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <Activity size={20} />
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-gray-500 to-slate-500 dark:from-gray-800 dark:to-slate-800">
-          <div className="flex items-start justify-between p-5">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-gray-500 to-slate-500 dark:from-gray-800 dark:to-slate-800">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Batch Type Yes</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{batchYesCount}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <Barcode size={20} />
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-teal-500 to-cyan-500 dark:from-teal-800 dark:to-cyan-800">
-          <div className="flex items-start justify-between p-5">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-teal-500 to-cyan-500 dark:from-teal-800 dark:to-cyan-800">
+          <div className="flex items-start justify-between p-3">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Total Unique Party Count</p>
               <h3 className="text-3xl font-black tracking-tight text-white">{totalUniquePartyCount}</h3>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/15 p-3 text-white shadow-sm">
+            <div className="rounded-2xl border border-white/20 bg-white/15 p-2 text-white shadow-sm">
               <Boxes size={20} />
             </div>
           </div>
