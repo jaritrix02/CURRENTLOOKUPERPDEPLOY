@@ -1199,24 +1199,40 @@
 }
 
 #root :is([class*="text-3xl"], [class*="text-2xl"]) {
-  font-size: 1.1rem;
+  font-size: 1rem !important;
+}
+
+#root :is([class*="text-xl"], [class*="text-lg"]) {
+  font-size: 0.85rem !important;
+}
+
+#root :is([class*="text-xs"], [class*="text-[12px]"], [class*="text-[11px]"]) {
+  font-size: 0.7rem !important;
 }
 
 #root :is([class*="text-[10px]"], [class*="text-[9px]"]) {
-  font-size: 0.72rem;
+  font-size: 0.65rem !important;
 }
 
 #root :is(.btn-primary, .btn-secondary, .input-field) {
-  font-size: 0.8rem;
+  font-size: 0.75rem !important;
+  padding: 4px 10px !important;
+  height: 30px !important;
 }
 
 #root :is(.record-table-card, .table-container) thead th,
 #root .table-th {
-  font-size: 0.72rem;
+  font-size: 0.68rem !important;
+  padding: 6px 10px !important;
 }
 
 #root :is(.record-table-card, .table-container) tbody td {
-  font-size: 0.8rem;
+  font-size: 0.75rem !important;
+  padding: 6px 10px !important;
+}
+
+#root .page-header-actions :is(button, a, .header-action) {
+  font-size: 0.7rem !important;
 }
 
 @media print {
