@@ -209,7 +209,7 @@ const Items = () => {
   const load = async () => {
     setLoading(true)
     try {
-      const [itemRes, unitRes, gstRes] = await Promise.all([api.get('/items'), api.get('/units'), api.get('/gst')])
+      const [itemRes, unitRes, gstRes] = await Promise.all([api.get('/items?limit=1000'), api.get('/units'), api.get('/gst')])
       setItems(itemRes.data.data || [])
       setUnits(unitRes.data.data || [])
       setGstRates(gstRes.data.data || [])
