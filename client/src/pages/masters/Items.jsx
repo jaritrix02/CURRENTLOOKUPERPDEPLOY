@@ -433,6 +433,17 @@ const Items = () => {
 
   return (
     <div className="record-page-shell pb-20">
+      <style>{`
+        .record-page-shell .excel-table th,
+        .record-page-shell .excel-table td {
+          font-size: 13px !important;
+          padding: 10px 14px !important;
+        }
+        .record-page-shell .table-th {
+          font-size: 11px !important;
+          padding: 10px 14px !important;
+        }
+      `}</style>
       <PageHeader
         title="Item Master"
         subtitle="Excel-style registry for item codes, specifications, and stock thresholds."
