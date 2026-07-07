@@ -434,35 +434,35 @@ const Items = () => {
   return (
     <div className="record-page-shell pb-20">
       <style>{`
-        #root .record-page-shell { font-size: 11px !important; }
+        #root .record-page-shell { font-size: 10px !important; }
         #root .record-page-shell .excel-table th,
         #root .record-page-shell .excel-table td {
-          font-size: 11px !important;
-          padding: 6px 10px !important;
+          font-size: 10px !important;
+          padding: 4px 8px !important;
         }
         #root .record-page-shell .table-th {
-          font-size: 9px !important;
-          padding: 6px 10px !important;
+          font-size: 8px !important;
+          padding: 4px 8px !important;
         }
-        #root .record-page-shell .excel-table th { padding: 6px 10px !important; }
+        #root .record-page-shell .excel-table th { padding: 4px 8px !important; }
         #root .record-page-shell .btn-primary,
         #root .record-page-shell .btn-secondary,
         #root .record-page-shell .input-field {
-          font-size: 10px !important;
-          padding: 4px 10px !important;
-          height: 30px !important;
+          font-size: 9px !important;
+          padding: 3px 8px !important;
+          height: 26px !important;
         }
         #root .record-page-shell .page-header-actions button {
-          font-size: 10px !important;
+          font-size: 9px !important;
         }
         #root .record-page-shell [class*="text-2xl"] {
-          font-size: 1rem !important;
+          font-size: 0.9rem !important;
         }
         #root .record-page-shell [class*="text-3xl"] {
-          font-size: 1rem !important;
+          font-size: 0.9rem !important;
         }
         #root .record-page-shell [class*="text-[10px]"] {
-          font-size: 8px !important;
+          font-size: 7px !important;
         }
       `}</style>
       <PageHeader
