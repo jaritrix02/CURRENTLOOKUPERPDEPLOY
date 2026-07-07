@@ -1194,6 +1194,10 @@
   display: none;
 }
 
+#root {
+  font-size: 13px;
+}
+
 @media print {
   body {
     background: #fff !important;
