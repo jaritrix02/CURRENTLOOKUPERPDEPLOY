@@ -292,6 +292,7 @@ const Items = () => {
   }, [items, search, colFilters, sortConfig, advanceFilters])
 
   const itemPagination = useRecordPagination(filteredItems, {
+    pageSize: 1000,
     resetKey: JSON.stringify({ search, colFilters, sortConfig, advanceFilters })
   })
 
