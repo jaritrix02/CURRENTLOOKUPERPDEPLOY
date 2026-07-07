@@ -434,14 +434,33 @@ const Items = () => {
   return (
     <div className="record-page-shell pb-20">
       <style>{`
+        .record-page-shell { font-size: 11px !important; }
         .record-page-shell .excel-table th,
         .record-page-shell .excel-table td {
-          font-size: 13px !important;
-          padding: 10px 14px !important;
+          font-size: 11px !important;
+          padding: 6px 10px !important;
         }
         .record-page-shell .table-th {
-          font-size: 11px !important;
-          padding: 10px 14px !important;
+          font-size: 9px !important;
+          padding: 6px 10px !important;
+        }
+        .record-page-shell .excel-table th { padding: 6px 10px !important; }
+        .record-page-shell .btn-primary,
+        .record-page-shell .btn-secondary,
+        .record-page-shell .btn-danger,
+        .record-page-shell .input-field {
+          font-size: 10px !important;
+          padding: 4px 10px !important;
+          height: 30px !important;
+        }
+        .record-page-shell .stat-card-label {
+          font-size: 8px !important;
+        }
+        .record-page-shell .stat-card-value {
+          font-size: 16px !important;
+        }
+        .record-page-shell .page-header-actions button {
+          font-size: 10px !important;
         }
       `}</style>
       <PageHeader
