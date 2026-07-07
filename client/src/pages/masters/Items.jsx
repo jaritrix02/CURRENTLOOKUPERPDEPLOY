@@ -434,33 +434,35 @@ const Items = () => {
   return (
     <div className="record-page-shell pb-20">
       <style>{`
-        .record-page-shell { font-size: 11px !important; }
-        .record-page-shell .excel-table th,
-        .record-page-shell .excel-table td {
+        #root .record-page-shell { font-size: 11px !important; }
+        #root .record-page-shell .excel-table th,
+        #root .record-page-shell .excel-table td {
           font-size: 11px !important;
           padding: 6px 10px !important;
         }
-        .record-page-shell .table-th {
+        #root .record-page-shell .table-th {
           font-size: 9px !important;
           padding: 6px 10px !important;
         }
-        .record-page-shell .excel-table th { padding: 6px 10px !important; }
-        .record-page-shell .btn-primary,
-        .record-page-shell .btn-secondary,
-        .record-page-shell .btn-danger,
-        .record-page-shell .input-field {
+        #root .record-page-shell .excel-table th { padding: 6px 10px !important; }
+        #root .record-page-shell .btn-primary,
+        #root .record-page-shell .btn-secondary,
+        #root .record-page-shell .input-field {
           font-size: 10px !important;
           padding: 4px 10px !important;
           height: 30px !important;
         }
-        .record-page-shell .stat-card-label {
-          font-size: 8px !important;
-        }
-        .record-page-shell .stat-card-value {
-          font-size: 16px !important;
-        }
-        .record-page-shell .page-header-actions button {
+        #root .record-page-shell .page-header-actions button {
           font-size: 10px !important;
+        }
+        #root .record-page-shell [class*="text-2xl"] {
+          font-size: 1rem !important;
+        }
+        #root .record-page-shell [class*="text-3xl"] {
+          font-size: 1rem !important;
+        }
+        #root .record-page-shell [class*="text-[10px]"] {
+          font-size: 8px !important;
         }
       `}</style>
       <PageHeader
@@ -480,7 +482,7 @@ const Items = () => {
       {/* ─── Stat cards (single row, gradient per theme) ─── */}
       <div className="flex flex-wrap gap-2">
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-blue-500 to-indigo-500 dark:from-blue-800 dark:to-indigo-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Total Items</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{items.length}</h3>
@@ -491,7 +493,7 @@ const Items = () => {
           </div>
         </div>
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-emerald-500 to-green-500 dark:from-emerald-800 dark:to-green-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Raw Material</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{rawMaterialCount}</h3>
@@ -502,7 +504,7 @@ const Items = () => {
           </div>
         </div>
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-amber-500 to-orange-500 dark:from-amber-800 dark:to-orange-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Finished Goods</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{finishedGoodsCount}</h3>
@@ -513,7 +515,7 @@ const Items = () => {
           </div>
         </div>
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-rose-500 to-pink-500 dark:from-rose-800 dark:to-pink-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Others Items</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{othersItemsCount}</h3>
@@ -524,7 +526,7 @@ const Items = () => {
           </div>
         </div>
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-indigo-500 to-purple-500 dark:from-indigo-800 dark:to-purple-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Filtered Items</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{filteredItems.length}</h3>
@@ -535,7 +537,7 @@ const Items = () => {
           </div>
         </div>
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-red-500 to-rose-500 dark:from-red-800 dark:to-rose-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Stock Alerts</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{items.filter(i => Number(i.minStockLevel) > 0).length}</h3>
@@ -546,7 +548,7 @@ const Items = () => {
           </div>
         </div>
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-gray-500 to-slate-500 dark:from-gray-800 dark:to-slate-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Batch Type Yes</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{batchYesCount}</h3>
@@ -557,7 +559,7 @@ const Items = () => {
           </div>
         </div>
         <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-teal-500 to-cyan-500 dark:from-teal-800 dark:to-cyan-800">
-          <div className="flex items-center gap-2 p-3">
+          <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Total Unique Party Count</p>
               <h3 className="text-2xl font-black tracking-tight text-white">{totalUniquePartyCount}</h3>
