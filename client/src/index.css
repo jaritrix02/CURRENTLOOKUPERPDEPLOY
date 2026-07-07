@@ -1195,7 +1195,28 @@
 }
 
 #root {
-  font-size: 13px;
+  font-size: 14px;
+}
+
+#root :is([class*="text-3xl"], [class*="text-2xl"]) {
+  font-size: 1.1rem;
+}
+
+#root :is([class*="text-[10px]"], [class*="text-[9px]"]) {
+  font-size: 0.72rem;
+}
+
+#root :is(.btn-primary, .btn-secondary, .input-field) {
+  font-size: 0.8rem;
+}
+
+#root :is(.record-table-card, .table-container) thead th,
+#root .table-th {
+  font-size: 0.72rem;
+}
+
+#root :is(.record-table-card, .table-container) tbody td {
+  font-size: 0.8rem;
 }
 
 @media print {
