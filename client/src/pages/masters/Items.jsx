@@ -448,7 +448,7 @@ const Items = () => {
       />
 
       {/* ─── Stat cards (single row, gradient per theme) ─── */}
-      <div className="flex flex-wrap gap-4 justify-center">
+      <div className="flex flex-nowrap gap-3 justify-start overflow-x-auto custom-scrollbar">
         <div className="flex-1 min-w-[200px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-blue-500 to-indigo-500 dark:from-blue-800 dark:to-indigo-800">
           <div className="flex items-start justify-between p-5">
             <div>
