@@ -159,6 +159,7 @@ const Items = () => {
     itemRegistry: true, type: true, unitStock: true, reorder: true, gst: true, batchNo: true, actions: true,
   })
   const [columnWidths, setColumnWidths] = useState({})
+  const [pageSize, setPageSize] = useState(100)
 
   const columnRows = useMemo(() => ([
     { key: 'itemRegistry', label: 'Item Registry', visible: columnVisibility.itemRegistry },
@@ -292,7 +293,7 @@ const Items = () => {
   }, [items, search, colFilters, sortConfig, advanceFilters])
 
   const itemPagination = useRecordPagination(filteredItems, {
-    pageSize: 1000,
+    pageSize,
     resetKey: JSON.stringify({ search, colFilters, sortConfig, advanceFilters })
   })
 
@@ -672,7 +673,22 @@ const Items = () => {
               </tbody>
             </table>
           </div>
-          <RecordPagination page={itemPagination.page} totalRecords={itemPagination.totalRecords} pageSize={itemPagination.pageSize} onPageChange={itemPagination.setPage} label="items" />
+          <div className="flex items-center justify-between bg-slate-50/80 dark:bg-[#101620]/90">
+            <RecordPagination page={itemPagination.page} totalRecords={itemPagination.totalRecords} pageSize={itemPagination.pageSize} onPageChange={itemPagination.setPage} label="items" />
+            <div className="flex items-center gap-2 px-5 py-4">
+              <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Show</span>
+              <select
+                value={pageSize}
+                onChange={e => setPageSize(Number(e.target.value))}
+                className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-bold text-slate-700 shadow-sm focus:border-indigo-400 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-slate-200"
+              >
+                <option value={25}>25</option>
+                <option value={50}>50</option>
+                <option value={100}>100</option>
+              </select>
+              <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">per page</span>
+            </div>
+          </div>
         </section>
       )}
 
