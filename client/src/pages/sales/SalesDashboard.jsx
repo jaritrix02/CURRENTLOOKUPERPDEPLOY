@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BadgeIndianRupee, CheckCircle2, ClipboardList, Clock, PackageCheck, ShoppingBag, TrendingUp, UsersRound } from 'lucide-react'
+import { BadgeIndianRupee, CalendarDays, CheckCircle2, ClipboardList, Clock, PackageCheck, Printer, ShoppingBag, Tag, TrendingUp, Truck, UsersRound } from 'lucide-react'
 import api from '../../services/api'
 import { ModuleCommandDashboard } from '../../components/ui'
 import { socket } from '../../services/socket'
@@ -7,10 +7,16 @@ import { socket } from '../../services/socket'
 const money = (value) => `Rs. ${Number(value || 0).toLocaleString('en-IN')}`
 
 const links = [
-  { to: '/sales/orders', label: 'Sales Orders', description: 'Customer order register and fulfillment tracking', group: 'Order Desk', icon: ShoppingBag, tone: 'emerald', progress: 84 },
+  { to: '/sales/orders', label: 'Order Register', description: 'Customer sales order entry and order book', group: 'Order Desk', icon: ShoppingBag, tone: 'emerald', progress: 84 },
+  { to: '/sales/approval', label: 'Order Approval', description: 'Approve or hold open sales orders', group: 'Order Desk', icon: CheckCircle2, tone: 'blue', progress: 78 },
+  { to: '/sales/scheduling', label: 'Order Scheduling', description: 'Production start, due date, and dispatch plan', group: 'Planning', icon: CalendarDays, tone: 'cyan', progress: 72 },
+  { to: '/sales/print', label: 'SO Print Center', description: 'Sales order level print output', group: 'Documents', icon: Printer, tone: 'violet', progress: 68 },
+  { to: '/sales/packing', label: 'Packing List', description: 'Packing detail and packing list print', group: 'Dispatch', icon: PackageCheck, tone: 'emerald', progress: 70 },
+  { to: '/sales/labels', label: 'Dispatch Labels', description: 'Label copy, size, and print center', group: 'Dispatch', icon: Tag, tone: 'amber', progress: 64 },
+  { to: '/sales/dispatch', label: 'Dispatch Desk', description: 'Transport, vehicle, e-way bill, and dispatch close', group: 'Dispatch', icon: Truck, tone: 'blue', progress: 62 },
   { to: '/partners/customers', label: 'Customer Registry', description: 'Customer master and business profile', group: 'Partners', icon: UsersRound, tone: 'blue', progress: 76 },
   { to: '/inventory/products', label: 'Ready Stock', description: 'Stock availability before dispatch commitment', group: 'Fulfillment', icon: PackageCheck, tone: 'cyan', progress: 72 },
-  { to: '/reports', label: 'Sales Reports', description: 'Pipeline, customer, and order analysis', group: 'Reports', icon: ClipboardList, tone: 'violet', progress: 66 }
+  { to: '/sales/tracking', label: 'Sales Tracking', description: 'Pipeline, customer, and order analysis', group: 'Reports', icon: ClipboardList, tone: 'violet', progress: 66 }
 ]
 
 export default function SalesDashboard({ hideHeader = false }) {

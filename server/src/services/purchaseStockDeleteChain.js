@@ -1,17 +1,8 @@
-const EPSILON = 0.0001;
-
 const buildHttpError = (message, statusCode = 400) => {
   const error = new Error(message);
   error.statusCode = statusCode;
   return error;
 };
-
-const number = (value) => {
-  const parsed = Number(value || 0);
-  return Number.isFinite(parsed) ? parsed : 0;
-};
-
-const sumQty = (rows = []) => rows.reduce((sum, row) => sum + number(row.quantity), 0);
 
 const sourceMovementFilter = (productId) => ({
   productId,
@@ -67,17 +58,9 @@ const assertProductCanBeDeleted = async (tx, productId) => {
     );
   }
 
-  const sourceQtyFromMovement = sumQty(product.stockMovements.filter(movement => movement.movementType === 'IN'));
-  const sourceQtyFromOpening = sumQty(product.itemOpenings);
-  const sourceQtyFromBill = number(product.purchaseBill?.qty);
-  const sourceQty = Math.max(sourceQtyFromMovement, sourceQtyFromOpening, sourceQtyFromBill);
-
-  if (sourceQty > 0 && number(product.quantity) + EPSILON < sourceQty) {
-    throw buildHttpError(
-      `Stock delete blocked. ${product.item?.itemName || product.barcode} ka stock partially use ho chuka hai. Source qty ${sourceQty}, balance ${number(product.quantity)} hai.`,
-      409
-    );
-  }
+  // Historical/manual balance edits can leave Product.quantity lower than the
+  // opening/source qty without any downstream movement. Only audited OUT or
+  // TRANSFER rows should block deletion; those are handled above.
 
   const purchaseBill = product.purchaseBill || await findFallbackPurchaseBill(tx, product);
   return { product, purchaseBill };

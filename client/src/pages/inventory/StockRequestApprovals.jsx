@@ -22,6 +22,11 @@ const requestModeOptions = [
   { value: 'BOTH_LEVEL', label: 'Stock + Purchase' }
 ]
 
+const sourceOptions = [
+  { value: 'INDENT', label: 'Indent' },
+  { value: 'JOB_ROUTE_CARD', label: 'Job Route Card' }
+];
+
 const qty = value => Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 3 })
 const date = value => value ? new Date(value).toLocaleDateString('en-IN') : '-'
 const unit = line => line?.item?.unit?.unitCode || line?.item?.unit?.unitName || 'UNITS'
@@ -46,6 +51,7 @@ export default function StockRequestApprovals() {
   const [loading, setLoading] = useState(true)
   const [activeStatus, setActiveStatus] = useState('PENDING')
   const [modeFilter, setModeFilter] = useState('')
+  const [sourceFilter, setSourceFilter] = useState('')
   const [recordFilterIds, setRecordFilterIds] = useState(null)
   const [selected, setSelected] = useState(null)
   const [decisionRecord, setDecisionRecord] = useState(null)
@@ -87,16 +93,17 @@ export default function StockRequestApprovals() {
     return records
       .filter(record => activeStatus === 'ALL' || record.status === activeStatus)
       .filter(record => !modeFilter || record.requestMode === modeFilter)
+      .filter(record => !sourceFilter || record.sourceReferenceType === sourceFilter)
       .filter(record => recordFilterIds === null || recordFilterIds.includes(record.id))
       .sort((a, b) => {
         const statusSort = (rank[a.status] ?? 9) - (rank[b.status] ?? 9)
         if (statusSort !== 0) return statusSort
         return new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
       })
-  }, [activeStatus, modeFilter, recordFilterIds, records])
+  }, [activeStatus, modeFilter, sourceFilter, recordFilterIds, records])
 
   const pagination = useRecordPagination(filteredRecords, {
-    resetKey: JSON.stringify({ activeStatus, modeFilter, recordFilterIds })
+    resetKey: JSON.stringify({ activeStatus, modeFilter, sourceFilter, recordFilterIds })
   })
 
   const openDecision = (record, status) => {
@@ -223,13 +230,14 @@ export default function StockRequestApprovals() {
   const resetFilters = () => {
     setActiveStatus('PENDING')
     setModeFilter('')
+    setSourceFilter('')
     setRecordFilterIds(null)
   }
 
   return (
     <div className="record-page-shell animate-fade-in pb-4">
       <PageHeader
-        title="Indent Stock Requests"
+        title="Stock Requests"
         subtitle="Internal stock demand aur stock + purchase requests ko yahin se approve/reject karein."
         icon={<ClipboardCheck size={28} className="text-cyan-400" />}
         actions={(
@@ -270,6 +278,14 @@ export default function StockRequestApprovals() {
             value={modeFilter}
             onChange={value => setModeFilter(value || '')}
             placeholder="All Types"
+            multiple={false}
+          />
+          <ExcelFilter
+            label="Source"
+            options={sourceOptions}
+            value={sourceFilter}
+            onChange={value => setSourceFilter(value || '')}
+            placeholder="All Sources"
             multiple={false}
           />
           <button type="button" onClick={resetFilters} className="btn-secondary h-[42px] px-7">

@@ -109,17 +109,19 @@ const findBlockingApprovedLeave = async (employeeId, startDate, endDate, exclude
     }
   });
 
-  return approvedLeaves.find((leave) => {
-    const approvedStart = parseLeaveDate(leave.approvedFromDate || leave.fromDate);
-    const approvedEnd = parseLeaveDate(leave.approvedToDate || leave.toDate);
+  const enrichedLeaves = await enrichLeaveRequestsWithAttendance(prisma, approvedLeaves);
+
+  return enrichedLeaves.find((leave) => {
+    const approvedStart = parseLeaveDate(leave.approvedFromDate || leave.approvedStartDate || leave.fromDate || leave.startDate);
+    const approvedEnd = parseLeaveDate(leave.actualLeaveEndDate || leave.approvedToDate || leave.approvedEndDate || leave.toDate || leave.endDate);
     return rangesOverlap(start, end, approvedStart, approvedEnd);
   }) || null;
 };
 
 const buildLeaveOverlapMessage = (leave) => {
   const employeeName = leave?.employee?.name || 'Employee';
-  const from = formatDbDate(leave?.approvedFromDate || leave?.fromDate);
-  const until = formatDbDate(leave?.approvedToDate || leave?.toDate);
+  const from = formatDbDate(leave?.approvedFromDate || leave?.approvedStartDate || leave?.fromDate || leave?.startDate);
+  const until = formatDbDate(leave?.actualLeaveEndDate || leave?.approvedToDate || leave?.approvedEndDate || leave?.toDate || leave?.endDate);
   return `${employeeName} already approved leave par hai (${from} to ${until}). Current leave complete/early close hone se pehle new leave add nahi kar sakte.`;
 };
 

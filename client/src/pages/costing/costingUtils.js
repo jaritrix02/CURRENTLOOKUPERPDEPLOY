@@ -11,28 +11,71 @@ export const MATERIAL_PRESETS = [
 ]
 
 export const FORMULA_OPTIONS = [
-  { value: 'A_OD_ID', label: 'A (OD x ID)', hint: 'Flat washer / ring = pi/4 x (OD2 - ID2)' },
-  { value: 'B_OD_OD', label: 'B (OD x OD)', hint: 'Square pad = OD x OD' },
-  { value: 'C_OIL_GAUGE', label: 'C (Oil Gauge)', hint: 'Rectangle = L x W' },
-  { value: 'D_FRAME', label: 'D (Frame)', hint: 'Frame = (L + W) x 2 x built' },
-  { value: 'E_CORD', label: 'Cord', hint: 'Tube/cord = cross section x length' },
-  { value: 'F_ORING', label: 'O-Ring', hint: 'O-ring = section area x outer-dia circumference' },
-  { value: 'G_MANUAL', label: 'Manual', hint: 'Manual area x thickness' },
+  { value: 'C_OIL_GAUGE', label: 'Sheet / Rectangle', hint: 'L x W x thickness' },
+  { value: 'B_OD_OD', label: 'Square Sheet', hint: 'Side x Side x thickness' },
+  { value: 'A_OD_ID', label: 'Round Gasket / Washer', hint: 'pi/4 x (OD2 - ID2) x thickness' },
+  { value: 'D_FRAME', label: 'Rectangle Frame', hint: 'Outer area - inner area, using border width' },
+  { value: 'E_CORD', label: 'Cord / Tube', hint: 'pi/4 x (OD2 - ID2) x length' },
+  { value: 'F_ORING', label: 'O-Ring', hint: 'cross-section area x centre-line circumference' },
+  { value: 'G_MANUAL', label: 'Manual Area', hint: 'Area x thickness' },
 ]
+
+export const FORMULA_FIELD_CONFIG = {
+  C_OIL_GAUGE: { title: 'Sheet / Rectangle', fields: [
+    { key: 'dim1', label: 'Length', suffix: 'mm', placeholder: '900' },
+    { key: 'dim2', label: 'Width', suffix: 'mm', placeholder: '900' },
+    { key: 'thickness', label: 'Thickness', suffix: 'mm', placeholder: '6' },
+    { key: 'qty', label: 'Qty', suffix: 'pcs', placeholder: '1' },
+  ] },
+  B_OD_OD: { title: 'Square Sheet', fields: [
+    { key: 'dim1', label: 'Side', suffix: 'mm', placeholder: '900' },
+    { key: 'thickness', label: 'Thickness', suffix: 'mm', placeholder: '6' },
+    { key: 'qty', label: 'Qty', suffix: 'pcs', placeholder: '1' },
+  ] },
+  A_OD_ID: { title: 'Round Gasket / Washer', fields: [
+    { key: 'dim1', label: 'OD', suffix: 'mm', placeholder: '120' },
+    { key: 'dim2', label: 'ID', suffix: 'mm', placeholder: '60' },
+    { key: 'thickness', label: 'Thickness', suffix: 'mm', placeholder: '3' },
+    { key: 'qty', label: 'Qty', suffix: 'pcs', placeholder: '1' },
+  ] },
+  D_FRAME: { title: 'Rectangle Frame', fields: [
+    { key: 'dim1', label: 'Outer Length', suffix: 'mm', placeholder: '900' },
+    { key: 'dim2', label: 'Outer Width', suffix: 'mm', placeholder: '600' },
+    { key: 'dim3', label: 'Border Width', suffix: 'mm', placeholder: '25' },
+    { key: 'thickness', label: 'Thickness', suffix: 'mm', placeholder: '6' },
+    { key: 'qty', label: 'Qty', suffix: 'pcs', placeholder: '1' },
+  ] },
+  E_CORD: { title: 'Cord / Tube', fields: [
+    { key: 'dim1', label: 'OD', suffix: 'mm', placeholder: '12' },
+    { key: 'dim2', label: 'ID', suffix: 'mm', placeholder: '0 for solid' },
+    { key: 'length', label: 'Length', suffix: 'mm', placeholder: '1000' },
+    { key: 'qty', label: 'Qty', suffix: 'pcs', placeholder: '1' },
+  ] },
+  F_ORING: { title: 'O-Ring', fields: [
+    { key: 'dim1', label: 'Inner Dia', suffix: 'mm', placeholder: '100' },
+    { key: 'dim2', label: 'Section Dia', suffix: 'mm', placeholder: '5' },
+    { key: 'qty', label: 'Qty', suffix: 'pcs', placeholder: '1' },
+  ] },
+  G_MANUAL: { title: 'Manual Area', fields: [
+    { key: 'dim1', label: 'Area', suffix: 'mm2', placeholder: '810000' },
+    { key: 'thickness', label: 'Thickness', suffix: 'mm', placeholder: '6' },
+    { key: 'qty', label: 'Qty', suffix: 'pcs', placeholder: '1' },
+  ] },
+}
 
 export const DEPARTMENT_CONFIG = {
   RUBBER: {
     label: 'Rubber Department',
     defaultMaterial: 'NITRILE',
     materials: ['NITRILE', 'FVMQ', 'FKM', 'VITON', 'SILICONE', 'EPDM', 'NBR/NEOPRENE'],
-    formulas: ['A_OD_ID', 'B_OD_OD', 'C_OIL_GAUGE', 'D_FRAME', 'E_CORD', 'F_ORING', 'G_MANUAL'],
+    formulas: ['C_OIL_GAUGE', 'B_OD_OD', 'A_OD_ID', 'D_FRAME', 'E_CORD', 'F_ORING', 'G_MANUAL'],
     description: 'Rubber gasket, cord, O-ring, frame, and washer weight calculations',
   },
   CORK: {
     label: 'Cork Department',
     defaultMaterial: 'CORK',
     materials: ['CORK'],
-    formulas: ['A_OD_ID', 'B_OD_OD', 'C_OIL_GAUGE', 'D_FRAME', 'G_MANUAL'],
+    formulas: ['C_OIL_GAUGE', 'B_OD_OD', 'A_OD_ID', 'D_FRAME', 'G_MANUAL'],
     description: 'Cork sheet and gasket weight plus set costing',
   },
   AIRCELL: {
@@ -56,8 +99,22 @@ const round = (value, digits = 4) => {
   return Math.round((Number(value) || 0) * factor) / factor
 }
 
+const clearUnusedFields = (line) => {
+  const config = FORMULA_FIELD_CONFIG[String(line.formulaType || 'C_OIL_GAUGE').toUpperCase()]
+  const used = new Set((config?.fields || []).map(field => field.key))
+  return {
+    ...line,
+    dim1: used.has('dim1') ? line.dim1 : '',
+    dim2: used.has('dim2') ? line.dim2 : '',
+    dim3: used.has('dim3') ? line.dim3 : '',
+    thickness: used.has('thickness') ? line.thickness : '',
+    length: used.has('length') ? line.length : '',
+    qty: used.has('qty') ? (line.qty || 1) : '',
+  }
+}
+
 export const blankLine = () => ({
-  formulaType: 'A_OD_ID',
+  formulaType: 'C_OIL_GAUGE',
   description: '',
   dim1: '',
   dim2: '',
@@ -73,6 +130,8 @@ export const blankCostingJob = () => ({
   projectName: '',
   purchaseOrderId: '',
   purchaseOrderNo: '',
+  salesOrderId: '',
+  salesOrderNo: '',
   sourceItemId: '',
   sourceItemCode: '',
   sourceItemName: '',
@@ -83,11 +142,11 @@ export const blankCostingJob = () => ({
   sheetThickness: 8,
   sheetCostPerSheet: 0,
   packagingCost: 0,
-  wastagePct: 0.25,
-  profitPct: 0.10,
-  designPct: 0.10,
-  holesPct: 0.05,
-  rejectionPct: 0.03,
+  wastagePct: 0,
+  profitPct: 0,
+  designPct: 0,
+  holesPct: 0,
+  rejectionPct: 0,
   notes: '',
   items: [blankLine()],
 })
@@ -98,6 +157,8 @@ export const toEditorState = (job) => ({
   projectName: job.projectName || '',
   purchaseOrderId: job.purchaseOrderId || '',
   purchaseOrderNo: job.purchaseOrderNo || '',
+  salesOrderId: job.salesOrderId || '',
+  salesOrderNo: job.salesOrderNo || '',
   sourceItemId: job.sourceItemId || '',
   sourceItemCode: job.sourceItemCode || '',
   sourceItemName: job.sourceItemName || '',
@@ -108,15 +169,15 @@ export const toEditorState = (job) => ({
   sheetThickness: job.sheetThickness ?? 8,
   sheetCostPerSheet: job.sheetCostPerSheet ?? 0,
   packagingCost: job.packagingCost ?? 0,
-  wastagePct: job.wastagePct ?? 0.25,
-  profitPct: job.profitPct ?? 0.10,
-  designPct: job.designPct ?? 0.10,
-  holesPct: job.holesPct ?? 0.05,
-  rejectionPct: job.rejectionPct ?? 0.03,
+  wastagePct: job.wastagePct ?? 0,
+  profitPct: job.profitPct ?? 0,
+  designPct: job.designPct ?? 0,
+  holesPct: job.holesPct ?? 0,
+  rejectionPct: job.rejectionPct ?? 0,
   notes: job.notes || '',
   items: Array.isArray(job.items) && job.items.length
     ? job.items.map((item) => ({
-        formulaType: item.formulaType || 'A_OD_ID',
+        formulaType: item.formulaType || 'C_OIL_GAUGE',
         description: item.description || '',
         dim1: item.dim1 ?? '',
         dim2: item.dim2 ?? '',
@@ -124,8 +185,13 @@ export const toEditorState = (job) => ({
         thickness: item.thickness ?? '',
         length: item.length ?? '',
         qty: item.qty ?? 1,
-      }))
+      })).map(clearUnusedFields)
     : [blankLine()],
+})
+
+export const normalizeLineForFormula = (line = {}, formulaType = line.formulaType) => clearUnusedFields({
+  ...line,
+  formulaType: formulaType || 'C_OIL_GAUGE',
 })
 
 export const getPresetDensity = (materialName) => {
@@ -137,7 +203,7 @@ export const getDepartmentConfig = (departmentType = 'RUBBER') =>
   DEPARTMENT_CONFIG[String(departmentType || 'RUBBER').toUpperCase()] || DEPARTMENT_CONFIG.RUBBER
 
 export const computeLineMetrics = (line = {}, density = 0) => {
-  const formulaType = String(line.formulaType || 'A_OD_ID').toUpperCase()
+  const formulaType = String(line.formulaType || 'C_OIL_GAUGE').toUpperCase()
   const dim1 = numberValue(line.dim1)
   const dim2 = numberValue(line.dim2)
   const dim3 = numberValue(line.dim3)
@@ -167,7 +233,12 @@ export const computeLineMetrics = (line = {}, density = 0) => {
       volume = areaWithQty * thickness
       break
     case 'D_FRAME':
-      area = 2 * (dim1 + dim2) * dim3
+      {
+        const border = Math.max(dim3, 0)
+        const innerLength = Math.max(dim1 - (2 * border), 0)
+        const innerWidth = Math.max(dim2 - (2 * border), 0)
+        area = Math.max((dim1 * dim2) - (innerLength * innerWidth), 0)
+      }
       areaWithQty = area * qty
       volume = areaWithQty * thickness
       break
@@ -179,9 +250,10 @@ export const computeLineMetrics = (line = {}, density = 0) => {
       break
     case 'F_ORING': {
       const crossSectionArea = (PI / 4) * (dim2 ** 2)
+      const centreLineDia = dim1 + dim2
       area = crossSectionArea
       areaWithQty = area * qty
-      volume = crossSectionArea * (PI * dim1) * qty
+      volume = crossSectionArea * (PI * centreLineDia) * qty
       break
     }
     case 'G_MANUAL':
@@ -220,11 +292,11 @@ export const calculateCostingSummary = (job) => {
   const sheetThickness = numberValue(job.sheetThickness, 8)
   const sheetCostPerSheet = numberValue(job.sheetCostPerSheet)
   const packagingCost = numberValue(job.packagingCost)
-  const wastagePct = numberValue(job.wastagePct, 0.25)
-  const profitPct = numberValue(job.profitPct, 0.10)
-  const designPct = numberValue(job.designPct, 0.10)
-  const holesPct = numberValue(job.holesPct, 0.05)
-  const rejectionPct = numberValue(job.rejectionPct, 0.03)
+  const wastagePct = numberValue(job.wastagePct)
+  const profitPct = numberValue(job.profitPct)
+  const designPct = numberValue(job.designPct)
+  const holesPct = numberValue(job.holesPct)
+  const rejectionPct = numberValue(job.rejectionPct)
 
   const capacityVolume = sheetLength * sheetWidth * sheetThickness
   const baseSheets = capacityVolume > 0 ? Math.ceil(totalVolume / capacityVolume) : 0
@@ -233,7 +305,9 @@ export const calculateCostingSummary = (job) => {
   const utilizationPct = baseSheets > 0 && capacityVolume > 0
     ? (totalVolume / (baseSheets * capacityVolume)) * 100
     : 0
-  const totalSetCost = (totalSheets * sheetCostPerSheet) + packagingCost
+  const baseMaterialCost = baseSheets * sheetCostPerSheet
+  const addonCost = baseMaterialCost * (wastagePct + profitPct + designPct + holesPct + rejectionPct)
+  const totalSetCost = baseMaterialCost + addonCost + packagingCost
 
   return {
     items: activeItems,
@@ -246,6 +320,8 @@ export const calculateCostingSummary = (job) => {
       addonSheets: round(addonSheets, 2),
       totalSheets: round(totalSheets, 2),
       utilizationPct: round(utilizationPct, 2),
+      baseMaterialCost: round(baseMaterialCost, 2),
+      addonCost: round(addonCost, 2),
       totalSetCost: round(totalSetCost, 2),
     },
   }

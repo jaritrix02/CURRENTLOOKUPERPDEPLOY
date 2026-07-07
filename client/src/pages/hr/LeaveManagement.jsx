@@ -347,13 +347,58 @@ export default function LeaveManagement() {
     if (!approvedFrom && !approvedUntil) return '-'
     return `${displayDate(approvedFrom)} to ${displayDate(approvedUntil)}`
   }
-  const getLeaveTotalDays = (item) => {
-    if (item?.status === 'APPROVED' && Number(item?.approvedDays) > 0) return Number(item.approvedDays)
-    if (Number(item?.actualLeaveDays) > 0) return Number(item.actualLeaveDays)
+  const getLeaveApprovedDays = (item) => {
+    if (Number(item?.approvedDays) > 0) return Number(item.approvedDays)
     if (Number(item?.plannedLeaveDays) > 0) return Number(item.plannedLeaveDays)
-    const approvedFrom = item?.approvedStartDate || item?.approvedFromDate
-    const approvedUntil = item?.approvedEndDate || item?.approvedToDate
-    return leaveDays(approvedFrom || item?.startDate, approvedUntil || item?.endDate)
+    const approvedFrom = item?.approvedStartDate || item?.approvedFromDate || item?.plannedLeaveStartDate || item?.startDate
+    const approvedUntil = item?.approvedEndDate || item?.approvedToDate || item?.plannedLeaveEndDate || item?.endDate
+    return leaveDays(approvedFrom, approvedUntil)
+  }
+  const getLeaveConsumedDays = (item) => {
+    const status = String(item?.status || '').toUpperCase()
+    const trackingState = String(item?.returnTrackingState || '').toUpperCase()
+    const hasReturned = trackingState.startsWith('RETURNED')
+    if (status === 'APPROVED') {
+      if (hasReturned && Number(item?.actualLeaveDays) >= 0) return Number(item.actualLeaveDays)
+
+      const approvedFrom = item?.approvedStartDate || item?.approvedFromDate || item?.plannedLeaveStartDate || item?.startDate
+      const approvedUntil = item?.approvedEndDate || item?.approvedToDate || item?.plannedLeaveEndDate || item?.endDate
+      const startValue = toDateInputValue(approvedFrom)
+      const endValue = toDateInputValue(approvedUntil)
+      const todayValue = todayInputValue()
+
+      if (startValue && todayValue < startValue) return 0
+      if (startValue && endValue) {
+        const consumedUntil = todayValue && todayValue < endValue ? todayValue : endValue
+        return leaveDays(startValue, consumedUntil)
+      }
+      if (Number(item?.approvedDays) > 0) return Number(item.approvedDays)
+    }
+    if (Number(item?.actualLeaveDays) > 0 && hasReturned) return Number(item.actualLeaveDays)
+    if (Number(item?.plannedLeaveDays) > 0) return Number(item.plannedLeaveDays)
+    return leaveDays(item?.startDate, item?.endDate)
+  }
+  const getLeaveLifecycleStatus = (item) => {
+    const status = String(item?.status || '').toUpperCase()
+    if (status !== 'APPROVED') return status || '-'
+    const trackingState = String(item?.returnTrackingState || '').toUpperCase()
+    if (trackingState === 'RETURNED_EARLY') return 'COMPLETED EARLY'
+    if (trackingState === 'RETURNED' || trackingState === 'RETURNED_LATE') return 'COMPLETED'
+    if (trackingState === 'OVERDUE') return 'OVERDUE'
+    if (trackingState === 'SCHEDULED') return 'SCHEDULED'
+    const startValue = toDateInputValue(item?.approvedStartDate || item?.approvedFromDate || item?.plannedLeaveStartDate || item?.startDate)
+    const endValue = toDateInputValue(item?.approvedEndDate || item?.approvedToDate || item?.plannedLeaveEndDate || item?.endDate)
+    const todayValue = todayInputValue()
+    if (startValue && todayValue < startValue) return 'SCHEDULED'
+    if (endValue && todayValue > endValue) return 'COMPLETED'
+    return 'RUNNING'
+  }
+  const leaveLifecycleClass = (state) => {
+    if (state === 'RUNNING') return 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300'
+    if (state === 'COMPLETED' || state === 'COMPLETED EARLY') return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
+    if (state === 'OVERDUE') return 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300'
+    if (state === 'SCHEDULED') return 'border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-300'
+    return 'border-slate-500/30 bg-slate-500/10 text-slate-500 dark:text-slate-300'
   }
   const getLeaveApprovedBy = (item) => item?.approvedBy || (item?.status === 'APPROVED' ? 'HR / Admin' : '-')
   const leavePrintColumns = [
@@ -362,12 +407,14 @@ export default function LeaveManagement() {
     { label: 'Leave Type', key: 'leaveType' },
     { label: 'From', key: item => displayDate(item.startDate) },
     { label: 'Until', key: item => displayDate(item.endDate) },
-    { label: 'Total Days', key: item => getLeaveTotalDays(item), align: 'center' },
+    { label: 'Approved Days', key: item => getLeaveApprovedDays(item), align: 'center' },
+    { label: 'Consumed Leave', key: item => getLeaveConsumedDays(item), align: 'center' },
+    { label: 'Leave State', key: item => getLeaveLifecycleStatus(item), align: 'center' },
     { label: 'Reason', key: 'reason' },
     { label: 'Status', key: 'status', align: 'center' },
     { label: 'Approved By', key: item => getLeaveApprovedBy(item) },
   ]
-  const singleLeavePrintColumns = leavePrintColumns.filter(column => !['Total Days', 'Status', 'Approved By'].includes(column.label))
+  const singleLeavePrintColumns = leavePrintColumns.filter(column => !['Approved Days', 'Consumed Leave', 'Leave State', 'Status', 'Approved By'].includes(column.label))
   const isLeaveLockedForEdit = Boolean(editing)
   const today = toDateInputValue()
   const requestedApprovalStart = toDateInputValue(form.requestedStartDate || form.startDate)
@@ -456,14 +503,16 @@ export default function LeaveManagement() {
                   <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Personnel Details</th>
                   <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Reason</th>
                   <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Requested Tenure</th>
-                  <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Days</th>
+                  <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Approved Days</th>
+                  <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Consumed Leave</th>
+                  <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Leave State</th>
                   <th className="px-6 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Approval Status</th>
                   <th className="px-6 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700 bg-white dark:bg-gray-800">
                 {filtered.length === 0 ? (
-                  <tr><td colSpan={canDeleteMulti ? 7 : 6}><Empty /></td></tr>
+                  <tr><td colSpan={canDeleteMulti ? 9 : 8}><Empty /></td></tr>
                 ) : pagedLeaves.map(item => (
                       <tr key={item.id} data-record-id={item.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors group">
                     {canDeleteMulti && (
@@ -495,7 +544,17 @@ export default function LeaveManagement() {
                     </td>
                     <td className="px-6 py-4">
                       <span className="inline-flex rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
-                        {getLeaveTotalDays(item)} Day(s)
+                        {getLeaveApprovedDays(item)} Day(s)
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="inline-flex rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cyan-600 dark:text-cyan-300">
+                        {getLeaveConsumedDays(item)} Day(s)
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className={`inline-flex rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest ${leaveLifecycleClass(getLeaveLifecycleStatus(item))}`}>
+                        {getLeaveLifecycleStatus(item)}
                       </span>
                     </td>
                     <td className="px-6 py-4"><Badge status={item.status} /></td>
@@ -887,7 +946,9 @@ export default function LeaveManagement() {
                 summary={[
                   { label: 'Employee', value: printRecord.employee?.name || '-' },
                   { label: 'Status', value: printRecord.status || '-' },
-                  { label: 'Total Days', value: getLeaveTotalDays(printRecord) },
+                  { label: 'Approved Days', value: getLeaveApprovedDays(printRecord) },
+                  { label: 'Consumed Leave', value: getLeaveConsumedDays(printRecord) },
+                  { label: 'Leave State', value: getLeaveLifecycleStatus(printRecord) },
                   { label: 'Approved By', value: getLeaveApprovedBy(printRecord) },
                   { label: 'Approved On', value: displayDate(printRecord.approvedAt || printRecord.approvalDate) },
                   { label: 'Approved Leave', value: getLeaveApprovalRange(printRecord) },
@@ -921,7 +982,9 @@ export default function LeaveManagement() {
           summary={[
             { label: 'Employee', value: printRecord.employee?.name || '-' },
             { label: 'Status', value: printRecord.status || '-' },
-            { label: 'Total Days', value: getLeaveTotalDays(printRecord) },
+            { label: 'Approved Days', value: getLeaveApprovedDays(printRecord) },
+            { label: 'Consumed Leave', value: getLeaveConsumedDays(printRecord) },
+            { label: 'Leave State', value: getLeaveLifecycleStatus(printRecord) },
             { label: 'Approved By', value: getLeaveApprovedBy(printRecord) },
             { label: 'Approved On', value: displayDate(printRecord.approvedAt || printRecord.approvalDate) },
             { label: 'Approved Leave', value: getLeaveApprovalRange(printRecord) },

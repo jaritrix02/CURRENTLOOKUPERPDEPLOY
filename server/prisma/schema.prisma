@@ -688,6 +688,16 @@ model City {
   @@map("cities")
 }
 
+model ItemCategory {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  itemTypes String[] @default([])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("item_categories")
+}
+
 model Item {
   id                 String   @id @default(uuid())
   itemCode           String   @unique
@@ -700,7 +710,23 @@ model Item {
   maxStockLevel      Float    @default(0)
   batchNumberEnabled Boolean  @default(true)
   defaultBatchNo     String?
+  category           String?
   imageUrl           String?
+  shortName          String?
+  partyName          String?
+  warehouse          String?
+  storeId            String?
+  rack               String?
+  bin                String?
+  location           String?
+  backImageUrl       String?
+  reorderLevel       Float    @default(0)
+  status             String   @default("ACTIVE")
+  costingDepartmentType String?
+  costingMaterialName   String?
+  costingDensity        Float?
+  costingWeightKg       Float    @default(0)
+  costingUpdatedAt      DateTime?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -1114,6 +1140,10 @@ model SalesOrder {
   customerName String
   customerCode String?
   productName  String
+  productItemId String?
+  productItemCode String?
+  productWeightKg Float @default(0)
+  totalWeightKg Float @default(0)
   quantity     Float
   unitPrice    Float     @default(0)
   totalAmount  Float     @default(0)
@@ -1140,6 +1170,8 @@ model CostingJob {
   projectName       String?
   purchaseOrderId   String?
   purchaseOrderNo   String?
+  salesOrderId      String?
+  salesOrderNo      String?
   sourceItemId      String?
   sourceItemCode    String?
   sourceItemName    String?
@@ -1158,11 +1190,13 @@ model CostingJob {
   addonSheets       Float    @default(0)
   totalSheets       Float    @default(0)
   utilizationPct    Float    @default(0)
-  wastagePct        Float    @default(0.25)
-  profitPct         Float    @default(0.10)
-  designPct         Float    @default(0.10)
-  holesPct          Float    @default(0.05)
-  rejectionPct      Float    @default(0.03)
+  baseMaterialCost  Float    @default(0)
+  addonCost         Float    @default(0)
+  wastagePct        Float    @default(0)
+  profitPct         Float    @default(0)
+  designPct         Float    @default(0)
+  holesPct          Float    @default(0)
+  rejectionPct      Float    @default(0)
   packagingCost     Float    @default(0)
   totalSetCost      Float    @default(0)
   notes             String?

@@ -130,7 +130,7 @@ export default function Topbar({ showRailToggle = false, railOpen = false, onTog
     try {
       const res = await api.get('/notifications')
       if (res.data.success) {
-        setNotifications(res.data.data.filter(n => !n.isRead))
+        setNotifications((res.data.data || []).filter(n => !n.isRead))
       }
     } catch (e) {
       console.error('Failed to fetch notifications')

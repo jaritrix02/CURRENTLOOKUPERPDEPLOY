@@ -30,21 +30,21 @@ const SFGConversion = () => {
   const fetchSfgProducts = async () => {
     try {
       const res = await api.get('/products');
-      setSfgProducts(res.data.data.filter(p => p.item.itemType === 'SEMI_FINISHED' && p.quantity > 0));
+      setSfgProducts((res.data.data || []).filter(p => p.item?.itemType === 'SEMI_FINISHED' && p.quantity > 0));
     } catch (err) { toast.error('Failed to fetch SFG stock'); }
   };
 
   const fetchFgItems = async () => {
     try {
       const res = await api.get('/items');
-      setFgItems(res.data.data.filter(i => i.itemType === 'FINISHED'));
+      setFgItems((res.data.data || []).filter(i => i.itemType === 'FINISHED'));
     } catch (err) { toast.error('Failed to fetch items'); }
   };
 
   const fetchStores = async () => {
     try {
       const res = await api.get('/stores');
-      setStores(res.data.data.filter(s => s.storeType === 'FINISHED'));
+      setStores((res.data.data || []).filter(s => s.storeType === 'FINISHED'));
     } catch (err) { toast.error('Failed to fetch stores'); }
   };
 

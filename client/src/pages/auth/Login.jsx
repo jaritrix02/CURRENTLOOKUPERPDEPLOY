@@ -57,25 +57,26 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50 dark:bg-gray-900 p-4 transition-colors duration-200">
+    <div className="min-h-screen w-full overflow-y-auto bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+      <div className="min-h-screen w-full flex items-center justify-center px-4 py-8 sm:py-10">
       
       {/* Dark Mode Toggle */}
       <button onClick={toggleDark} 
-        className="absolute top-6 right-6 p-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm text-gray-600 dark:text-gray-300 transition-colors z-50">
+        className="fixed top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm text-gray-600 dark:text-gray-300 transition-colors z-50">
         {isDark ? <Sun size={20} /> : <Moon size={20} />}
       </button>
 
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-blue-600 mb-4 shadow-sm text-white">
+      <div className="w-full max-w-md my-auto">
+        <div className="text-center mb-5 sm:mb-8 pt-8 sm:pt-0">
+          <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-blue-600 mb-3 sm:mb-4 shadow-sm text-white">
             <ShieldCheck size={32} />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Nucork ERP</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Nucork ERP</h1>
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mt-2">Industrial Resource Management</p>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-8 sm:p-10">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-5 sm:p-10">
+          <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Email Address</label>
               <div className="relative">
@@ -133,6 +134,7 @@ export default function Login() {
           </form>
 
         </div>
+      </div>
       </div>
     </div>
   )

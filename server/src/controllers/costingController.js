@@ -13,6 +13,8 @@ const normalizePayload = (body = {}) => {
     projectName: String(body.projectName || '').trim() || null,
     purchaseOrderId: String(body.purchaseOrderId || '').trim() || null,
     purchaseOrderNo: String(body.purchaseOrderNo || '').trim() || null,
+    salesOrderId: String(body.salesOrderId || '').trim() || null,
+    salesOrderNo: String(body.salesOrderNo || '').trim() || null,
     sourceItemId: String(body.sourceItemId || '').trim() || null,
     sourceItemCode: String(body.sourceItemCode || '').trim() || null,
     sourceItemName: String(body.sourceItemName || '').trim() || null,
@@ -24,13 +26,45 @@ const normalizePayload = (body = {}) => {
     sheetThickness: Number(body.sheetThickness || 8),
     sheetCostPerSheet: Number(body.sheetCostPerSheet || 0),
     packagingCost: Number(body.packagingCost || 0),
-    wastagePct: Number(body.wastagePct ?? 0.25),
-    profitPct: Number(body.profitPct ?? 0.10),
-    designPct: Number(body.designPct ?? 0.10),
-    holesPct: Number(body.holesPct ?? 0.05),
-    rejectionPct: Number(body.rejectionPct ?? 0.03),
+    wastagePct: Number(body.wastagePct ?? 0),
+    profitPct: Number(body.profitPct ?? 0),
+    designPct: Number(body.designPct ?? 0),
+    holesPct: Number(body.holesPct ?? 0),
+    rejectionPct: Number(body.rejectionPct ?? 0),
     notes: String(body.notes || '').trim() || null,
   };
+};
+
+const syncItemCostingWeight = async (payload, summary) => {
+  if (!payload.sourceItemId) return;
+
+  await prisma.item.update({
+    where: { id: payload.sourceItemId },
+    data: {
+      costingDepartmentType: payload.departmentType,
+      costingMaterialName: payload.materialName,
+      costingDensity: payload.density,
+      costingWeightKg: summary.totals.totalWeight || 0,
+      costingUpdatedAt: new Date()
+    }
+  });
+
+  await prisma.salesOrder.updateMany({
+    where: { productItemId: payload.sourceItemId },
+    data: {
+      productWeightKg: summary.totals.totalWeight || 0,
+    }
+  });
+
+  const linkedOrders = await prisma.salesOrder.findMany({
+    where: { productItemId: payload.sourceItemId },
+    select: { id: true, quantity: true }
+  });
+
+  await Promise.all(linkedOrders.map((order) => prisma.salesOrder.update({
+    where: { id: order.id },
+    data: { totalWeightKg: Number(order.quantity || 0) * Number(summary.totals.totalWeight || 0) }
+  })));
 };
 
 const buildRecordData = (payload) => {
@@ -87,6 +121,7 @@ const createCostingJob = async (req, res) => {
       return res.status(400).json({ success: false, message: 'At least one valid line item is required' });
     }
     const job = await prisma.costingJob.create({ data });
+    await syncItemCostingWeight(payload, summary);
 
     emitUpdate(req, { type: 'created', drawingNo: job.drawingNo });
     res.status(201).json({ success: true, data: job });
@@ -118,6 +153,7 @@ const updateCostingJob = async (req, res) => {
       where: { id: req.params.id },
       data
     });
+    await syncItemCostingWeight(payload, summary);
 
     emitUpdate(req, { type: 'updated', drawingNo: job.drawingNo });
     res.json({ success: true, data: job });

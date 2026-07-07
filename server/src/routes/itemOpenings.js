@@ -19,7 +19,7 @@ const CATEGORY_CONFIG = {
     key: 'SEMI_FINISHED',
     label: 'Semi Finished Opening',
     itemTypes: ['SEMI_FINISHED'],
-    storeTypes: ['SEMI_FINISHED_1'],
+    storeTypes: ['SEMI_FINISHED_1', 'SEMI_FINISHED_2'],
     storePrefix: 'SF',
     defaultStoreName: 'SEMI FINISHED OPENING STORE'
   },
@@ -38,6 +38,94 @@ const CATEGORY_CONFIG = {
     storeTypes: ['FINISHED'],
     storePrefix: 'FG',
     defaultStoreName: 'FINISHED GOODS OPENING STORE'
+  },
+  CONSUMABLE: {
+    key: 'CONSUMABLE',
+    label: 'Consumable Items Opening',
+    itemTypes: ['CONSUMABLE'],
+    storeTypes: ['CONSUMABLE'],
+    storePrefix: 'CS',
+    defaultStoreName: 'CONSUMABLE OPENING STORE'
+  },
+  FIXED_ASSET: {
+    key: 'FIXED_ASSET',
+    label: 'Fixed Assets Opening',
+    itemTypes: ['FIXED_ASSET'],
+    storeTypes: ['FIXED_ASSET'],
+    storePrefix: 'FA',
+    defaultStoreName: 'FIXED ASSETS OPENING STORE'
+  },
+  TOOLS_FIXTURES: {
+    key: 'TOOLS_FIXTURES',
+    label: 'Tools & Fixtures Opening',
+    itemTypes: ['TOOLS_FIXTURES'],
+    storeTypes: ['TOOLS_FIXTURES'],
+    storePrefix: 'TF',
+    defaultStoreName: 'TOOLS & FIXTURES OPENING STORE'
+  },
+  MEASUREMENT_INSTRUMENT: {
+    key: 'MEASUREMENT_INSTRUMENT',
+    label: 'Measurement Instruments Opening',
+    itemTypes: ['MEASUREMENT_INSTRUMENT'],
+    storeTypes: ['MEASUREMENT_INSTRUMENT'],
+    storePrefix: 'MI',
+    defaultStoreName: 'MEASUREMENT INSTRUMENTS OPENING STORE'
+  },
+  SERVICE_ITEM: {
+    key: 'SERVICE_ITEM',
+    label: 'Service Items Opening',
+    itemTypes: ['SERVICE_ITEM'],
+    storeTypes: ['SERVICE_ITEM'],
+    storePrefix: 'SV',
+    defaultStoreName: 'SERVICE ITEMS OPENING STORE'
+  },
+  PACKING_MATERIAL: {
+    key: 'PACKING_MATERIAL',
+    label: 'Packing Material Opening',
+    itemTypes: ['PACKING_MATERIAL'],
+    storeTypes: ['PACKING_MATERIAL'],
+    storePrefix: 'PK',
+    defaultStoreName: 'PACKING MATERIAL OPENING STORE'
+  },
+  REPAIR_MAINTENANCE: {
+    key: 'REPAIR_MAINTENANCE',
+    label: 'Repair & Maintenance Opening',
+    itemTypes: ['REPAIR_MAINTENANCE'],
+    storeTypes: ['REPAIR_MAINTENANCE'],
+    storePrefix: 'RM',
+    defaultStoreName: 'REPAIR & MAINTENANCE OPENING STORE'
+  },
+  CNC_TOOLING: {
+    key: 'CNC_TOOLING',
+    label: 'CNC Tooling Opening',
+    itemTypes: ['CNC_TOOLING'],
+    storeTypes: ['CNC_TOOLING'],
+    storePrefix: 'CN',
+    defaultStoreName: 'CNC TOOLING OPENING STORE'
+  },
+  VMC_TOOLING: {
+    key: 'VMC_TOOLING',
+    label: 'VMC Tooling Opening',
+    itemTypes: ['VMC_TOOLING'],
+    storeTypes: ['VMC_TOOLING'],
+    storePrefix: 'VM',
+    defaultStoreName: 'VMC TOOLING OPENING STORE'
+  },
+  TOOLING: {
+    key: 'TOOLING',
+    label: 'Tooling Master Opening',
+    itemTypes: ['TOOLING'],
+    storeTypes: ['TOOLING'],
+    storePrefix: 'TL',
+    defaultStoreName: 'TOOLING MASTER OPENING STORE'
+  },
+  WASTAGE_SCRAP: {
+    key: 'WASTAGE_SCRAP',
+    label: 'Wastage & Scrap Opening',
+    itemTypes: ['WASTAGE_SCRAP'],
+    storeTypes: ['WASTAGE_SCRAP'],
+    storePrefix: 'WS',
+    defaultStoreName: 'WASTAGE & SCRAP OPENING STORE'
   }
 };
 
@@ -52,7 +140,23 @@ const CATEGORY_ALIASES = {
   SHOP_FLOOR: 'FLOOR',
   FINISHED: 'FINISHED_GOODS',
   FINISHED_GOODS: 'FINISHED_GOODS',
-  FINISHED_GOOD: 'FINISHED_GOODS'
+  FINISHED_GOOD: 'FINISHED_GOODS',
+  CONSUMABLE: 'CONSUMABLE',
+  CONSUMABLE_ITEMS: 'CONSUMABLE',
+  FIXED_ASSET: 'FIXED_ASSET',
+  FIXED_ASSETS: 'FIXED_ASSET',
+  TOOLS_FIXTURES: 'TOOLS_FIXTURES',
+  MEASUREMENT_INSTRUMENT: 'MEASUREMENT_INSTRUMENT',
+  MEASUREMENT_INSTRUMENTS: 'MEASUREMENT_INSTRUMENT',
+  SERVICE_ITEM: 'SERVICE_ITEM',
+  SERVICE_ITEMS: 'SERVICE_ITEM',
+  PACKING_MATERIAL: 'PACKING_MATERIAL',
+  REPAIR_MAINTENANCE: 'REPAIR_MAINTENANCE',
+  CNC_TOOLING: 'CNC_TOOLING',
+  VMC_TOOLING: 'VMC_TOOLING',
+  TOOLING: 'TOOLING',
+  TOOLING_MASTER: 'TOOLING',
+  WASTAGE_SCRAP: 'WASTAGE_SCRAP'
 };
 
 const clean = (value) => String(value || '').trim();
@@ -68,7 +172,7 @@ const fail = (message, statusCode = 400) => {
 const normalizeCategory = (value) => {
   const key = upper(value).replace(/[\s-]+/g, '_');
   const normalized = CATEGORY_ALIASES[key];
-  if (!normalized) fail('Opening category invalid hai. Raw, Semi, Floor ya Finished select karein.');
+  if (!normalized) fail('Opening category invalid hai.');
   return normalized;
 };
 
@@ -78,6 +182,17 @@ const inferCategoryFromItemType = (value) => {
   if (['SEMI', 'SEMI_FINISHED', 'SEMI_FINISHED_GOODS'].includes(key)) return 'SEMI_FINISHED';
   if (['FLOOR', 'SHOP_FLOOR'].includes(key)) return 'FLOOR';
   if (['FINISHED', 'FINISHED_GOODS', 'FINISHED_GOOD'].includes(key)) return 'FINISHED_GOODS';
+  if (['CONSUMABLE', 'CONSUMABLES', 'CONSUMABLE_ITEMS'].includes(key)) return 'CONSUMABLE';
+  if (['FIXED_ASSET', 'FIXED_ASSETS'].includes(key)) return 'FIXED_ASSET';
+  if (['TOOLS_FIXTURES', 'TOOLS_AND_FIXTURES'].includes(key)) return 'TOOLS_FIXTURES';
+  if (['MEASUREMENT_INSTRUMENT', 'MEASUREMENT_INSTRUMENTS'].includes(key)) return 'MEASUREMENT_INSTRUMENT';
+  if (['SERVICE_ITEM', 'SERVICE_ITEMS'].includes(key)) return 'SERVICE_ITEM';
+  if (['PACKING_MATERIAL', 'PACKING_MATERIALS'].includes(key)) return 'PACKING_MATERIAL';
+  if (['REPAIR_MAINTENANCE', 'REPAIR_AND_MAINTENANCE'].includes(key)) return 'REPAIR_MAINTENANCE';
+  if (['CNC_TOOLING'].includes(key)) return 'CNC_TOOLING';
+  if (['VMC_TOOLING'].includes(key)) return 'VMC_TOOLING';
+  if (['TOOLING', 'TOOLING_MASTER'].includes(key)) return 'TOOLING';
+  if (['WASTAGE_SCRAP', 'WASTAGE_AND_SCRAP'].includes(key)) return 'WASTAGE_SCRAP';
   return null;
 };
 
@@ -86,6 +201,17 @@ const inferCategoryFromItem = (item) => {
   if (item.itemType === 'RAW_MATERIAL') return 'RAW_MATERIAL';
   if (item.itemType === 'SEMI_FINISHED') return 'SEMI_FINISHED';
   if (item.itemType === 'FINISHED') return 'FINISHED_GOODS';
+  if (item.itemType === 'CONSUMABLE') return 'CONSUMABLE';
+  if (item.itemType === 'FIXED_ASSET') return 'FIXED_ASSET';
+  if (item.itemType === 'TOOLS_FIXTURES') return 'TOOLS_FIXTURES';
+  if (item.itemType === 'MEASUREMENT_INSTRUMENT') return 'MEASUREMENT_INSTRUMENT';
+  if (item.itemType === 'SERVICE_ITEM') return 'SERVICE_ITEM';
+  if (item.itemType === 'PACKING_MATERIAL') return 'PACKING_MATERIAL';
+  if (item.itemType === 'REPAIR_MAINTENANCE') return 'REPAIR_MAINTENANCE';
+  if (item.itemType === 'CNC_TOOLING') return 'CNC_TOOLING';
+  if (item.itemType === 'VMC_TOOLING') return 'VMC_TOOLING';
+  if (item.itemType === 'TOOLING') return 'TOOLING';
+  if (item.itemType === 'WASTAGE_SCRAP') return 'WASTAGE_SCRAP';
   return null;
 };
 
@@ -260,13 +386,18 @@ const createOpeningRecord = async (tx, req, rawBody = {}) => {
     }
   });
 
+  const mfgDate = body.mfgDate ? new Date(body.mfgDate) : null;
+  const expDate = body.expDate ? new Date(body.expDate) : null;
+
   if (product) {
     product = await tx.product.update({
       where: { id: product.id },
       data: {
         quantity: { increment: quantity },
         rate,
-        remark: remark || product.remark
+        remark: remark || product.remark,
+        mfgDate: mfgDate || product.mfgDate,
+        expDate: expDate || product.expDate
       }
     });
   } else {
@@ -285,7 +416,9 @@ const createOpeningRecord = async (tx, req, rawBody = {}) => {
         batchNo,
         quantity,
         rate,
-        remark
+        remark,
+        mfgDate,
+        expDate
       }
     });
   }
@@ -478,7 +611,9 @@ const updateOpening = async (req, res) => {
           data: {
             quantity: { increment: quantity },
             rate,
-            remark: remark || product.remark
+            remark: remark || product.remark,
+            mfgDate: body.mfgDate ? new Date(body.mfgDate) : product.mfgDate,
+            expDate: body.expDate ? new Date(body.expDate) : product.expDate
           }
         });
       } else {
@@ -497,7 +632,9 @@ const updateOpening = async (req, res) => {
             batchNo,
             quantity,
             rate,
-            remark
+            remark,
+            mfgDate: body.mfgDate ? new Date(body.mfgDate) : null,
+            expDate: body.expDate ? new Date(body.expDate) : null
           }
         });
       }

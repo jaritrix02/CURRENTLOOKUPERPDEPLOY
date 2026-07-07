@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Package, Plus, Search, Filter, RotateCcw, 
-  Printer, Barcode as BarcodeIcon, Edit3, Trash2, 
-  Warehouse, Calendar, Tag, DollarSign, Info, 
+import {
+  Package, Plus, Search, Filter, RotateCcw,
+  Printer, Barcode as BarcodeIcon, Edit3, Trash2,
+  Warehouse, Calendar, Tag, DollarSign, Info,
   ChevronRight, Download, Zap, X, MoreVertical, Box, ClipboardPlus
 } from 'lucide-react'
 import api from '../../services/api'
@@ -13,7 +13,7 @@ import { Modal, Badge, PageHeader, Spinner, Empty, FormRow, SearchableSelect, Ex
 import JsBarcode from 'jsbarcode'
 import { exportToCSV } from '../../utils/exportUtils'
 
-const blank = { itemId:'', storeId:'', batchNo:'', mfgDate:'', expDate:'', quantity:0, rate:0, size:'', remark:'' }
+const blank = { itemId: '', storeId: '', batchNo: '', mfgDate: '', expDate: '', quantity: 0, rate: 0, size: '', remark: '' }
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
 
 const ARTIFACT_PAGE_CONFIG = {
@@ -67,18 +67,18 @@ export default function Products({ itemType = '', title, subtitle }) {
     title: title || 'Current Stock',
     subtitle: subtitle || 'Live stock availability, batch details, store location, and reorder visibility.'
   }
-  const [list, setList]   = useState([])
+  const [list, setList] = useState([])
   const [items, setItems] = useState([])
   const [stores, setStores] = useState([])
   const [loading, setLoading] = useState(true)
-  const [modal, setModal]     = useState(false)
+  const [modal, setModal] = useState(false)
   const [barcodeModal, setBarcodeModal] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [form, setForm] = useState(blank)
   const [editing, setEditing] = useState(null)
-  
+  const [selectedIds, setSelectedIds] = useState([])
+
   const [listSearch, setListSearch] = useState('')
-  const [materialFilterIds, setMaterialFilterIds] = useState(null)
   const [warehouseFilterIds, setWarehouseFilterIds] = useState(null)
   const [recordFilterIds, setRecordFilterIds] = useState(null)
   const [stockStatusFilter, setStockStatusFilter] = useState('')
@@ -96,10 +96,116 @@ export default function Products({ itemType = '', title, subtitle }) {
       setList(p.data.data)
       setItems(i.data.data)
       setStores(s.data.data)
+      setSelectedIds([])
     } catch (e) {
       toast.error('Inventory Feed Failure')
     } finally { setLoading(false) }
   }, [normalizedItemType])
+
+  const lastBatch = useMemo(() => {
+    if (!form.itemId) return null
+    return list.find(p => p.itemId === form.itemId && (!editing || p.id !== editing))
+  }, [form.itemId, list, editing])
+
+  const handleBulkDelete = async () => {
+    if (!selectedIds.length) return
+    const phrase = `DELETE ${selectedIds.length}`
+    const confirmation = window.prompt(`Selected ${selectedIds.length} stock batches permanently delete karke stock reverse ho jayega. Confirm karne ke liye "${phrase}" type karein.`)
+    if (confirmation !== phrase) return
+
+    const tid = toast.loading('Selected stock batches delete ho rahe hain...')
+    try {
+      await api.post('/bulk-operations/delete', {
+        endpoint: '/products',
+        ids: selectedIds
+      })
+      toast.success('Selected stock batches deleted', { id: tid })
+      setSelectedIds([])
+      load()
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Delete operation failed', { id: tid })
+    }
+  }
+
+  const printReport = () => {
+    const rows = filteredList.map(p => `
+      <tr>
+        <td>${escapeHtml(p.item?.itemName || '—')}</td>
+        <td>${escapeHtml(p.item?.itemCode || '—')}</td>
+        <td>${escapeHtml(p.store?.storeName || '—')}</td>
+        <td>${escapeHtml(p.batchNo || '—')}</td>
+        <td>${escapeHtml(p.mfgDate?.slice(0, 10) || 'N/A')}</td>
+        <td>${escapeHtml(p.expDate?.slice(0, 10) || 'N/A')}</td>
+        <td>${escapeHtml(p.quantity)} ${escapeHtml(p.item?.unit?.unitCode || '')}</td>
+        <td>₹ ${escapeHtml(p.rate?.toLocaleString())}</td>
+        <td>${escapeHtml(p.item?.minStockLevel ?? '0')}</td>
+        <td>${escapeHtml(p.item?.maxStockLevel ?? '0')}</td>
+      </tr>
+    `).join('')
+
+    const win = window.open('', '_blank');
+    if (!win) return
+    win.document.write(`
+      <html>
+        <head>
+          <title>${escapeHtml(pageConfig.title)} Report</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 24px; color: #111827; background: #fff; }
+            .toolbar { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 18px; background: #111827; border-bottom: 1px solid #334155; position: sticky; top: 0; margin-bottom: 20px; }
+            .toolbar button { border: 0; border-radius: 8px; padding: 10px 16px; font-size: 12px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+            .print-btn { background: #2563eb; color: #fff; }
+            .close-btn { background: #e5e7eb; color: #111827; }
+            .header-info { margin-bottom: 20px; }
+            .header-info h1 { margin: 0; font-size: 20px; text-transform: uppercase; }
+            .header-info p { margin: 4px 0 0; font-size: 12px; color: #4b5563; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
+            th, td { border: 1px solid #111827; padding: 8px 10px; text-align: left; }
+            th { background: #f3f4f6; font-weight: bold; text-transform: uppercase; }
+            @media print {
+              @page { size: landscape; margin: 10mm; }
+              body { padding: 0; }
+              .toolbar { display: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="toolbar">
+            <button class="close-btn" onclick="window.close()">Close</button>
+            <button class="print-btn" onclick="window.print()">Print</button>
+          </div>
+          <div class="header-info">
+            <h1>${escapeHtml(pageConfig.title)}</h1>
+            <p>Generated on ${new Date().toLocaleDateString('en-IN')} | Total Records: ${filteredList.length}</p>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Item Code</th>
+                <th>Warehouse</th>
+                <th>Batch No.</th>
+                <th>Mfg Date</th>
+                <th>Expiry Date</th>
+                <th>Qty</th>
+                <th>Valuation</th>
+                <th>Min Limit</th>
+                <th>Max Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows : '<tr><td colspan="10" style="text-align: center;">No records found</td></tr>'}
+            </tbody>
+          </table>
+          <script>
+            window.onload = () => {
+              setTimeout(() => { window.print(); }, 300);
+            }
+          </script>
+        </body>
+      </html>
+    `)
+    win.document.close()
+  }
 
   useEffect(() => { load() }, [load])
 
@@ -126,7 +232,7 @@ export default function Products({ itemType = '', title, subtitle }) {
             format: 'CODE128', width: 2, height: 60,
             displayValue: true, fontSize: 12, margin: 10
           })
-        } catch(e) { console.log(e) }
+        } catch (e) { console.log(e) }
       }, 100)
     }
   }, [barcodeModal, selectedProduct])
@@ -200,7 +306,7 @@ export default function Products({ itemType = '', title, subtitle }) {
       if (editing) await api.put(`/products/${editing}`, form)
       else await api.post('/products', form)
       toast.success('Inventory Synchronized', { id: tid }); setModal(false); load()
-    } catch(e) { toast.error(e.response?.data?.message || 'Transaction failure', { id: tid }) }
+    } catch (e) { toast.error(e.response?.data?.message || 'Transaction failure', { id: tid }) }
   }
 
   const remove = async (product) => {
@@ -225,14 +331,20 @@ export default function Products({ itemType = '', title, subtitle }) {
       p.store?.storeCode
     ].some(value => String(value || '').toLowerCase().includes(query))
     const matchesExcel = recordFilterIds === null || recordFilterIds.includes(p.id)
-    const matchesMaterial = materialFilterIds === null || materialFilterIds.includes(p.itemId)
     const matchesWarehouse = warehouseFilterIds === null || warehouseFilterIds.includes(p.storeId)
     const matchesStockStatus = !stockStatusFilter || getStockState(p) === stockStatusFilter
-    return matchesSearch && matchesExcel && matchesMaterial && matchesWarehouse && matchesStockStatus
+    return matchesSearch && matchesExcel && matchesWarehouse && matchesStockStatus
   })
   const pagination = useRecordPagination(filteredList, {
-    resetKey: JSON.stringify({ listSearch, materialFilterIds, warehouseFilterIds, recordFilterIds, stockStatusFilter, normalizedItemType })
+    resetKey: JSON.stringify({ listSearch, warehouseFilterIds, recordFilterIds, stockStatusFilter, normalizedItemType })
   })
+
+  const totalMaterialValue = useMemo(() =>
+    filteredList.reduce((sum, p) => sum + number(p.quantity) * number(p.rate), 0)
+  , [filteredList])
+
+  const activeCount = filteredList.filter(p => number(p.quantity) > 0).length
+  const uniqueItemsCount = new Set(filteredList.map(p => p.itemId)).size
 
   const handleRaiseIndent = (product) => {
     const current = number(product.quantity)
@@ -257,18 +369,56 @@ export default function Products({ itemType = '', title, subtitle }) {
 
   return (
     <div className="record-page-shell animate-fade-in pb-4">
-      <PageHeader 
-        title={pageConfig.title} 
+      <PageHeader
+        title={pageConfig.title}
         subtitle={pageConfig.subtitle}
         icon={<Box size={28} className="text-blue-600" />}
+        hidePrint
         actions={<>
+          {selectedIds.length > 0 && (
+            <button type="button" onClick={handleBulkDelete} className="btn-danger flex items-center gap-2 px-4 py-2">
+              <Trash2 size={14} />
+              Delete Selected ({selectedIds.length})
+            </button>
+          )}
+          <button type="button" onClick={printReport} className="btn-secondary flex items-center gap-2 px-4 py-2">
+            <Printer size={14} />
+            Print Report
+          </button>
           <ExportButton onClick={handleExport} />
-          <button className="btn-primary" onClick={() => { setForm(blank); setEditing(null); setModal(true) }}><Plus size={16} /> Register stock</button>
-        </>} 
+        </>}
       />
 
+      {/* Summary stat cards — suppress AutoRecordStats by using record-auto-stats-grid class */}
+      <div className="record-auto-stats-grid grid gap-2" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+        <div data-tone="blue" className="record-auto-stat-card card min-h-[54px] rounded-xl px-4 py-2.5">
+          <div className="flex h-full items-center justify-between gap-3">
+            <span className="min-w-0 truncate text-[10px] font-black uppercase tracking-widest">Total Records</span>
+            <span className="text-lg font-black text-slate-950 dark:text-white">{filteredList.length}</span>
+          </div>
+        </div>
+        <div data-tone="emerald" className="record-auto-stat-card card min-h-[54px] rounded-xl px-4 py-2.5">
+          <div className="flex h-full items-center justify-between gap-3">
+            <span className="min-w-0 truncate text-[10px] font-black uppercase tracking-widest">Active (Qty &gt; 0)</span>
+            <span className="text-lg font-black text-slate-950 dark:text-white">{activeCount}</span>
+          </div>
+        </div>
+        <div data-tone="cyan" className="record-auto-stat-card card min-h-[54px] rounded-xl px-4 py-2.5">
+          <div className="flex h-full items-center justify-between gap-3">
+            <span className="min-w-0 truncate text-[10px] font-black uppercase tracking-widest">Unique Items</span>
+            <span className="text-lg font-black text-slate-950 dark:text-white">{uniqueItemsCount}</span>
+          </div>
+        </div>
+        <div data-tone="amber" className="record-auto-stat-card card min-h-[54px] rounded-xl px-4 py-2.5">
+          <div className="flex h-full items-center justify-between gap-3">
+            <span className="min-w-0 truncate text-[10px] font-black uppercase tracking-widest">Total Material Value</span>
+            <span className="text-lg font-black text-slate-950 dark:text-white">₹{totalMaterialValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
+          </div>
+        </div>
+      </div>
+
       <div className="card p-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border-slate-200 dark:border-white/5 shadow-xl">
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(260px,1fr)_minmax(220px,0.55fr)_minmax(220px,0.55fr)_minmax(180px,0.45fr)_auto] xl:items-end">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(260px,1fr)_minmax(220px,0.55fr)_minmax(180px,0.45fr)_auto] xl:items-end">
           <RecordSearchFilter
             label="Stock Record Search"
             records={pageList}
@@ -276,13 +426,6 @@ export default function Products({ itemType = '', title, subtitle }) {
             value={recordFilterIds}
             onChange={setRecordFilterIds}
             placeholder="All Stock Records"
-          />
-          <ExcelFilter
-            label="Material"
-            placeholder="All Materials"
-            options={pageItems.map(item => ({ label: `${item.itemCode} - ${item.itemName}`, value: item.id }))}
-            value={materialFilterIds}
-            onChange={setMaterialFilterIds}
           />
           <ExcelFilter
             label="Warehouse"
@@ -299,73 +442,109 @@ export default function Products({ itemType = '', title, subtitle }) {
             onChange={value => setStockStatusFilter(value || '')}
             multiple={false}
           />
-          <button onClick={() => {setListSearch(''); setMaterialFilterIds(null); setWarehouseFilterIds(null); setRecordFilterIds(null); setStockStatusFilter('');}} className="btn-secondary h-[42px] px-7"><RotateCcw size={16}/> Reset</button>
+          <button onClick={() => { setListSearch(''); setWarehouseFilterIds(null); setRecordFilterIds(null); setStockStatusFilter(''); }} className="btn-secondary h-[42px] px-7"><RotateCcw size={16} /> Reset</button>
         </div>
       </div>
 
       {loading ? <Spinner size="lg" /> : (
         <div className="record-table-card card overflow-hidden shadow-2xl">
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full min-w-[1320px]">
+            <table className="w-full min-w-[1100px] text-xs">
               <thead className="table-head">
                 <tr>
-                  <th className="table-th">Artifact Identity</th>
-                  <th className="table-th">Warehouse / Location</th>
-                  <th className="table-th">Batch Genealogy</th>
-                  <th className="table-th">Inventory Volume</th>
+                  <th className="w-10 px-3 py-3">
+                    <input
+                      type="checkbox"
+                      className="rounded border-slate-300 dark:border-white/10 text-blue-600 focus:ring-blue-500"
+                      checked={pagination.pageRecords.length > 0 && pagination.pageRecords.every(r => selectedIds.includes(r.id))}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          const pageIds = pagination.pageRecords.map(r => r.id)
+                          setSelectedIds(prev => Array.from(new Set([...prev, ...pageIds])))
+                        } else {
+                          const pageIds = pagination.pageRecords.map(r => r.id)
+                          setSelectedIds(prev => prev.filter(id => !pageIds.includes(id)))
+                        }
+                      }}
+                    />
+                  </th>
+                  <th className="table-th">Item Name</th>
+                  <th className="table-th">Item Code</th>
+                  <th className="table-th">Warehouse</th>
+                  <th className="table-th">Batch No.</th>
+                  <th className="table-th">Mfg Date</th>
+                  <th className="table-th">Expiry Date</th>
+                  <th className="table-th">Qty</th>
                   <th className="table-th">Valuation</th>
-                  <th className="table-th">Stock Limits</th>
-                  <th className="table-th sticky right-0 z-30 min-w-[180px] text-right">Actions</th>
+                  <th className="table-th">Min</th>
+                  <th className="table-th">Max</th>
+                  <th className="table-th min-w-[130px] text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-white/5">
                 <AnimatePresence>
                   {filteredList.length === 0 ? (
-                    <tr><td colSpan={7}><Empty /></td></tr>
+                    <tr><td colSpan={12}><Empty /></td></tr>
                   ) : pagination.pageRecords.map((p, idx) => (
-                    <motion.tr 
-                      key={p.id} 
+                    <motion.tr
+                      key={p.id}
                       data-record-id={p.id}
-                      initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay: idx * 0.02 }}
-                      className="group hover:bg-blue-50/40 dark:hover:bg-blue-600/5 transition-all duration-300"
+                      initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.02 }}
+                      className="group hover:bg-blue-50/40 dark:hover:bg-blue-600/5 transition-all duration-200"
                     >
-                      <td className="px-8 py-6">
-                        <div className="flex flex-col">
-                          <span className="text-[12px] font-black text-slate-900 dark:text-white uppercase tracking-tight leading-none">{p.item?.itemName}</span>
-                          <span className="text-[9px] font-mono font-black text-blue-600 uppercase mt-2 tracking-widest">SKU: {p.item?.itemCode}</span>
-                        </div>
+                      <td className="w-10 px-3 py-2">
+                        <input
+                          type="checkbox"
+                          className="rounded border-slate-300 dark:border-white/10 text-blue-600 focus:ring-blue-500"
+                          checked={selectedIds.includes(p.id)}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedIds(prev => [...prev, p.id])
+                            } else {
+                              setSelectedIds(prev => prev.filter(id => id !== p.id))
+                            }
+                          }}
+                        />
                       </td>
-                      <td className="py-6">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center"><Warehouse size={14} /></div>
-                          <span className="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">{p.store?.storeName}</span>
-                        </div>
+                      <td className="px-3 py-2">
+                        <span className="text-[11px] font-bold text-slate-900 dark:text-white uppercase tracking-tight leading-none">{p.item?.itemName}</span>
                       </td>
-                      <td className="py-6">
-                        <div className="flex flex-col">
-                          <span className="text-[11px] font-black text-slate-800 dark:text-slate-200 uppercase leading-none tracking-tighter">{p.batchNo || '—'}</span>
-                          <span className="text-[9px] font-bold text-slate-400 uppercase mt-2 tracking-tighter">MFG: {p.mfgDate?.slice(0,10) || 'N/A'}</span>
-                        </div>
+                      <td className="px-3 py-2">
+                        <span className="text-[10px] font-mono font-black text-blue-600 uppercase tracking-widest">{p.item?.itemCode}</span>
                       </td>
-                      <td className="py-6">
+                      <td className="px-3 py-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-base font-black text-slate-900 dark:text-white">{p.quantity}</span>
-                          <span className="text-[9px] font-black text-slate-400 uppercase bg-slate-100 dark:bg-white/10 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/5">{p.item?.unit?.unitCode}</span>
+                          <div className="w-6 h-6 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center flex-shrink-0"><Warehouse size={11} /></div>
+                          <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-tight">{p.store?.storeName}</span>
                         </div>
                       </td>
-                      <td className="py-6 font-black text-slate-900 dark:text-white text-xs tracking-tighter">₹ {p.rate?.toLocaleString()}</td>
-                      <td className="py-6">
-                        <div className="flex flex-wrap gap-2">
-                          <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-[9px] font-black uppercase text-amber-500">Min {formatNumber(p.item?.minStockLevel, 3)}</span>
-                          <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[9px] font-black uppercase text-emerald-500">Max {formatNumber(p.item?.maxStockLevel, 3)}</span>
+                      <td className="px-3 py-2 font-bold text-slate-800 dark:text-slate-200 uppercase tracking-tight text-[10px]">
+                        {p.batchNo || '—'}
+                      </td>
+                      <td className="px-3 py-2 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                        {p.mfgDate?.slice(0, 10) || 'N/A'}
+                      </td>
+                      <td className="px-3 py-2 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                        {p.expDate?.slice(0, 10) || 'N/A'}
+                      </td>
+                      <td className="px-3 py-2">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-sm font-black text-slate-900 dark:text-white">{p.quantity}</span>
+                          <span className="text-[9px] font-black text-slate-400 uppercase bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded border border-slate-200 dark:border-white/5">{p.item?.unit?.unitCode}</span>
                         </div>
                       </td>
-                      <td className="sticky right-0 z-10 bg-white/95 px-6 py-6 text-right shadow-[-18px_0_30px_rgba(15,23,42,0.08)] dark:bg-[#141922]/95">
-                        <div className="flex justify-end gap-3">
-                          <button onClick={() => handleRaiseIndent(p)} className="btn-secondary" title="Create Indent From Stock" aria-label="Create Indent From Stock"><ClipboardPlus size={14}/></button>
-                          <button onClick={() => { setSelectedProduct(p); setBarcodeModal(true) }} className="btn-secondary" title="Print Batch Sticker" aria-label="Print Batch Sticker"><BarcodeIcon size={14}/></button>
-                          <button onClick={() => { setForm({...p, mfgDate:p.mfgDate?.slice(0,10)||'', expDate:p.expDate?.slice(0,10)||''}); setEditing(p.id); setModal(true) }} className="btn-secondary" title="Edit Stock Batch" aria-label="Edit Stock Batch"><Edit3 size={14}/></button>
-                          <button onClick={() => remove(p)} className="btn-danger-icon" title="Delete Stock Batch" aria-label="Delete Stock Batch"><Trash2 size={14}/></button>
+                      <td className="px-3 py-2 font-bold text-slate-900 dark:text-white text-[10px]">₹ {p.rate?.toLocaleString()}</td>
+                      <td className="px-3 py-2 text-[10px] font-bold text-amber-500">
+                        {formatNumber(p.item?.minStockLevel, 3)}
+                      </td>
+                      <td className="px-3 py-2 text-[10px] font-bold text-emerald-500">
+                        {formatNumber(p.item?.maxStockLevel, 3)}
+                      </td>
+                      <td className="px-3 py-2 text-right">
+                        <div className="flex justify-end gap-1.5">
+                          <button onClick={() => handleRaiseIndent(p)} className="btn-secondary !p-1.5" title="Create Indent From Stock" aria-label="Create Indent From Stock"><ClipboardPlus size={13} /></button>
+                          <button onClick={() => { setSelectedProduct(p); setBarcodeModal(true) }} className="btn-secondary !p-1.5" title="Print Batch Sticker" aria-label="Print Batch Sticker"><BarcodeIcon size={13} /></button>
+                          <button onClick={() => remove(p)} className="btn-danger-icon !p-1.5" title="Delete Stock Batch" aria-label="Delete Stock Batch"><Trash2 size={13} /></button>
                         </div>
                       </td>
                     </motion.tr>
@@ -389,40 +568,57 @@ export default function Products({ itemType = '', title, subtitle }) {
         <div className="flex flex-col h-[70vh]">
           <div className="flex-1 overflow-y-auto custom-scrollbar pr-4 space-y-10">
             <FormRow cols={2}>
-              <SearchableSelect 
+              <SearchableSelect
                 label="Item Specification *"
                 placeholder="Search SKU Code/Name..."
                 options={pageItems.map(i => ({ value: i.id, label: `${i.itemCode} — ${i.itemName}`, subLabel: i.itemType }))}
                 value={form.itemId}
-                onChange={v => setForm(p => ({...p, itemId: v}))}
+                onChange={v => setForm(p => ({ ...p, itemId: v }))}
               />
-              <SearchableSelect 
+              <SearchableSelect
                 label="Target Warehouse Node *"
                 placeholder="Select Storage Location..."
                 options={stores.map(s => ({ value: s.id, label: s.storeName }))}
                 value={form.storeId}
-                onChange={v => setForm(p => ({...p, storeId: v}))}
+                onChange={v => setForm(p => ({ ...p, storeId: v }))}
               />
+
             </FormRow>
 
+            {lastBatch && (
+              <div className="p-6 bg-blue-600/5 rounded-3xl border border-blue-500/10 grid grid-cols-3 gap-4 text-xs">
+                <div>
+                  <span className="text-[10px] font-black text-slate-400 block uppercase tracking-widest">Last Batch No.</span>
+                  <span className="font-mono font-black text-slate-900 dark:text-white text-sm">{lastBatch.batchNo || 'GENERIC'}</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-black text-slate-400 block uppercase tracking-widest">Last Quantity</span>
+                  <span className="font-mono font-black text-slate-900 dark:text-white text-sm">{lastBatch.quantity} {lastBatch.item?.unit?.unitCode || ''}</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-black text-slate-400 block uppercase tracking-widest">Last Rate</span>
+                  <span className="font-mono font-black text-slate-900 dark:text-white text-sm">₹ {lastBatch.rate?.toLocaleString()}</span>
+                </div>
+              </div>
+            )}
+
             <div className="p-10 bg-blue-600/5 rounded-[2.5rem] border border-blue-500/10 space-y-8 shadow-inner">
-               <p className="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em] flex items-center gap-3"><Tag size={14}/> Batch Genealogy</p>
-               <FormRow cols={3}>
-                 <div><label className="label">Batch Reference</label><input className="input-field font-black uppercase tracking-widest" value={form.batchNo} onChange={e=>set('batchNo', e.target.value.toUpperCase())} /></div>
-                 <CalendarPicker label="Manufacturing Date" value={form.mfgDate} onChange={v => set('mfgDate', v)} />
-                 <CalendarPicker label="Expiration Date" value={form.expDate} onChange={v => set('expDate', v)} />
-               </FormRow>
+              <p className="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em] flex items-center gap-3"><Tag size={14} /> Batch Genealogy</p>
+              <FormRow cols={3}>
+                <div><label className="label">Batch Reference</label><input className="input-field font-black uppercase tracking-widest" value={form.batchNo} onChange={e => set('batchNo', e.target.value.toUpperCase())} /></div>
+                <CalendarPicker label="Manufacturing Date" value={form.mfgDate} onChange={v => set('mfgDate', v)} />
+                <CalendarPicker label="Expiration Date" value={form.expDate} onChange={v => set('expDate', v)} />
+              </FormRow>
             </div>
 
-            <FormRow cols={3}>
-              <div><label className="label">Registry Volume *</label><input type="number" className="input-field font-black" value={form.quantity} onChange={e=>set('quantity', parseFloat(e.target.value))} /></div>
-              <div><label className="label">Acquisition Rate (₹) *</label><div className="relative"><span className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 font-black">₹</span><input type="number" className="input-field pl-10 font-black" value={form.rate} onChange={e=>set('rate', parseFloat(e.target.value))} /></div></div>
-              <div><label className="label">Artifact Dimension</label><input className="input-field font-black uppercase" value={form.size} onChange={e=>set('size', e.target.value.toUpperCase())} /></div>
+            <FormRow cols={2}>
+              <div><label className="label">Registry Volume *</label><input type="number" className="input-field font-black" value={form.quantity} onChange={e => set('quantity', parseFloat(e.target.value))} /></div>
+              <div><label className="label">Acquisition Rate (₹) *</label><div className="relative"><span className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 font-black">₹</span><input type="number" className="input-field pl-10 font-black" value={form.rate} onChange={e => set('rate', parseFloat(e.target.value))} /></div></div>
             </FormRow>
 
             <div>
               <label className="label">Technical Annotations</label>
-              <textarea className="input-field min-h-[120px]" rows={4} value={form.remark} onChange={e=>set('remark', e.target.value)} placeholder="Provide contextual annotations for audit trails..." />
+              <textarea className="input-field min-h-[120px]" rows={4} value={form.remark} onChange={e => set('remark', e.target.value)} placeholder="Provide contextual annotations for audit trails..." />
             </div>
           </div>
 
@@ -430,6 +626,7 @@ export default function Products({ itemType = '', title, subtitle }) {
             <button className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-10" onClick={() => setModal(false)}>Discard</button>
             <button className="btn-primary min-w-[240px] shadow-blue-500/30" onClick={save}>{editing ? 'ARCHIVE REFINEMENTS' : 'AUTHORIZE REGISTRY'}</button>
           </div>
+
         </div>
       </Modal>
 
@@ -438,19 +635,19 @@ export default function Products({ itemType = '', title, subtitle }) {
         {selectedProduct && (
           <div className="text-center space-y-10 py-10">
             <div className="space-y-3">
-              <div className="w-20 h-20 bg-blue-600/10 text-blue-600 rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-blue-500/10"><BarcodeIcon size={40}/></div>
+              <div className="w-20 h-20 bg-blue-600/10 text-blue-600 rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-blue-500/10"><BarcodeIcon size={40} /></div>
               <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tighter leading-tight">{selectedProduct.item?.itemName}</h3>
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">BATCH: {selectedProduct.batchNo || 'GENERIC'} • {selectedProduct.store?.storeName}</p>
             </div>
 
             <div className="bg-white p-12 rounded-[3rem] border border-slate-100 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.1)] inline-block group">
-               <svg ref={barcodeRef} className="mx-auto"></svg>
-               <p className="mt-8 font-mono text-sm font-black text-slate-900 tracking-[0.4em]">{selectedProduct.barcode}</p>
+              <svg ref={barcodeRef} className="mx-auto"></svg>
+              <p className="mt-8 font-mono text-sm font-black text-slate-900 tracking-[0.4em]">{selectedProduct.barcode}</p>
             </div>
 
             <div className="flex flex-col gap-4 max-w-xs mx-auto">
-               <button onClick={printBarcode} className="btn-primary py-5 shadow-blue-500/40"><Printer size={18}/> Print Batch Sticker</button>
-               <button onClick={() => setBarcodeModal(false)} className="text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-rose-600 transition-colors">Dismiss Surveillance</button>
+              <button onClick={printBarcode} className="btn-primary py-5 shadow-blue-500/40"><Printer size={18} /> Print Batch Sticker</button>
+              <button onClick={() => setBarcodeModal(false)} className="text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-rose-600 transition-colors">Dismiss Surveillance</button>
             </div>
           </div>
         )}

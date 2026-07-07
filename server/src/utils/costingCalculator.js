@@ -1,13 +1,13 @@
 const PI = 3.14;
 
 const FORMULA_LABELS = {
-  A_OD_ID: 'A (OD x ID)',
-  B_OD_OD: 'B (OD x OD)',
-  C_OIL_GAUGE: 'C (Oil Gauge)',
-  D_FRAME: 'D (Frame)',
-  E_CORD: 'Cord',
+  A_OD_ID: 'Round Gasket / Washer',
+  B_OD_OD: 'Square Sheet',
+  C_OIL_GAUGE: 'Sheet / Rectangle',
+  D_FRAME: 'Rectangle Frame',
+  E_CORD: 'Cord / Tube',
   F_ORING: 'O-Ring',
-  G_MANUAL: 'Manual',
+  G_MANUAL: 'Manual Area',
 };
 
 const numberValue = (value, fallback = 0) => {
@@ -21,7 +21,7 @@ const round = (value, digits = 4) => {
 };
 
 const computeLineMetrics = (line = {}, density = 0) => {
-  const formulaType = String(line.formulaType || 'A_OD_ID').toUpperCase();
+  const formulaType = String(line.formulaType || 'C_OIL_GAUGE').toUpperCase();
   const dim1 = numberValue(line.dim1);
   const dim2 = numberValue(line.dim2);
   const dim3 = numberValue(line.dim3);
@@ -51,7 +51,12 @@ const computeLineMetrics = (line = {}, density = 0) => {
       volume = areaWithQty * thickness;
       break;
     case 'D_FRAME':
-      area = 2 * (dim1 + dim2) * dim3;
+      {
+        const border = Math.max(dim3, 0);
+        const innerLength = Math.max(dim1 - (2 * border), 0);
+        const innerWidth = Math.max(dim2 - (2 * border), 0);
+        area = Math.max((dim1 * dim2) - (innerLength * innerWidth), 0);
+      }
       areaWithQty = area * qty;
       volume = areaWithQty * thickness;
       break;
@@ -63,9 +68,10 @@ const computeLineMetrics = (line = {}, density = 0) => {
       break;
     case 'F_ORING': {
       const crossSectionArea = (PI / 4) * (dim2 ** 2);
+      const centreLineDia = dim1 + dim2;
       area = crossSectionArea;
       areaWithQty = area * qty;
-      volume = crossSectionArea * (PI * dim1) * qty;
+      volume = crossSectionArea * (PI * centreLineDia) * qty;
       break;
     }
     case 'G_MANUAL':
@@ -105,11 +111,11 @@ const calculateCostingSummary = (payload = {}) => {
   const sheetThickness = numberValue(payload.sheetThickness, 8);
   const sheetCostPerSheet = numberValue(payload.sheetCostPerSheet);
   const packagingCost = numberValue(payload.packagingCost);
-  const wastagePct = numberValue(payload.wastagePct, 0.25);
-  const profitPct = numberValue(payload.profitPct, 0.10);
-  const designPct = numberValue(payload.designPct, 0.10);
-  const holesPct = numberValue(payload.holesPct, 0.05);
-  const rejectionPct = numberValue(payload.rejectionPct, 0.03);
+  const wastagePct = numberValue(payload.wastagePct);
+  const profitPct = numberValue(payload.profitPct);
+  const designPct = numberValue(payload.designPct);
+  const holesPct = numberValue(payload.holesPct);
+  const rejectionPct = numberValue(payload.rejectionPct);
 
   const items = Array.isArray(payload.items) ? payload.items : [];
   const computedItems = items.map((item) => computeLineMetrics(item, density));
@@ -126,7 +132,9 @@ const calculateCostingSummary = (payload = {}) => {
   const utilizationPct = baseSheets > 0 && sheetCapacityVolume > 0
     ? (totalVolume / (baseSheets * sheetCapacityVolume)) * 100
     : 0;
-  const totalSetCost = (totalSheets * sheetCostPerSheet) + packagingCost;
+  const baseMaterialCost = baseSheets * sheetCostPerSheet;
+  const addonCost = baseMaterialCost * addonPct;
+  const totalSetCost = baseMaterialCost + addonCost + packagingCost;
 
   return {
     items: activeItems,
@@ -149,6 +157,8 @@ const calculateCostingSummary = (payload = {}) => {
       addonSheets: round(addonSheets, 2),
       totalSheets: round(totalSheets, 2),
       utilizationPct: round(utilizationPct, 2),
+      baseMaterialCost: round(baseMaterialCost, 2),
+      addonCost: round(addonCost, 2),
       totalSetCost: round(totalSetCost, 2),
     }
   };

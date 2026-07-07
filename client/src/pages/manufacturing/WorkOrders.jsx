@@ -130,10 +130,12 @@ const WorkOrders = () => {
   const [boms, setBoms] = useState([]);
   const [products, setProducts] = useState([]);
   const [stockRows, setStockRows] = useState([]);
+  const [stockRowsLoading, setStockRowsLoading] = useState(false);
   const [items, setItems] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [showLabModal, setShowLabModal] = useState(false);
+  const [storeBreakdown, setStoreBreakdown] = useState({ open: false, itemName: '', rows: [] });
   const [selectedWO, setSelectedWO] = useState(null);
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
@@ -146,6 +148,12 @@ const WorkOrders = () => {
 
   useEffect(() => {
     fetchData();
+
+    if (window.location.search.includes('new=1')) {
+      setShowModal(true);
+      fetchStockRows();
+      window.history.replaceState(null, '', '/manufacturing/work-orders');
+    }
 
     socket.on('workorder:updated', () => {
         fetchWorkOrders();
@@ -181,14 +189,14 @@ const WorkOrders = () => {
   const fetchWorkOrders = async () => {
     try {
       const res = await api.get('/manufacturing');
-      setWorkOrders(res.data.data);
+      setWorkOrders(res.data.data || []);
     } catch (err) { toast.error('Failed to fetch Work Orders'); throw err; }
   };
 
   const fetchBoms = async () => {
     try {
       const res = await api.get('/bom');
-      setBoms(res.data.data);
+      setBoms(res.data.data || []);
     } catch (err) { toast.error('Failed to fetch BOMs'); throw err; }
   };
 
@@ -201,20 +209,47 @@ const WorkOrders = () => {
     }
   };
 
+
   const fetchStockRows = async () => {
+    setStockRowsLoading(true);
     try {
-      const responses = await Promise.allSettled([
-        api.get('/stock-summary/raw-material'),
-        api.get('/stock-summary/semi-finished')
-      ]);
-      const rows = responses.flatMap(result => (
-        result.status === 'fulfilled' ? (result.value.data?.data || []) : []
-      ));
-      setStockRows(rows);
+      // Fetch strictly from /products to match Products.jsx (no Purchase Bills)
+      const res = await api.get('/products');
+      const productList = res.data?.data || [];
+      
+      const aggregated = [];
+      const map = new Map();
+      productList.forEach(p => {
+        if (!p.itemId) return;
+        if (!map.has(p.itemId)) {
+          map.set(p.itemId, { itemId: p.itemId, currentQty: 0, storesMap: new Map() });
+          aggregated.push(map.get(p.itemId));
+        }
+        const row = map.get(p.itemId);
+        row.currentQty += Number(p.quantity || 0);
+        
+        const storeId = p.storeId || 'unknown';
+        if (!row.storesMap.has(storeId)) {
+          row.storesMap.set(storeId, {
+            storeName: p.store?.storeName || 'Unknown Store',
+            storeCode: p.store?.storeCode || '',
+            quantity: 0
+          });
+        }
+        row.storesMap.get(storeId).quantity += Number(p.quantity || 0);
+      });
+      
+      aggregated.forEach(row => {
+        row.stores = Array.from(row.storesMap.values());
+      });
+      
+      setStockRows(aggregated);
     } catch (err) {
       setStockRows([]);
     }
+    setStockRowsLoading(false);
   };
+
 
   const fetchItems = async () => {
     try {
@@ -270,29 +305,34 @@ const WorkOrders = () => {
     if (stockRows.length) {
       stockRows.forEach(row => {
         if (!row.itemId) return;
-        map.set(row.itemId, (map.get(row.itemId) || 0) + Number(row.currentQty || 0));
+        const key = String(row.itemId);
+        map.set(key, (map.get(key) || 0) + Number(row.currentQty || 0));
       });
       return map;
     }
     products.forEach(product => {
       if (!product.itemId) return;
-      map.set(product.itemId, (map.get(product.itemId) || 0) + Number(product.quantity || 0));
+      const key = String(product.itemId);
+      map.set(key, (map.get(key) || 0) + Number(product.quantity || 0));
     });
     return map;
   }, [products, stockRows]);
 
-  const getStockForItem = (itemId) => Number(stockByItemId.get(itemId) || 0);
+  const getStockForItem = (itemId) => Number(stockByItemId.get(String(itemId)) || 0);
 
   const resolveItemUnit = (itemId, fallback = 'KG') =>
     items.find(item => item.id === itemId)?.unit?.unitCode || fallback || 'KG';
 
-  const toFormulaLines = (bom) => (bom?.items || []).map(line => ({
-    key: line.id || `${line.itemId}-${Math.random().toString(16).slice(2)}`,
-    itemId: line.itemId,
-    qty: formatQty3(line.qty || 1),
-    unit: line.unit || line.item?.unit?.unitCode || resolveItemUnit(line.itemId),
-    level: Number(line.level || 1)
-  }));
+  const toFormulaLines = (bom) => (bom?.items || []).map(line => {
+    const itemId = line.itemId || line.item?.id || line.item?.itemId || '';
+    return {
+      key: line.id || `${itemId}-${Math.random().toString(16).slice(2)}`,
+      itemId,
+      qty: formatQty3(line.qty || 1),
+      unit: line.unit || line.item?.unit?.unitCode || resolveItemUnit(itemId),
+      level: Number(line.level || 1)
+    };
+  });
 
   const formulaSignature = (lines = []) => lines
     .filter(line => line.itemId)
@@ -317,6 +357,7 @@ const WorkOrders = () => {
       formulaItems: toFormulaLines(wo.bom)
     });
     setShowLabModal(true);
+    fetchStockRows(); // Always refresh stock when opening lab modal
   };
 
   const handleLabReview = async (status) => {
@@ -491,16 +532,10 @@ const WorkOrders = () => {
         title="Production Work Orders"
         subtitle="HOD production request, Lab formula approval, store demand, and floor execution control."
         actions={(
-          <div className="flex flex-wrap items-center gap-2">
-            <button onClick={() => navigate('/manufacturing/formula-reviews')}
-              className="inline-flex h-[42px] items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-bold text-foreground transition-all duration-200 hover:border-cyan-400 hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/30">
-              <History className="size-4" /> Formula Reviews
-            </button>
-            <button onClick={() => setShowModal(true)}
-              className="inline-flex h-[42px] items-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-white transition-all duration-200 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:pointer-events-none disabled:opacity-50">
-              <Plus className="size-4" /> Raise Request
-            </button>
-          </div>
+          <button onClick={() => { setShowModal(true); fetchStockRows(); }}
+            className="inline-flex h-[42px] items-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-white transition-all duration-200 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:pointer-events-none disabled:opacity-50">
+            <Plus className="size-4" /> Raise Request
+          </button>
         )}
       />
 
@@ -545,6 +580,7 @@ const WorkOrders = () => {
                 <th className="px-6 py-4 text-xs font-medium text-muted-foreground">Requested By</th>
                 <th className="px-6 py-4 text-xs font-medium text-muted-foreground">Planned Qty</th>
                 <th className="px-6 py-4 text-xs font-medium text-muted-foreground text-center">Lab Formula</th>
+                <th className="px-6 py-4 text-xs font-medium text-muted-foreground text-center">Approval</th>
                 <th className="px-6 py-4 text-xs font-medium text-muted-foreground text-center">Demand / Issue</th>
                 <th className="px-6 py-4 text-xs font-medium text-muted-foreground text-center">Action</th>
               </tr>
@@ -552,7 +588,7 @@ const WorkOrders = () => {
             <tbody className="divide-y divide-border">
               {filteredWorkOrders.length === 0 ? (
                 <tr>
-                  <td colSpan="7">
+                  <td colSpan="8">
                     <div className="flex flex-col items-center justify-center py-16 text-center">
                       <div className="size-14 rounded-2xl bg-muted flex items-center justify-center mb-4">
                         <SearchX className="size-6 text-muted-foreground/60" />
@@ -583,6 +619,15 @@ const WorkOrders = () => {
                       }`}>
                         {wo.labStatus || wo.status}
                       </span>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      {wo.labStatus === 'APPROVED' ? (
+                        <span className="text-xs font-black uppercase text-emerald-500">✓ Approved</span>
+                      ) : wo.labStatus === 'REJECTED' ? (
+                        <span className="text-xs font-black uppercase text-rose-500">✗ Rejected</span>
+                      ) : (
+                        <span className="text-xs font-black uppercase text-amber-500">Pending</span>
+                      )}
                     </td>
                     <td className="px-6 py-4 text-center">
                       <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-black uppercase text-muted-foreground">{getDemandLabel(wo)}</span>
@@ -710,39 +755,116 @@ const WorkOrders = () => {
                   />
                 </div>
               </div>
-              {createPreviewBom?.items?.length ? (
+              {createStockLines?.length ? (
                 <div className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4">
-                  <p className="mb-3 text-[10px] font-black uppercase tracking-widest text-cyan-500">Formula stock snapshot</p>
-                  <div className="grid gap-3 lg:grid-cols-2">
-                    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-2">
-                      <p className="mb-2 text-[9px] font-black uppercase tracking-widest text-emerald-500">In Stock</p>
-                      <div className="custom-scrollbar max-h-56 space-y-2 overflow-y-auto overscroll-contain pr-1">
-                        {availableStockLines.length === 0 ? <p className="px-2 py-4 text-center text-[10px] font-bold uppercase text-muted-foreground">No available lines</p> : availableStockLines.map(item => (
-                          <div key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-2 py-2">
-                            <div className="min-w-0">
-                              <p className="truncate text-[11px] font-black uppercase text-foreground">{item.item?.itemName}</p>
-                              <p className="text-[9px] font-bold uppercase text-muted-foreground">Need {formatQty3(item.demand)}</p>
-                            </div>
-                            <p className="text-right text-[11px] font-black text-emerald-500">{formatQty3(item.stock)}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-2">
-                      <p className="mb-2 text-[9px] font-black uppercase tracking-widest text-amber-500">Short / Kam Stock</p>
-                      <div className="custom-scrollbar max-h-56 space-y-2 overflow-y-auto overscroll-contain pr-1">
-                        {shortageStockLines.length === 0 ? <p className="px-2 py-4 text-center text-[10px] font-bold uppercase text-muted-foreground">No shortage</p> : shortageStockLines.map(item => (
-                          <div key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-2 py-2">
-                            <div className="min-w-0">
-                              <p className="truncate text-[11px] font-black uppercase text-foreground">{item.item?.itemName}</p>
-                              <p className="text-[9px] font-bold uppercase text-muted-foreground">Need {formatQty3(item.demand)} / Short {formatQty3(item.shortQty)}</p>
-                            </div>
-                            <p className="text-right text-[11px] font-black text-amber-500">{formatQty3(item.stock)}</p>
-                          </div>
-                        ))}
-                      </div>
+                  <div className="mb-3 flex items-center justify-between">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-cyan-500">Formula Stock Snapshot</p>
+                    <div className="flex items-center gap-2">
+                      {stockRowsLoading && (
+                        <span className="flex items-center gap-1 text-[9px] font-bold uppercase text-cyan-400 animate-pulse">
+                          <svg className="size-3 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                          </svg>
+                          Loading Stock...
+                        </span>
+                      )}
+                      <p className="text-[9px] font-bold uppercase text-muted-foreground">Double-click = store breakdown</p>
                     </div>
                   </div>
+                  <div className="custom-scrollbar max-h-72 space-y-2 overflow-y-auto overscroll-contain pr-1">
+                    {createStockLines.map(item => {
+                      // stockRows is aggregated per-item; find the matching row and read its stores[]
+                      const stockRow = stockRows.find(r => r.itemId === item.itemId);
+                      const storeList = stockRow?.stores || [];
+                      return (
+                        <div
+                          key={item.itemId || item.id}
+                          onDoubleClick={() => setStoreBreakdown({
+                            open: true,
+                            itemName: item.item?.itemName || item.itemCode || 'Item',
+                            rows: storeList.map(s => ({
+                              store: s.storeName || 'Unknown Store',
+                              storeCode: s.storeCode || '',
+                              qty: Number(s.quantity || 0)
+                            }))
+                          })}
+                          className={`group flex cursor-pointer select-none items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition-all duration-150 hover:shadow-sm ${
+                            item.hasStock
+                              ? 'border-emerald-500/25 bg-emerald-500/5 hover:border-emerald-500/50 hover:bg-emerald-500/10'
+                              : 'border-amber-500/25 bg-amber-500/5 hover:border-amber-500/50 hover:bg-amber-500/10'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-[11px] font-black uppercase text-foreground">{item.item?.itemName || '-'}</p>
+                            <p className="text-[9px] font-bold uppercase text-muted-foreground">
+                              {item.item?.itemCode && <span className="mr-2">{item.item.itemCode}</span>}
+                              Need {formatQty3(item.demand)}
+                              {!item.hasStock && <span className="ml-2 text-amber-500">/ Short {formatQty3(item.shortQty)}</span>}
+                            </p>
+                            <div className="mt-1 flex items-center gap-1.5">
+                              <span className="text-[9px] font-bold uppercase text-muted-foreground">Total Stock:</span>
+                              <span className={`text-[10px] font-black ${ item.hasStock ? 'text-emerald-500' : 'text-amber-500' }`}>
+                                {formatQty3(item.stock)}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex flex-col items-end gap-1 shrink-0">
+                            <span className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase ${
+                              item.hasStock
+                                ? 'bg-emerald-500/15 text-emerald-500'
+                                : 'bg-amber-500/15 text-amber-500'
+                            }`}>
+                              {item.hasStock ? 'OK' : 'SHORT'}
+                            </span>
+                            <span className="text-[9px] font-bold text-muted-foreground/60 group-hover:text-muted-foreground transition-colors">
+                              dbl-click
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Store Breakdown Overlay */}
+                  {storeBreakdown.open && (
+                    <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-background/70 backdrop-blur-sm" onClick={() => setStoreBreakdown({ open: false, itemName: '', rows: [] })}>
+                      <motion.div
+                        variants={scaleIn} initial="hidden" animate="visible"
+                        onClick={e => e.stopPropagation()}
+                        className="w-full max-w-sm rounded-2xl border border-border bg-card shadow-2xl overflow-hidden"
+                      >
+                        <div className="flex items-center justify-between border-b border-border bg-muted/50 px-5 py-3.5">
+                          <div>
+                            <p className="text-[9px] font-black uppercase tracking-widest text-cyan-500">Stock by Store</p>
+                            <p className="text-sm font-black uppercase text-foreground truncate max-w-[240px]">{storeBreakdown.itemName}</p>
+                          </div>
+                          <button onClick={() => setStoreBreakdown({ open: false, itemName: '', rows: [] })} className="text-muted-foreground hover:text-foreground transition-colors">
+                            <X className="size-4" />
+                          </button>
+                        </div>
+                        <div className="custom-scrollbar max-h-72 overflow-y-auto overscroll-contain p-4 space-y-2">
+                          {storeBreakdown.rows.length === 0 ? (
+                            <p className="py-6 text-center text-[11px] font-bold uppercase text-muted-foreground">No stock records found</p>
+                          ) : storeBreakdown.rows.map((r, i) => (
+                            <div key={i} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background px-3 py-2.5">
+                              <div className="min-w-0">
+                                <p className="text-[11px] font-black uppercase text-foreground">{r.store}</p>
+                                {r.storeCode && <p className="text-[9px] font-bold uppercase text-muted-foreground">{r.storeCode}</p>}
+                              </div>
+                              <p className={`text-[12px] font-black shrink-0 ${ r.qty > 0 ? 'text-emerald-500' : 'text-muted-foreground' }`}>
+                                {formatQty3(r.qty)}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="border-t border-border bg-muted/30 px-5 py-2.5 flex justify-between items-center">
+                          <p className="text-[9px] font-bold uppercase text-muted-foreground">Total</p>
+                          <p className="text-sm font-black text-foreground">{formatQty3(storeBreakdown.rows.reduce((s, r) => s + r.qty, 0))}</p>
+                        </div>
+                      </motion.div>
+                    </div>
+                  )}
                 </div>
               ) : null}
               <div className="pt-4 flex gap-3">
@@ -875,44 +997,61 @@ const WorkOrders = () => {
                         </button>
                       </div>
                       <div className="custom-scrollbar max-h-72 space-y-2 overflow-y-auto overscroll-contain pr-1">
-                        {labForm.formulaItems.map((line, index) => (
-                          <div key={line.key || `${line.itemId}-${index}`} className="grid grid-cols-1 gap-2 rounded-2xl border border-border bg-card/60 p-3 md:grid-cols-[1fr_90px_74px_36px]">
-                            <SearchableSelect
-                              options={items.map(item => ({
-                                label: `${item.itemCode} - ${item.itemName}`,
-                                value: item.id,
-                                subLabel: `${item.itemType?.replace('_', ' ')} / ${item.unit?.unitCode || 'NOS'}`
-                              }))}
-                              value={line.itemId}
-                              onChange={itemId => updateFormulaLine(index, { itemId })}
-                              placeholder="Select raw material..."
-                            />
-                            <input
-                              type="text"
-                              inputMode="decimal"
-                              value={line.qty}
-                              onChange={e => updateFormulaQty(index, e.target.value)}
-                              onBlur={e => formatFormulaQtyOnBlur(index, e.target.value)}
-                              className="h-11 rounded-xl border border-border bg-background px-3 text-sm font-black text-foreground outline-none focus:border-primary"
-                              placeholder="Qty"
-                            />
-                            <input
-                              value={line.unit || resolveItemUnit(line.itemId)}
-                              onChange={e => updateFormulaLine(index, { unit: e.target.value.toUpperCase() })}
-                              className="h-11 rounded-xl border border-border bg-background px-3 text-xs font-black uppercase text-muted-foreground outline-none focus:border-primary"
-                              placeholder="Unit"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => removeFormulaLine(index)}
-                              disabled={labForm.formulaItems.length <= 1}
-                              className="inline-flex h-11 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 transition hover:bg-rose-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-                              title="Remove material line"
-                            >
-                              <X className="size-4" />
-                            </button>
-                          </div>
-                        ))}
+                        {labForm.formulaItems.map((line, index) => {
+                          const stock = line.itemId ? getStockForItem(line.itemId) : 0;
+                          const required = Number(line.qty || 0) * Number(selectedWO?.plannedQty || 0);
+                          const unit = line.unit || resolveItemUnit(line.itemId);
+                          return (
+                            <div key={line.key || `${line.itemId}-${index}`} className="rounded-2xl border border-border bg-card/60 p-3">
+                              <div className="grid grid-cols-1 gap-2 md:grid-cols-[1fr_90px_74px_36px]">
+                                <SearchableSelect
+                                  options={items.map(item => ({
+                                    label: `${item.itemCode} - ${item.itemName}`,
+                                    value: item.id,
+                                    subLabel: `${item.itemType?.replace('_', ' ')} / ${item.unit?.unitCode || 'NOS'} (Stock: ${formatQty3(getStockForItem(item.id))})`
+                                  }))}
+                                  value={line.itemId}
+                                  onChange={itemId => updateFormulaLine(index, { itemId })}
+                                  placeholder="Select raw material..."
+                                />
+                                <input
+                                  type="text"
+                                  inputMode="decimal"
+                                  value={line.qty}
+                                  onChange={e => updateFormulaQty(index, e.target.value)}
+                                  onBlur={e => formatFormulaQtyOnBlur(index, e.target.value)}
+                                  className="h-11 rounded-xl border border-border bg-background px-3 text-sm font-black text-foreground outline-none focus:border-primary"
+                                  placeholder="Qty"
+                                />
+                                <input
+                                  value={line.unit || resolveItemUnit(line.itemId)}
+                                  onChange={e => updateFormulaLine(index, { unit: e.target.value.toUpperCase() })}
+                                  className="h-11 rounded-xl border border-border bg-background px-3 text-xs font-black uppercase text-muted-foreground outline-none focus:border-primary"
+                                  placeholder="Unit"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => removeFormulaLine(index)}
+                                  disabled={labForm.formulaItems.length <= 1}
+                                  className="inline-flex h-11 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 transition hover:bg-rose-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                                  title="Remove material line"
+                                >
+                                  <X className="size-4" />
+                                </button>
+                              </div>
+                              {line.itemId && (
+                                <div className="flex flex-wrap items-center justify-between text-[10px] font-bold uppercase mt-2 px-1 gap-2 border-t border-border/40 pt-2">
+                                  <span className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full ${stock >= required ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-500'}`}>
+                                    Stock: {formatQty3(stock)} {unit}
+                                  </span>
+                                  <span className="text-muted-foreground bg-muted/40 px-2 py-0.5 rounded-full">
+                                    Required: {formatQty3(required)} {unit}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -923,18 +1062,30 @@ const WorkOrders = () => {
                           <tr className="border-b border-border text-[10px] font-black uppercase tracking-widest text-muted-foreground">
                             <th className="py-3">Raw Material</th>
                             <th className="py-3 text-right">Per Qty</th>
+                            <th className="py-3 text-right">Stock</th>
+                            <th className="py-3 text-right">Required</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
-                          {normalizeFormulaItems(newFormulaSource).map(item => (
-                            <tr key={item.id}>
-                              <td className="py-3 pr-3">
-                                <p className="text-xs font-black uppercase text-foreground">{item.name}</p>
-                                <p className="text-[10px] font-bold uppercase text-muted-foreground">{item.code}</p>
-                              </td>
-                              <td className="py-3 text-right text-xs font-black text-foreground">{formatQty3(item.qty)} {item.unit}</td>
-                            </tr>
-                          ))}
+                          {normalizeFormulaItems(newFormulaSource).map(item => {
+                            const stock = getStockForItem(item.itemId);
+                            const requiredQty = Number(item.qty || 0) * Number(selectedWO?.plannedQty || 0);
+                            return (
+                              <tr key={item.id}>
+                                <td className="py-3 pr-3">
+                                  <p className="text-xs font-black uppercase text-foreground">{item.name}</p>
+                                  <p className="text-[10px] font-bold uppercase text-muted-foreground">{item.code}</p>
+                                </td>
+                                <td className="py-3 text-right text-xs font-black text-muted-foreground">{formatQty3(item.qty)} {item.unit}</td>
+                                <td className="py-3 text-right text-xs font-black">
+                                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${stock >= requiredQty ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-500'}`}>
+                                    {formatQty3(stock)}
+                                  </span>
+                                </td>
+                                <td className="py-3 text-right text-xs font-black text-foreground">{formatQty3(requiredQty)} {item.unit}</td>
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>
@@ -942,44 +1093,7 @@ const WorkOrders = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-border bg-background p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-cyan-500">Formula material vs current stock</p>
-                  <span className="rounded-full bg-muted px-2 py-1 text-[10px] font-black uppercase text-muted-foreground">{normalizeFormulaItems(newFormulaSource).length || 0} lines</span>
-                </div>
-                <div className="custom-scrollbar max-h-72 overflow-auto overscroll-contain pr-1">
-                  <table className="w-full min-w-[560px] text-left">
-                    <thead>
-                      <tr className="border-b border-border text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                        <th className="py-3">Raw Material</th>
-                        <th className="py-3 text-right">Per Qty</th>
-                        <th className="py-3 text-right">Required</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border">
-                      {normalizeFormulaItems(newFormulaSource).map(item => {
-                        const requiredQty = Number(item.qty || 0) * Number(selectedWO?.plannedQty || 0);
-                        const stock = getStockForItem(item.itemId);
-                        return (
-                          <tr key={item.id}>
-                            <td className="py-3 pr-3">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <p className="text-xs font-black uppercase text-foreground">{item.name}</p>
-                                <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${stock >= requiredQty ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-500'}`}>
-                                  Stock {formatQty3(stock)}
-                                </span>
-                              </div>
-                              <p className="text-[10px] font-bold uppercase text-muted-foreground">{item.code}</p>
-                            </td>
-                            <td className="py-3 text-right text-xs font-bold text-muted-foreground">{formatQty3(item.qty)} {item.unit}</td>
-                            <td className="py-3 text-right text-xs font-black text-foreground">{formatQty3(requiredQty)}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+
 
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-1.5">Lab Remark</label>

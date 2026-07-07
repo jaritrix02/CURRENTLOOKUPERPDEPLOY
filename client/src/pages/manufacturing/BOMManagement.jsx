@@ -222,6 +222,7 @@ const BOMManagement = () => {
   const [boms, setBoms] = useState([]);
   const [items, setItems] = useState([]);
   const [stockByItem, setStockByItem] = useState({});
+  const [stockLoading, setStockLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -239,6 +240,24 @@ const BOMManagement = () => {
   const materialInputRefs = useRef({});
   const qtyInputRefs = useRef({});
 
+  const refreshStock = async () => {
+    setStockLoading(true);
+    try {
+      // Fetch directly from /products to match the Products.jsx records (no Purchase Bills)
+      const productRes = await api.get('/products').catch(() => ({ data: { data: [] } }));
+      const stockMap = (productRes.data.data || []).reduce((acc, product) => {
+        if (product.itemId) {
+          acc[product.itemId] = (acc[product.itemId] || 0) + Number(product.quantity || 0);
+        }
+        return acc;
+      }, {});
+      setStockByItem(stockMap);
+    } catch (err) {
+      // fallback: keep existing data
+    }
+    setStockLoading(false);
+  };
+
   const load = async () => {
     setLoading(true);
     try {
@@ -246,19 +265,19 @@ const BOMManagement = () => {
         api.get('/bom'),
         api.get('/items')
       ]);
-      const productRes = await api.get('/products').catch(() => ({ data: { data: [] } }));
-      const stockMap = (productRes.data.data || []).reduce((acc, product) => {
-        acc[product.itemId] = (acc[product.itemId] || 0) + Number(product.quantity || 0);
-        return acc;
-      }, {});
       setBoms(bomRes.data.data || []);
       setItems(itemRes.data.data?.filter(i => ['RAW_MATERIAL', 'SEMI_FINISHED'].includes(i.itemType)) || []);
-      setStockByItem(stockMap);
+      await refreshStock();
     } catch (err) { toast.error('Recipe Archive Sync Failure'); }
     finally { setLoading(false); }
   };
 
   useEffect(() => { load(); }, []);
+
+  // Refresh stock every time the formula modal opens
+  useEffect(() => {
+    if (showModal) refreshStock();
+  }, [showModal]);
 
   const filteredBoms = useMemo(() => {
     return boms.filter(b => {
@@ -761,7 +780,14 @@ const BOMManagement = () => {
                               </td>
                               <td className="px-3 py-2">
                                 <span className="inline-flex h-9 w-full items-center justify-center rounded-lg border border-cyan-500/15 bg-cyan-500/10 px-2 text-[10px] font-black uppercase text-cyan-500">
-                                  {getItemStockText(bi.itemId || bi.item?.id)}
+                                  {stockLoading ? (
+                                    <svg className="size-3 animate-spin" fill="none" viewBox="0 0 24 24">
+                                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                                    </svg>
+                                  ) : (
+                                    getItemStockText(bi.itemId || bi.item?.id)
+                                  )}
                                 </span>
                               </td>
                               <td className="px-3 py-2">

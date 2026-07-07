@@ -18,7 +18,7 @@ export default function MachineMaster() {
     setLoading(true)
     try {
       const res = await api.get('/machines')
-      setList(res.data.data)
+      setList(res.data.data || [])
     } finally { setLoading(false) }
   }
 

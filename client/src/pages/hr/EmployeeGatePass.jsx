@@ -100,7 +100,7 @@ const getGateActionDate = (record = {}) => {
     const lastAction = [...history].reverse().find(item => String(item.reason || '').toLowerCase().includes('approval'))
     if (lastAction?.when) return lastAction.when
   } catch {}
-  return record.updatedAt || record.createdAt
+  return ''
 }
 
 const getGateDuration = (outTime, inTime) => {
@@ -182,6 +182,18 @@ export default function EmployeeGatePass() {
     return null
   }
 
+  const isTodayGatePass = (gp = {}) => {
+    const sourceDate = gp.date || gp.outTime || gp.createdAt
+    if (!sourceDate) return false
+    const dateStr = typeof sourceDate === 'string' ? sourceDate.slice(0, 10) : getDateKey(sourceDate)
+    return dateStr === todayLocalDate()
+  }
+
+  const getSameDayActionError = (gp = {}) => {
+    if (!isTodayGatePass(gp)) return 'Gate pass approval/reject sirf same day par hoga. Old date record ko approve/reject nahi kar sakte.'
+    return ''
+  }
+
   const setGateTime = (field, rawTime, label, options) => {
     if (!rawTime) return set(field, '')
     const nextValue = `${todayLocalDate()}T${rawTime}`
@@ -252,6 +264,8 @@ export default function EmployeeGatePass() {
 
   const approve = async (gp, options = {}) => {
     if (!canExecute) return toast.error('Action permission required for gate pass approval')
+    const actionError = getSameDayActionError(gp)
+    if (actionError) return toast.error(actionError)
     if (!confirm('Approve this employee gate pass?')) return
     const tid = toast.loading('Approving gate pass...')
     try {
@@ -270,6 +284,9 @@ export default function EmployeeGatePass() {
 
   const decline = async (id, options = {}) => {
     if (!canExecute) return toast.error('Action permission required for gate pass decline')
+    const target = list.find(gp => gp.id === id) || editingRecord || form
+    const actionError = getSameDayActionError(target)
+    if (actionError) return toast.error(actionError)
     if (!confirm('Decline this employee gate pass?')) return
     const tid = toast.loading('Declining gate pass...')
     try {
@@ -284,6 +301,8 @@ export default function EmployeeGatePass() {
   const approveRevision = async () => {
     try {
       if (!canExecute) return toast.error('Action permission required for gate pass approval')
+      const actionError = getSameDayActionError(editingRecord || form)
+      if (actionError) return toast.error(actionError)
       const payload = buildGatePassPayload()
       if (!confirm('Approve this employee gate pass?')) return
       const tid = toast.loading('Approving gate pass...')
@@ -399,6 +418,7 @@ export default function EmployeeGatePass() {
     : []
 
   const editingRecord = editing ? list.find(gp => gp.id === editing) : null
+  const isEditingGateToday = !editing || isTodayGatePass(editingRecord || form)
   const showApprovalFooter = Boolean(editing && canExecute && (!editingRecord || editingRecord.status === 'PENDING'))
 
   return (
@@ -512,8 +532,22 @@ export default function EmployeeGatePass() {
                       <div className="flex justify-end gap-2">
                         {gp.status === 'PENDING' && canExecute && (
                           <>
-                            <button onClick={() => approve(gp)} className="btn-secondary py-1.5 px-3 text-[10px] font-black uppercase tracking-widest text-emerald-600 border-emerald-100 bg-emerald-50 hover:bg-emerald-600 hover:text-white" title="Approve Gate Pass"><CheckCircle2 size={14} /></button>
-                            <button onClick={() => decline(gp.id)} className="btn-secondary py-1.5 px-3 text-[10px] font-black uppercase tracking-widest text-rose-600 border-rose-100 bg-rose-50 hover:bg-rose-600 hover:text-white" title="Decline Gate Pass"><XCircle size={14} /></button>
+                            <button
+                              onClick={() => approve(gp)}
+                              disabled={!isTodayGatePass(gp)}
+                              className={`btn-secondary py-1.5 px-3 text-[10px] font-black uppercase tracking-widest ${isTodayGatePass(gp) ? 'text-emerald-600 border-emerald-100 bg-emerald-50 hover:bg-emerald-600 hover:text-white' : 'cursor-not-allowed opacity-50'}`}
+                              title={isTodayGatePass(gp) ? 'Approve Gate Pass' : 'Only today gate pass can be approved'}
+                            >
+                              <CheckCircle2 size={14} />
+                            </button>
+                            <button
+                              onClick={() => decline(gp.id)}
+                              disabled={!isTodayGatePass(gp)}
+                              className={`btn-secondary py-1.5 px-3 text-[10px] font-black uppercase tracking-widest ${isTodayGatePass(gp) ? 'text-rose-600 border-rose-100 bg-rose-50 hover:bg-rose-600 hover:text-white' : 'cursor-not-allowed opacity-50'}`}
+                              title={isTodayGatePass(gp) ? 'Decline Gate Pass' : 'Only today gate pass can be rejected'}
+                            >
+                              <XCircle size={14} />
+                            </button>
                           </>
                         )}
                         <button onClick={() => { setForm(prepareGatePassForm(gp)); setEditing(gp.id); setModalDept(gp.employee?.department); setLastPass(getAcceptedEmployeePasses(gp.employeeId)[0] || null); setModal(true) }} className="btn-secondary py-1.5 px-3 text-[10px] font-black uppercase tracking-widest" title="Correct Entry"><Edit size={14} /></button>
@@ -573,7 +607,7 @@ export default function EmployeeGatePass() {
                 <CalendarDays size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   className="input-field pl-9 font-black"
-                  value={editing ? form.date : todayLocalDate()}
+                  value={todayLocalDate()}
                   readOnly
                   aria-readonly="true"
                 />
@@ -650,6 +684,12 @@ export default function EmployeeGatePass() {
             </div>
           )}
 
+          {editing && !isEditingGateToday && (
+            <div className="rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-[10px] font-black uppercase tracking-widest text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+              Same-day authorization rule: ye gate pass today ka nahi hai, isliye approve/reject allowed nahi hoga.
+            </div>
+          )}
+
           <FormRow cols={form.reason === 'OTHER' ? 2 : 1}>
             <SearchableSelect
               label="Justification Reason *"
@@ -720,14 +760,24 @@ export default function EmployeeGatePass() {
               {showApprovalFooter && (
                 <>
                   <button 
-                    className="btn-secondary text-rose-600 border-rose-100 bg-rose-50 hover:bg-rose-600 hover:text-white uppercase tracking-widest px-6"
+                    className={`inline-flex h-10 items-center justify-center rounded-xl border px-6 text-xs font-black uppercase tracking-widest transition ${
+                      isEditingGateToday
+                        ? 'border-rose-500 bg-rose-600 text-white shadow-lg shadow-rose-950/20 hover:bg-rose-500'
+                        : 'cursor-not-allowed border-rose-500/30 bg-rose-900/30 text-rose-100/70 opacity-60'
+                    }`}
                     onClick={() => decline(editing, { closeModal: true })}
+                    disabled={!isEditingGateToday}
                   >
                     Reject
                   </button>
                   <button 
-                    className="btn-secondary text-emerald-600 border-emerald-100 bg-emerald-50 hover:bg-emerald-600 hover:text-white uppercase tracking-widest px-6"
+                    className={`inline-flex h-10 items-center justify-center rounded-xl border px-6 text-xs font-black uppercase tracking-widest transition ${
+                      isEditingGateToday
+                        ? 'border-emerald-500 bg-emerald-600 text-white shadow-lg shadow-emerald-950/20 hover:bg-emerald-500'
+                        : 'cursor-not-allowed border-emerald-500/30 bg-emerald-900/30 text-emerald-100/70 opacity-60'
+                    }`}
                     onClick={approveRevision}
+                    disabled={!isEditingGateToday}
                   >
                     Approve
                   </button>

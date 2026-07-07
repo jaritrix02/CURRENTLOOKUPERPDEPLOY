@@ -5,6 +5,7 @@ import { Toaster } from 'react-hot-toast'
 import { fetchMe } from './store/slices/authSlice'
 import Layout from './components/layout/Layout'
 import Login from './pages/auth/Login'
+import { Agentation } from 'agentation'
 import { hasModuleRead } from './utils/moduleAliases'
 
 const Dashboard = lazy(() => import('./pages/Dashboard'))
@@ -33,17 +34,8 @@ const Items = lazy(() => import('./pages/masters/Items'))
 const RawMaterials = lazy(() => import('./pages/masters/RawMaterials'))
 const SemiFinished = lazy(() => import('./pages/masters/SemiFinished'))
 const FinishedGoods = lazy(() => import('./pages/masters/FinishedGoods'))
-const Consumables = lazy(() => import('./pages/masters/Consumables'))
-const FixedAssets = lazy(() => import('./pages/masters/FixedAssets'))
-const ToolsFixtures = lazy(() => import('./pages/masters/ToolsFixtures'))
-const MeasurementInstruments = lazy(() => import('./pages/masters/MeasurementInstruments'))
-const ServiceItems = lazy(() => import('./pages/masters/ServiceItems'))
-const PackingMaterials = lazy(() => import('./pages/masters/PackingMaterials'))
-const RepairMaintenanceItems = lazy(() => import('./pages/masters/RepairMaintenanceItems'))
-const CNCTooling = lazy(() => import('./pages/masters/CNCTooling'))
-const VMCTooling = lazy(() => import('./pages/masters/VMCTooling'))
-const Tooling = lazy(() => import('./pages/masters/Tooling'))
-const WastageScrap = lazy(() => import('./pages/masters/WastageScrap'))
+const OtherItemsMaster = lazy(() => import('./pages/masters/OtherItemsMaster'))
+const Categories = lazy(() => import('./pages/masters/Categories'))
 const Units = lazy(() => import('./pages/masters/Units'))
 const GSTRates = lazy(() => import('./pages/masters/GSTRates'))
 const Terms = lazy(() => import('./pages/masters/Terms'))
@@ -76,6 +68,7 @@ const CostingDashboard = lazy(() => import('./pages/costing/CostingDashboard'))
 const CostingJobs = lazy(() => import('./pages/costing/CostingJobs'))
 const SalesDashboard = lazy(() => import('./pages/sales/SalesDashboard'))
 const SalesOrders = lazy(() => import('./pages/sales/SalesOrders'))
+const SalesWorkflow = lazy(() => import('./pages/sales/SalesWorkflow'))
 const QCSemiFinished = lazy(() => import('./pages/qc/QCSemiFinished'))
 const QCProcess = lazy(() => import('./pages/qc/QCProcess'))
 const QCFinal = lazy(() => import('./pages/qc/QCFinal'))
@@ -114,6 +107,7 @@ const PartnerConsolidated = lazy(() => import('./pages/partners/PartnerConsolida
 const MasterRegistry = lazy(() => import('./pages/partners/MasterRegistry'))
 const GroupMaster = lazy(() => import('./pages/partners/GroupMaster'))
 const TransportersMaster = lazy(() => import('./pages/partners/TransportersMaster'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 const DynamicReport = () => {
   const { reportName } = useParams()
@@ -204,6 +198,7 @@ const ROUTE_BY_MODULE = {
   inventory_raw_stock: '/inventory/raw-material-stock',
   inventory_semi_finished_stock: '/inventory/semi-finished-stock',
   inventory_finished_stock: '/inventory/finished-goods-stock',
+  inventory_other_stock: '/inventory/other-items-stock',
   inventory_item_opening: '/inventory/item-opening',
   inventory_floor_stock: '/inventory/floor-stock',
   inventory_movements: '/inventory/movements',
@@ -238,7 +233,7 @@ const MODULE_FALLBACKS = {
   gate: ['gate_inward', 'gate_outward', 'gate_visitor', 'gate_employee'],
   purchase: ['purchase_indent', 'purchase_indent_approval', 'purchase_orders', 'purchase_quotation_comparison', 'purchase_tracking', 'purchase_gate_pass', 'purchase_grn', 'purchase_bills', 'purchase_returns', 'sap_reports'],
   sales: ['sales_orders'],
-  inventory: ['inventory_stores', 'inventory_products', 'inventory_item_opening', 'inventory_floor_stock', 'inventory_raw_stock', 'inventory_semi_finished_stock', 'inventory_finished_stock', 'inventory_movements'],
+  inventory: ['inventory_stores', 'inventory_products', 'inventory_item_opening', 'inventory_floor_stock', 'inventory_raw_stock', 'inventory_semi_finished_stock', 'inventory_finished_stock', 'inventory_other_stock', 'inventory_movements'],
   manufacturing: ['manufacturing_bom', 'manufacturing_work_orders', 'manufacturing_job_card', 'manufacturing_material_issue', 'manufacturing_output', 'manufacturing_sfg', 'qc_process'],
   qc: ['qc_parameters', 'qc_raw_material', 'qc_semi_finished', 'qc_process', 'qc_final'],
   maintenance: ['maintenance_machines', 'maintenance_breakdowns'],
@@ -372,7 +367,7 @@ export default function App() {
   }, [token])
 
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
       <Routes>
         <Route path="/login" element={<Login />} />
@@ -425,6 +420,13 @@ export default function App() {
           {/* Sales */}
           <Route path="sales" element={<ModuleDashboardRoute dashboardModule="dashboard_sales" fallbackModules={MODULE_FALLBACKS.sales}><SalesDashboard /></ModuleDashboardRoute>} />
           <Route path="sales/orders" element={<ProtectedRoute module="sales_orders"><SalesOrders /></ProtectedRoute>} />
+          <Route path="sales/approval" element={<ProtectedRoute module="sales_orders"><SalesWorkflow mode="approval" /></ProtectedRoute>} />
+          <Route path="sales/scheduling" element={<ProtectedRoute module="sales_orders"><SalesWorkflow mode="scheduling" /></ProtectedRoute>} />
+          <Route path="sales/print" element={<ProtectedRoute module="sales_orders"><SalesWorkflow mode="print" /></ProtectedRoute>} />
+          <Route path="sales/packing" element={<ProtectedRoute module="sales_orders"><SalesWorkflow mode="packing" /></ProtectedRoute>} />
+          <Route path="sales/labels" element={<ProtectedRoute module="sales_orders"><SalesWorkflow mode="labels" /></ProtectedRoute>} />
+          <Route path="sales/dispatch" element={<ProtectedRoute module="sales_orders"><SalesWorkflow mode="dispatch" /></ProtectedRoute>} />
+          <Route path="sales/tracking" element={<ProtectedRoute module="sales_orders"><SalesWorkflow mode="tracking" /></ProtectedRoute>} />
 
           {/* Costing */}
           <Route path="costing" element={<ProtectedRoute module="sales_costing"><CostingDashboard /></ProtectedRoute>} />
@@ -433,21 +435,24 @@ export default function App() {
           {/* Masters */}
           <Route path="masters" element={<ModuleDashboardRoute dashboardModule="dashboard_masters" fallbackModules={MODULE_FALLBACKS.masters}><MastersDashboard /></ModuleDashboardRoute>} />
           <Route path="masters/vendors"       element={<Navigate to="/partners/vendors" replace />} />
-          <Route path="masters/items"         element={<ProtectedRoute module="masters_items"><Items /></ProtectedRoute>} />
+          <Route path="masters/items" caseSensitive element={<ProtectedRoute module="masters_items"><Items /></ProtectedRoute>} />
+          <Route path="masters/categories"   element={<ProtectedRoute module="masters_items"><Categories /></ProtectedRoute>} />
           <Route path="masters/raw-materials" element={<ProtectedRoute module="masters_raw_materials"><RawMaterials /></ProtectedRoute>} />
           <Route path="masters/semi-finished" element={<ProtectedRoute module="masters_semi_finished"><SemiFinished /></ProtectedRoute>} />
           <Route path="masters/finished"      element={<ProtectedRoute module="masters_finished_goods"><FinishedGoods /></ProtectedRoute>} />
-          <Route path="masters/consumables"   element={<ProtectedRoute module="masters_consumables"><Consumables /></ProtectedRoute>} />
-          <Route path="masters/fixed-assets"  element={<ProtectedRoute module="masters_fixed_assets"><FixedAssets /></ProtectedRoute>} />
-          <Route path="masters/tools-fixtures" element={<ProtectedRoute module="masters_tools_fixtures"><ToolsFixtures /></ProtectedRoute>} />
-          <Route path="masters/measurement-instruments" element={<ProtectedRoute module="masters_measurement_instruments"><MeasurementInstruments /></ProtectedRoute>} />
-          <Route path="masters/service-items" element={<ProtectedRoute module="masters_service_items"><ServiceItems /></ProtectedRoute>} />
-          <Route path="masters/packing-materials" element={<ProtectedRoute module="masters_packing_materials"><PackingMaterials /></ProtectedRoute>} />
-          <Route path="masters/repair-maintenance" element={<ProtectedRoute module="masters_repair_maintenance"><RepairMaintenanceItems /></ProtectedRoute>} />
-          <Route path="masters/cnc-tooling" element={<ProtectedRoute module="masters_cnc_tooling"><CNCTooling /></ProtectedRoute>} />
-          <Route path="masters/vmc-tooling" element={<ProtectedRoute module="masters_vmc_tooling"><VMCTooling /></ProtectedRoute>} />
-          <Route path="masters/tooling" element={<ProtectedRoute module="masters_tooling"><Tooling /></ProtectedRoute>} />
-          <Route path="masters/wastage-scrap" element={<ProtectedRoute module="masters_wastage_scrap"><WastageScrap /></ProtectedRoute>} />
+          <Route path="masters/other-items"   element={<ProtectedRoute module="masters_items"><OtherItemsMaster /></ProtectedRoute>} />
+          {/* Legacy redirects to consolidated Other Items Master */}
+          <Route path="masters/consumables"   element={<Navigate to="/masters/other-items?type=CONSUMABLE" replace />} />
+          <Route path="masters/fixed-assets"  element={<Navigate to="/masters/other-items?type=FIXED_ASSET" replace />} />
+          <Route path="masters/tools-fixtures" element={<Navigate to="/masters/other-items?type=TOOLS_FIXTURES" replace />} />
+          <Route path="masters/measurement-instruments" element={<Navigate to="/masters/other-items?type=MEASUREMENT_INSTRUMENT" replace />} />
+          <Route path="masters/service-items" element={<Navigate to="/masters/other-items?type=SERVICE_ITEM" replace />} />
+          <Route path="masters/packing-materials" element={<Navigate to="/masters/other-items?type=PACKING_MATERIAL" replace />} />
+          <Route path="masters/repair-maintenance" element={<Navigate to="/masters/other-items?type=REPAIR_MAINTENANCE" replace />} />
+          <Route path="masters/cnc-tooling" element={<Navigate to="/masters/other-items?type=CNC_TOOLING" replace />} />
+          <Route path="masters/vmc-tooling" element={<Navigate to="/masters/other-items?type=VMC_TOOLING" replace />} />
+          <Route path="masters/tooling" element={<Navigate to="/masters/other-items?type=TOOLING" replace />} />
+          <Route path="masters/wastage-scrap" element={<Navigate to="/masters/other-items?type=WASTAGE_SCRAP" replace />} />
           <Route path="masters/terms"         element={<ProtectedRoute module="masters_terms"><Terms /></ProtectedRoute>} />
           <Route path="masters/units"         element={<ProtectedRoute module="masters_units"><Units /></ProtectedRoute>} />
           <Route path="masters/gst"           element={<ProtectedRoute module="masters_gst"><GSTRates /></ProtectedRoute>} />
@@ -478,6 +483,7 @@ export default function App() {
           <Route path="inventory/raw-material-stock" element={<ProtectedRoute module="inventory_raw_stock"><StockByType type="raw-material" /></ProtectedRoute>} />
           <Route path="inventory/semi-finished-stock" element={<ProtectedRoute module="inventory_semi_finished_stock"><StockByType type="semi-finished" /></ProtectedRoute>} />
           <Route path="inventory/finished-goods-stock" element={<ProtectedRoute module="inventory_finished_stock"><StockByType type="finished-goods" /></ProtectedRoute>} />
+          <Route path="inventory/other-items-stock" element={<ProtectedRoute module="inventory_other_stock"><StockByType type="other-items" /></ProtectedRoute>} />
           <Route path="inventory/stock-requests" element={<ProtectedRoute module="inventory_movements"><StockRequestApprovals /></ProtectedRoute>} />
           <Route path="inventory/movements/in" element={<ProtectedRoute module="inventory_movements"><StockMovements mode="IN" /></ProtectedRoute>} />
           <Route path="inventory/movements/out" element={<ProtectedRoute module="inventory_movements"><StockMovements mode="OUT" /></ProtectedRoute>} />
@@ -540,8 +546,10 @@ export default function App() {
           <Route path="tasks" element={<ProtectedRoute module="admin_tasks"><TaskModuleDashboard /></ProtectedRoute>} />
           <Route path="tasks/dashboard" element={<ProtectedRoute module="admin_tasks"><TaskModuleDashboard /></ProtectedRoute>} />
           <Route path="tasks/:categoryParam" element={<ProtectedRoute module="admin_tasks"><TaskMaster /></ProtectedRoute>} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      {import.meta.env.DEV && <Agentation endpoint="http://localhost:4747" />}
     </BrowserRouter>
   )
 }

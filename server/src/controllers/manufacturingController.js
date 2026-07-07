@@ -336,11 +336,21 @@ exports.getWorkOrders = async (req, res) => {
             select: { id: true, name: true, employeeCode: true, department: true, designation: true }
         }) : [];
         const employeeById = new Map(employees.map(employee => [employee.id, employee]));
-        const data = workOrders.map(order => ({
-            ...order,
-            requestedBy: employeeById.get(order.requestedById) || null,
-            labApprovedBy: employeeById.get(order.labApprovedById) || null,
-            productionDemand: demandByWorkOrder.get(order.id) || null
+        const data = await Promise.all(workOrders.map(async (order) => {
+            const floorStock = order.floorStoreId && order.labStatus === 'APPROVED'
+                ? await floorStockForBom(prisma, order)
+                : { lines: [], maxQty: 0 };
+            return {
+                ...order,
+                requestedBy: employeeById.get(order.requestedById) || null,
+                labApprovedBy: employeeById.get(order.labApprovedById) || null,
+                productionDemand: demandByWorkOrder.get(order.id) || null,
+                routeReadiness: {
+                    floorStoreId: order.floorStoreId || null,
+                    maxProductionQty: floorStock.maxQty,
+                    materialLines: floorStock.lines
+                }
+            };
         }));
         res.json({ success: true, data });
     } catch (error) { 
@@ -963,6 +973,92 @@ const findCompletionStockMovement = async (tx, woNo) => {
     });
 };
 
+const floorStockForBom = async (tx, workOrder) => {
+    if (!workOrder.floorStoreId) return { lines: [], maxQty: 0 };
+    const bomItems = workOrder.bom?.items || [];
+    const itemIds = [...new Set(bomItems.map(line => line.itemId).filter(Boolean))];
+    const stockRows = itemIds.length ? await tx.product.groupBy({
+        by: ['itemId'],
+        where: {
+            itemId: { in: itemIds },
+            storeId: workOrder.floorStoreId,
+            quantity: { gt: 0 }
+        },
+        _sum: { quantity: true }
+    }) : [];
+    const stockByItem = new Map(stockRows.map(row => [row.itemId, Number(row._sum.quantity || 0)]));
+    const lines = bomItems.map(line => {
+        const perUnitQty = Number(line.qty || 0);
+        const availableQty = stockByItem.get(line.itemId) || 0;
+        return {
+            itemId: line.itemId,
+            itemName: line.item?.itemName || line.itemId,
+            unit: line.unit || line.item?.unit?.unitCode || 'NOS',
+            perUnitQty,
+            availableQty,
+            possibleQty: perUnitQty > 0 ? Math.floor((availableQty / perUnitQty) * 1000) / 1000 : 0
+        };
+    });
+    const positiveLines = lines.filter(line => line.perUnitQty > 0);
+    const maxQty = positiveLines.length ? Math.min(...positiveLines.map(line => line.possibleQty)) : 0;
+    return { lines, maxQty: Math.max(0, maxQty) };
+};
+
+const consumeFloorBomStock = async (tx, workOrder, consumeQty) => {
+    const qtyToConsume = Number(consumeQty || 0);
+    if (qtyToConsume <= 0) return;
+    for (const line of workOrder.bom?.items || []) {
+        let requiredQty = Number(line.qty || 0) * qtyToConsume;
+        if (requiredQty <= 0) continue;
+        const batches = await tx.product.findMany({
+            where: {
+                itemId: line.itemId,
+                storeId: workOrder.floorStoreId,
+                quantity: { gt: 0 }
+            },
+            orderBy: { createdAt: 'asc' }
+        });
+        for (const batch of batches) {
+            if (requiredQty <= 0) break;
+            const deductQty = Math.min(Number(batch.quantity || 0), requiredQty);
+            await tx.product.update({
+                where: { id: batch.id },
+                data: { quantity: { decrement: deductQty } }
+            });
+            await tx.stockMovement.create({
+                data: {
+                    productId: batch.id,
+                    itemId: line.itemId,
+                    fromStoreId: workOrder.floorStoreId,
+                    movementType: 'OUT',
+                    quantity: deductQty,
+                    remark: `Consumed in Job Route Card ${workOrder.woNo}`,
+                    createdBy: 'SYSTEM'
+                }
+            });
+            requiredQty -= deductQty;
+        }
+        if (requiredQty > 0.0001) {
+            throw new Error(`${line.item?.itemName || 'Raw material'} floor stock insufficient hai.`);
+        }
+    }
+};
+
+const getRouteProductionLimit = async (tx, workOrder, process) => {
+    const processes = workOrder.processes || [];
+    const currentIndex = processes.findIndex(row => row.id === process.id);
+    const currentUsedQty = Number(process.actualQty || 0) + Number(process.rejectQty || 0);
+    const plannedBalance = Math.max(0, Number(process.plannedQty || workOrder.plannedQty || 0) - currentUsedQty);
+    if (currentIndex <= 0) {
+        const floorStock = await floorStockForBom(tx, workOrder);
+        return { allowedQty: Math.min(plannedBalance, floorStock.maxQty), plannedBalance, floorStock, previousGoodQty: null };
+    }
+    const previous = processes[currentIndex - 1];
+    const previousGoodQty = Number(previous.actualQty || 0);
+    const allowedFromPrevious = Math.max(0, previousGoodQty - currentUsedQty);
+    return { allowedQty: Math.min(plannedBalance, allowedFromPrevious), plannedBalance, floorStock: null, previousGoodQty };
+};
+
 const assertRouteEditable = async (tx, woId) => {
     const workOrder = await tx.workOrder.findUnique({
         where: { id: woId },
@@ -1035,7 +1131,14 @@ exports.recordDailyOutput = async (req, res) => {
             if (processId) {
                 const process = await tx.workOrderProcess.findUnique({
                     where: { id: processId },
-                    include: { workOrder: true }
+                    include: {
+                        workOrder: {
+                            include: {
+                                bom: { include: { items: { include: { item: { include: { unit: true } } } } } },
+                                processes: { orderBy: { sequence: 'asc' } }
+                            }
+                        }
+                    }
                 });
                 if (!process || process.woId !== woId) throw new Error('Selected process route card me nahi mila.');
                 if (process.workOrder.status === 'COMPLETED') {
@@ -1043,6 +1146,20 @@ exports.recordDailyOutput = async (req, res) => {
                     if (completionMovement) {
                         throw new Error('Job Route Card complete hokar stock me post ho chuka hai. Pehle stock reversal/adjustment karein, phir telemetry edit hoga.');
                     }
+                }
+                const entryLoadQty = parsedProduced + parsedRejected;
+                const routeLimit = await getRouteProductionLimit(tx, process.workOrder, process);
+                if (entryLoadQty > routeLimit.allowedQty + 0.0001) {
+                    const shortageLine = routeLimit.floorStock?.lines
+                        ?.filter(line => line.perUnitQty > 0)
+                        ?.sort((a, b) => a.possibleQty - b.possibleQty)[0];
+                    const reason = shortageLine
+                        ? `${shortageLine.itemName} floor stock se sirf ${routeLimit.allowedQty} qty possible hai. Available ${shortageLine.availableQty} ${shortageLine.unit}.`
+                        : `Previous process/floor stock ke hisab se sirf ${routeLimit.allowedQty} qty possible hai.`;
+                    throw new Error(`Production entry ${entryLoadQty} qty allowed limit ${routeLimit.allowedQty} se zyada hai. ${reason}`);
+                }
+                if ((process.workOrder.processes || [])[0]?.id === process.id) {
+                    await consumeFloorBomStock(tx, process.workOrder, entryLoadQty);
                 }
             }
             const daily = await tx.dailyOutput.create({
@@ -1228,6 +1345,9 @@ exports.deleteWorkOrder = async (req, res) => {
                 await tx.materialIssue.deleteMany({ where: { id: { in: issueIds } } });
             }
             await tx.qCReport.deleteMany({ where: { woId: req.params.id } });
+            await tx.dailyOutput.deleteMany({ where: { woId: req.params.id } });
+            await tx.workOrderProcess.deleteMany({ where: { woId: req.params.id } });
+            await tx.workOrderFormulaReview.deleteMany({ where: { workOrderId: req.params.id } });
             await tx.workOrder.delete({ where: { id: req.params.id } });
         });
         req.app.get('io')?.emit('workorder:updated', { id: req.params.id, type: 'DELETED' });

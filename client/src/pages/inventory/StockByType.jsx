@@ -52,6 +52,15 @@ const PAGE_CONFIG = {
     icon: <PackageCheck size={24} className="text-emerald-600 dark:text-emerald-300" />,
     tone: 'emerald',
     filename: 'finished_goods_stock'
+  },
+  'other-items': {
+    endpoint: 'other-items',
+    module: 'inventory_other_stock',
+    title: 'Other Items Stock',
+    subtitle: 'Consumables, fixed assets, tools, instruments, packing, repair, tooling and scrap stock view.',
+    icon: <Warehouse size={24} className="text-orange-600 dark:text-orange-300" />,
+    tone: 'amber',
+    filename: 'other_items_stock'
   }
 }
 
@@ -60,6 +69,20 @@ const STOCK_STATUS_OPTIONS = [
   { label: 'Low Stock', value: 'LOW' },
   { label: 'Out Of Stock', value: 'OUT' },
   { label: 'Purchase Billed Only', value: 'BILLED_ONLY' }
+]
+
+const OTHER_ITEM_TYPE_OPTIONS = [
+  { label: 'Consumable', value: 'CONSUMABLE' },
+  { label: 'Fixed Assets', value: 'FIXED_ASSET' },
+  { label: 'Tools & Fixtures', value: 'TOOLS_FIXTURES' },
+  { label: 'Measurement Instruments', value: 'MEASUREMENT_INSTRUMENT' },
+  { label: 'Service Items', value: 'SERVICE_ITEM' },
+  { label: 'Packing Material', value: 'PACKING_MATERIAL' },
+  { label: 'Repair & Maintenance', value: 'REPAIR_MAINTENANCE' },
+  { label: 'CNC Tooling', value: 'CNC_TOOLING' },
+  { label: 'VMC Tooling', value: 'VMC_TOOLING' },
+  { label: 'Tooling Master', value: 'TOOLING' },
+  { label: 'Wastage & Scrap', value: 'WASTAGE_SCRAP' }
 ]
 
 const storeTypeLabel = {
@@ -150,6 +173,7 @@ export default function StockByType({ type = 'raw-material' }) {
   const [recordFilterIds, setRecordFilterIds] = useState(null)
   const [storeFilterIds, setStoreFilterIds] = useState(null)
   const [statusFilter, setStatusFilter] = useState('')
+  const [itemTypeFilter, setItemTypeFilter] = useState('')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -190,8 +214,9 @@ export default function StockByType({ type = 'raw-material' }) {
     const matchesRecord = recordFilterIds === null || recordFilterIds.includes(row.id)
     const matchesStore = storeFilterIds === null || (row.stores || []).some(store => storeFilterIds.includes(store.id))
     const matchesStatus = !statusFilter || getStockState(row) === statusFilter
-    return matchesRecord && matchesStore && matchesStatus
-  }), [rows, recordFilterIds, storeFilterIds, statusFilter])
+    const matchesItemType = !itemTypeFilter || row.itemType === itemTypeFilter
+    return matchesRecord && matchesStore && matchesStatus && matchesItemType
+  }), [rows, recordFilterIds, storeFilterIds, statusFilter, itemTypeFilter])
 
   const totals = useMemo(() => filteredRows.reduce((acc, row) => {
     acc.totalSkus += 1
@@ -220,6 +245,7 @@ export default function StockByType({ type = 'raw-material' }) {
     setRecordFilterIds(null)
     setStoreFilterIds(null)
     setStatusFilter('')
+    setItemTypeFilter('')
   }
 
   const handleExport = () => {
@@ -308,13 +334,24 @@ export default function StockByType({ type = 'raw-material' }) {
             placeholder="All Stock Records"
             getLabel={row => `${row.itemCode} - ${row.itemName} - ${row.unitCode || ''}`}
           />
-          <ExcelFilter
-            label="Store"
-            options={storeOptions}
-            value={storeFilterIds}
-            onChange={setStoreFilterIds}
-            placeholder="All Stores"
-          />
+          {type === 'other-items' ? (
+            <ExcelFilter
+              label="Item Category"
+              options={OTHER_ITEM_TYPE_OPTIONS}
+              value={itemTypeFilter}
+              onChange={setItemTypeFilter}
+              placeholder="All Categories"
+              multiple={false}
+            />
+          ) : (
+            <ExcelFilter
+              label="Store"
+              options={storeOptions}
+              value={storeFilterIds}
+              onChange={setStoreFilterIds}
+              placeholder="All Stores"
+            />
+          )}
           <ExcelFilter
             label="Stock Status"
             options={STOCK_STATUS_OPTIONS}
@@ -373,9 +410,12 @@ export default function StockByType({ type = 'raw-material' }) {
                               <Package size={18} />
                             </div>
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-black uppercase text-slate-950 dark:text-white">{row.itemName}</p>
-                              <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-cyan-300">{row.itemCode || 'NO CODE'}</p>
-                            </div>
+                               <p className="truncate text-sm font-black uppercase text-slate-950 dark:text-white">{row.itemName}</p>
+                               <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-cyan-300">{row.itemCode || 'NO CODE'}</p>
+                               {type === 'other-items' && row.itemType && (
+                                 <p className="mt-0.5 text-[9px] font-black uppercase tracking-widest text-orange-500 dark:text-orange-400">{OTHER_ITEM_TYPE_OPTIONS.find(o => o.value === row.itemType)?.label || row.itemType.replaceAll('_', ' ')}</p>
+                               )}
+                             </div>
                           </div>
                         </td>
                         <td className="px-6 py-5">

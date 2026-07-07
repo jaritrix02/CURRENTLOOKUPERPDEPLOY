@@ -44,15 +44,40 @@ const STOCK_TYPES = {
   },
   floor: {
     key: 'floor',
-    itemTypes: ['RAW_MATERIAL', 'SEMI_FINISHED'],
+    itemTypes: ['RAW_MATERIAL', 'SEMI_FINISHED', 'FINISHED', 'CONSUMABLE', 'FIXED_ASSET', 'TOOLS_FIXTURES', 'MEASUREMENT_INSTRUMENT', 'SERVICE_ITEM', 'PACKING_MATERIAL', 'REPAIR_MAINTENANCE', 'CNC_TOOLING', 'VMC_TOOLING', 'TOOLING', 'WASTAGE_SCRAP'],
     storeTypes: ['FLOOR'],
     label: 'Floor Stock'
   },
   'floor-stock': {
     key: 'floor',
-    itemTypes: ['RAW_MATERIAL', 'SEMI_FINISHED'],
+    itemTypes: ['RAW_MATERIAL', 'SEMI_FINISHED', 'FINISHED', 'CONSUMABLE', 'FIXED_ASSET', 'TOOLS_FIXTURES', 'MEASUREMENT_INSTRUMENT', 'SERVICE_ITEM', 'PACKING_MATERIAL', 'REPAIR_MAINTENANCE', 'CNC_TOOLING', 'VMC_TOOLING', 'TOOLING', 'WASTAGE_SCRAP'],
     storeTypes: ['FLOOR'],
     label: 'Floor Stock'
+  },
+  'other-items': {
+    key: 'other-items',
+    itemTypes: ['CONSUMABLE', 'FIXED_ASSET', 'TOOLS_FIXTURES', 'MEASUREMENT_INSTRUMENT', 'SERVICE_ITEM', 'PACKING_MATERIAL', 'REPAIR_MAINTENANCE', 'CNC_TOOLING', 'VMC_TOOLING', 'TOOLING', 'WASTAGE_SCRAP'],
+    storeTypes: null, // all stores
+    label: 'Other Items Stock'
+  },
+  'other': {
+    key: 'other-items',
+    itemTypes: ['CONSUMABLE', 'FIXED_ASSET', 'TOOLS_FIXTURES', 'MEASUREMENT_INSTRUMENT', 'SERVICE_ITEM', 'PACKING_MATERIAL', 'REPAIR_MAINTENANCE', 'CNC_TOOLING', 'VMC_TOOLING', 'TOOLING', 'WASTAGE_SCRAP'],
+    storeTypes: null,
+    label: 'Other Items Stock'
+  },
+  // Fetches RM + SF from ALL stores (not restricted by storeType)
+  'all-rm-sf': {
+    key: 'all-rm-sf',
+    itemTypes: ['RAW_MATERIAL', 'SEMI_FINISHED'],
+    storeTypes: null,
+    label: 'All RM & SF Stock'
+  },
+  'all': {
+    key: 'all',
+    itemTypes: ['RAW_MATERIAL', 'SEMI_FINISHED', 'FINISHED', 'CONSUMABLE', 'FIXED_ASSET', 'TOOLS_FIXTURES', 'MEASUREMENT_INSTRUMENT', 'SERVICE_ITEM', 'PACKING_MATERIAL', 'REPAIR_MAINTENANCE', 'CNC_TOOLING', 'VMC_TOOLING', 'TOOLING', 'WASTAGE_SCRAP'],
+    storeTypes: null,
+    label: 'All Stock'
   }
 };
 
@@ -204,7 +229,7 @@ router.get('/:type', async (req, res) => {
       prisma.product.findMany({
         where: {
           item: { is: { itemType: { in: config.itemTypes } } },
-          store: { is: { storeType: { in: config.storeTypes } } }
+          ...(config.storeTypes ? { store: { is: { storeType: { in: config.storeTypes } } } } : {})
         },
         include: {
           item: { include: { unit: true } },

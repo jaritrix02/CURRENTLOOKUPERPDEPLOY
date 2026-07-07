@@ -27,21 +27,21 @@ const ProductionOutput = () => {
   const fetchWorkOrders = async () => {
     try {
       const res = await api.get('/manufacturing');
-      setWorkOrders(res.data.data.filter(wo => wo.status === 'APPROVED'));
+      setWorkOrders((res.data.data || []).filter(wo => wo.status === 'APPROVED'));
     } catch (err) { toast.error('Failed to fetch Work Orders'); }
   };
 
   const fetchStores = async () => {
     try {
       const res = await api.get('/stores');
-      setStores(res.data.data.filter(s => s.storeType === 'SEMI_FINISHED_1'));
+      setStores((res.data.data || []).filter(s => s.storeType === 'SEMI_FINISHED_1'));
     } catch (err) { toast.error('Failed to fetch stores'); }
   };
 
   const fetchItems = async () => {
     try {
       const res = await api.get('/items');
-      setItems(res.data.data.filter(i => i.itemType === 'SEMI_FINISHED'));
+      setItems((res.data.data || []).filter(i => i.itemType === 'SEMI_FINISHED'));
     } catch (err) { toast.error('Failed to fetch items'); }
   };
 

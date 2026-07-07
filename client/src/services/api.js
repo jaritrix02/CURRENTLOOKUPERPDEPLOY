@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const configuredApiUrl = String(import.meta.env.VITE_API_URL || '').trim();
+const BASE_URL = configuredApiUrl || '/api';
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -90,9 +91,7 @@ api.interceptors.response.use((response) => {
       const mutationHandled = !window.dispatchEvent(mutationEvent);
 
       if (isDeleteLikeMutation(response.config) && !recordsHandled && !mutationHandled) {
-        window.setTimeout(() => {
-          window.location.reload();
-        }, 700);
+        window.dispatchEvent(new CustomEvent('nexuserp:soft-refresh', { detail }));
       }
     }, 0);
   }

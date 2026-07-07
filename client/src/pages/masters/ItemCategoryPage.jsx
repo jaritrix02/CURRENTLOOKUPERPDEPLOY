@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import toast from 'react-hot-toast'
 import {
   Barcode,
   Boxes,
-  Camera,
   Cpu,
   Factory,
   Gauge,
@@ -14,6 +13,7 @@ import {
   PackagePlus,
   Percent,
   Plus,
+  Pencil,
   Printer,
   RotateCcw,
   ShieldCheck,
@@ -33,14 +33,15 @@ import {
   Modal,
   PageHeader,
   RecordPagination,
-  RecordSearchFilter,
   SearchableSelect,
+  SortableHeader,
   Spinner,
   StatCard,
-  useRecordPagination
+  useRecordPagination,
+  useTableSort
 } from '../../components/ui'
 import { exportToCSV } from '../../utils/exportUtils'
-import { printBatchLabel } from '../../utils/batchLabelPrint'
+import ExcelColumnFilter from '../../components/ExcelColumnFilter'
 
 export const ITEM_CATEGORY_CONFIGS = {
   RAW_MATERIAL: {
@@ -201,6 +202,18 @@ const blankForm = (type, defaultGstId = '') => ({
 
 const formatNumber = (value) => Number(value || 0).toLocaleString('en-IN')
 const normalizeType = (value) => String(value || '').replace(/_/g, ' ')
+const clean = (value) => String(value || '').trim()
+const upper = (value) => clean(value).toUpperCase()
+const buildUniqueOptions = (records, key) => {
+  const map = new Map()
+  records.forEach(record => {
+    const label = clean(record[key])
+    const value = upper(label)
+    if (!value || map.has(value)) return
+    map.set(value, { label: value, value })
+  })
+  return Array.from(map.values()).sort((a, b) => a.label.localeCompare(b.label))
+}
 
 const gstLabel = (gst) => {
   if (!gst) return 'No GST'
@@ -223,26 +236,37 @@ export default function ItemCategoryPage({ configKey }) {
   const [modal, setModal] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [form, setForm] = useState(blankForm(config.type))
-  const [recordFilterIds, setRecordFilterIds] = useState(null)
+  const [codeFilter, setCodeFilter] = useState(null)
+  const [nameFilter, setNameFilter] = useState(null)
   const [gstFilterIds, setGstFilterIds] = useState(null)
+  const [allItemCodes, setAllItemCodes] = useState(new Set())
 
   const defaultGstId = useMemo(() => {
-    const active = gstRates.find(gst => String(gst.status || 'Active').toLowerCase() === 'active')
-    const eighteen = gstRates.find(gst => Number(gst.igstRate ?? gst.rate) === 18)
-    return (eighteen || active || gstRates[0])?.id || ''
-  }, [gstRates])
+    return ''
+  }, [])
+
+  const existingCodes = useMemo(() => {
+    if (!editingId) return allItemCodes
+    const s = new Set(allItemCodes)
+    const current = items.find(i => i.id === editingId)
+    if (current) s.delete(current.itemCode?.toUpperCase())
+    return s
+  }, [allItemCodes, editingId, items])
 
   const load = useCallback(async () => {
     setLoading(true)
     try {
-      const [itemRes, unitRes, gstRes] = await Promise.all([
+      const [itemRes, unitRes, gstRes, allRes] = await Promise.all([
         api.get('/items', { params: { type: config.type } }),
         api.get('/units'),
-        api.get('/gst')
+        api.get('/gst'),
+        api.get('/items')
       ])
       setItems(itemRes.data?.data || [])
       setUnits(unitRes.data?.data || [])
       setGstRates(gstRes.data?.data || [])
+      const allItems = allRes.data?.data || []
+      setAllItemCodes(new Set(allItems.map(i => i.itemCode?.toUpperCase()).filter(Boolean)))
     } catch (error) {
       toast.error(error.response?.data?.message || `Failed to load ${config.title}`)
     } finally {
@@ -252,11 +276,24 @@ export default function ItemCategoryPage({ configKey }) {
 
   useEffect(() => { load() }, [load])
 
+  // Listen for PageHeader Refresh → clear filters + reload
+  useEffect(() => {
+    const handler = (e) => {
+      if (e.detail?.action !== 'refresh') return
+      setCodeFilter(null)
+      setNameFilter(null)
+      setGstFilterIds(null)
+      load()
+    }
+    window.addEventListener('nexuserp:mutation', handler)
+    return () => window.removeEventListener('nexuserp:mutation', handler)
+  }, [load])
+
   const setField = (key, value) => setForm(current => ({ ...current, [key]: value }))
 
   const openAdd = () => {
     setEditingId(null)
-    setForm({ ...blankForm(config.type, defaultGstId), unitId: units[0]?.id || '' })
+    setForm(blankForm(config.type, defaultGstId))
     setModal(true)
   }
 
@@ -298,14 +335,20 @@ export default function ItemCategoryPage({ configKey }) {
       toast.error(`${config.noun} name aur unit required hai`)
       return
     }
+    const minStock = Number(form.minStockLevel || 0)
+    const maxStock = Number(form.maxStockLevel || 0)
+    if (maxStock > 0 && minStock > maxStock) {
+      toast.error('Minimum Stock, Maximum Stock se zyada nahi ho sakta')
+      return
+    }
     const tid = toast.loading(editingId ? 'Updating item...' : 'Saving item...')
     try {
       const payload = {
         ...form,
         itemType: config.type,
         itemCode: form.itemCode || undefined,
-        gstId: form.gstId || null,
-        minStockLevel: Number(form.minStockLevel || 0),
+        gstId: form.gstId && form.gstId !== 'NO_GST' ? form.gstId : null,
+        minStockLevel: minStock,
         maxStockLevel: Number(form.maxStockLevel || 0),
         batchNumberEnabled: Boolean(form.batchNumberEnabled),
         defaultBatchNo: form.defaultBatchNo || null,
@@ -336,31 +379,42 @@ export default function ItemCategoryPage({ configKey }) {
     }
   }
 
-  const handlePrintBatchLabel = (item) => {
-    if (!item.batchNumberEnabled) {
-      toast.error('Batch type Yes hone par hi label print hoga')
-      return
-    }
-    if (!printBatchLabel(item)) toast.error('Print window open nahi ho paayi')
-  }
-
   const filteredItems = useMemo(() => items.filter(item => {
-    const matchesRecord = recordFilterIds === null || recordFilterIds.includes(item.id)
-    const matchesGst = gstFilterIds === null || gstFilterIds.includes(item.gstId || 'NO_GST')
-    return matchesRecord && matchesGst
-  }), [items, recordFilterIds, gstFilterIds])
+      const matchesCode = codeFilter === null || codeFilter.some(cf => upper(cf) === upper(item.itemCode))
+      const matchesName = nameFilter === null || nameFilter.some(nf => upper(nf) === upper(item.itemName))
+      const matchesGst = gstFilterIds === null || gstFilterIds.includes(item.gstId || 'NO_GST')
+      return matchesCode && matchesName && matchesGst
+  }), [items, codeFilter, nameFilter, gstFilterIds])
+  
+  // Excel-style cascade: exclude own filter when computing options for each field
+  const filterDataSources = useMemo(() => ({
+    itemCode: items.filter(item => {
+      const matchesName = nameFilter === null || nameFilter.some(nf => upper(nf) === upper(item.itemName))
+      const matchesGst = gstFilterIds === null || gstFilterIds.includes(item.gstId || 'NO_GST')
+      return matchesName && matchesGst
+    }),
+    itemName: items.filter(item => {
+      const matchesCode = codeFilter === null || codeFilter.some(cf => upper(cf) === upper(item.itemCode))
+      const matchesGst = gstFilterIds === null || gstFilterIds.includes(item.gstId || 'NO_GST')
+      return matchesCode && matchesGst
+    }),
+  }), [items, codeFilter, nameFilter, gstFilterIds])
 
-  const pagination = useRecordPagination(filteredItems, {
-    resetKey: JSON.stringify({ recordFilterIds, gstFilterIds, type: config.type })
+  const { sortedRecords, sortConfig, requestSort } = useTableSort(filteredItems, { key: 'itemCode', direction: 'asc' })
+  const pagination = useRecordPagination(sortedRecords, {
+    resetKey: JSON.stringify({ codeFilter, nameFilter, gstFilterIds, type: config.type })
   })
+
+  const itemNameOptions = useMemo(() => buildUniqueOptions(items, 'itemName'), [items])
+  const itemCodeOptions = useMemo(() => buildUniqueOptions(filteredItems, 'itemCode'), [filteredItems])
 
   const gstFilterOptions = useMemo(() => {
     const map = new Map([['NO_GST', { label: 'No GST', value: 'NO_GST' }]])
-    items.forEach(item => {
+    filteredItems.forEach(item => {
       if (item.gstId && item.gst) map.set(item.gstId, { label: gstLabel(item.gst), value: item.gstId })
     })
     return Array.from(map.values())
-  }, [items])
+  }, [filteredItems])
 
   const unitOptions = useMemo(() => units.map(unit => {
     const code = unit.unitCode || unit.code || unit.UnitCode || ''
@@ -407,99 +461,102 @@ export default function ItemCategoryPage({ configKey }) {
         )}
       />
 
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
         <StatCard label="Total Records" value={items.length} icon={<Boxes size={20} />} color="blue" />
-        <StatCard label="GST Mapped" value={items.filter(item => item.gstId).length} icon={<Percent size={20} />} color="emerald" />
+        <StatCard label="Filtered" value={filteredItems.length} icon={<ShieldCheck size={20} />} color="emerald" />
+        <StatCard label="GST Mapped" value={items.filter(item => item.gstId).length} icon={<Percent size={20} />} color="purple" />
         <StatCard label="Batch Enabled" value={items.filter(item => item.batchNumberEnabled).length} icon={<Barcode size={20} />} color="amber" />
         <StatCard label="Stock Limits" value={items.filter(item => Number(item.maxStockLevel) > 0 || Number(item.minStockLevel) > 0).length} icon={<ShieldCheck size={20} />} color="rose" />
-      </section>
-
-      <section className="card p-4">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(260px,1fr)_minmax(220px,0.6fr)_auto] lg:items-end">
-          <RecordSearchFilter
-            label={`${config.noun} Search`}
-            records={items}
-            value={recordFilterIds}
-            onChange={setRecordFilterIds}
-            getLabel={item => `${item.itemCode || ''} - ${item.itemName || ''} - ${gstLabel(item.gst)}`}
-            placeholder={`All ${config.noun}s`}
-          />
-          <ExcelFilter
-            label="GST / HSN"
-            options={gstFilterOptions}
-            value={gstFilterIds}
-            onChange={setGstFilterIds}
-            placeholder="All GST / HSN"
-          />
-          <button type="button" className="btn-secondary h-[42px] px-6" onClick={() => { setRecordFilterIds(null); setGstFilterIds(null) }}>
-            <RotateCcw size={15} /> Reset
-          </button>
-        </div>
       </section>
 
       {loading ? <Spinner size="lg" /> : (
         <section className="record-table-card card overflow-hidden">
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full min-w-[1220px] text-left">
+            <table className="w-full min-w-[1220px] text-left excel-table" data-print-ids={filteredItems.map(i => i.id).join(',')}>
               <thead className="table-head">
                 <tr>
-                  {['Item', 'Item Name', 'GST / HSN', 'Unit', 'Stock Limits', 'Batch No.', 'Status', 'Actions'].map(header => (
-                    <th key={header} className="table-th">{header}</th>
+                  {[
+                    ['Item Code', 'itemCode'],
+                    ['Item Name', 'itemName'],
+                    ['Description', 'description'],
+                    ['Unit', 'unit.unitCode'],
+                    ['GST / HSN', 'gst.hsnCode'],
+                    ['Min Stock', 'minStockLevel'],
+                    ['Max Stock', 'maxStockLevel'],
+                    ['Batch', 'batchNumberEnabled'],
+                    ['Status', 'status'],
+                    ['Actions']
+                  ].map(([header, field]) => (
+                    <th key={header} className="table-th">
+                      <div className="flex items-center gap-2">
+                        {field && field !== 'status' && (
+                          <>
+                            <SortableHeader label={header} sortKey={field} sortConfig={sortConfig} onSort={requestSort} />
+                            <ExcelColumnFilter
+                              field={field}
+                              label={header}
+                              data={field === 'itemCode' || field === 'itemName' ? (filterDataSources[field] || items) : filteredItems}
+                              value={
+                                field === 'itemCode' ? codeFilter :
+                                field === 'itemName' ? nameFilter :
+                                null
+                              }
+                              onChange={(f) => {
+                                if (field === 'itemCode') setCodeFilter(f.values || null)
+                                else if (field === 'itemName') setNameFilter(f.values || null)
+                              }}
+                              onSort={(col, dir) => requestSort(col === 'itemCode' ? 'itemCode' : col === 'itemName' ? 'itemName' : col)}
+                              currentSort={sortConfig?.direction}
+                            />
+                          </>
+                        )}
+                        {(!field || field === 'status') && <span className="text-[10px] font-bold uppercase">{header}</span>}
+                      </div>
+                    </th>
                   ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 bg-white dark:divide-white/5 dark:bg-[#141922]">
                 {!pagination.pageRecords.length ? (
-                  <tr><td colSpan={8}><Empty message={`No ${config.noun.toLowerCase()} records found`} /></td></tr>
+                  <tr><td colSpan={10}><Empty message={`No ${config.noun.toLowerCase()} records found`} color="slate" /></td></tr>
                 ) : pagination.pageRecords.map(item => (
                   <tr key={item.id} data-record-id={item.id} className="transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.03]">
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-slate-400 dark:border-white/10 dark:bg-white/5">
-                          {item.imageUrl ? <img src={item.imageUrl} alt="" className="h-full w-full object-cover" /> : <ImageIcon size={17} />}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-300">{item.itemCode}</p>
-                          <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">{normalizeType(item.itemType)}</p>
-                        </div>
-                      </div>
+                    <td className="px-4 py-3">
+                      <p className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-300">{item.itemCode}</p>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">{normalizeType(item.itemType)}</p>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-3">
                       <p className="text-xs font-black uppercase text-slate-950 dark:text-white">{item.itemName}</p>
-                      <p className="mt-1 max-w-[260px] truncate text-[10px] font-semibold text-slate-500">{item.description || 'No description'}</p>
                     </td>
-                    <td className="px-6 py-4">
-                      <p className="text-xs font-black uppercase text-slate-950 dark:text-white">{item.gst?.hsnCode || item.gst?.rateName || 'No GST'}</p>
-                      <p className="mt-1 max-w-[260px] truncate text-[10px] font-bold uppercase tracking-wider text-slate-500">{item.gst ? `${item.gst?.hsnName || item.gst?.rateName || ''} / IGST ${item.gst?.igstRate ?? item.gst?.rate ?? 0}%` : 'GST not mapped'}</p>
+                    <td className="px-4 py-3">
+                      <p className="max-w-[200px] truncate text-[10px] font-semibold text-slate-500">{item.description || ''}</p>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-3">
                       <p className="text-xs font-black uppercase text-slate-700 dark:text-slate-200">{item.unit?.unitCode || '-'}</p>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">{item.unit?.unitName || 'Unit'}</p>
                     </td>
-                    <td className="px-6 py-4">
-                      <p className="text-xs font-black text-slate-950 dark:text-white">Min {formatNumber(item.minStockLevel)}</p>
-                      <p className="mt-1 text-xs font-black text-slate-950 dark:text-white">Max {formatNumber(item.maxStockLevel)}</p>
+                    <td className="px-4 py-3">
+                      <p className="text-xs font-black uppercase text-slate-950 dark:text-white">{item.gst?.hsnCode || item.gst?.rateName || '-'}</p>
                     </td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wider ${item.batchNumberEnabled ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-200' : 'bg-slate-100 text-slate-500 dark:bg-white/5 dark:text-slate-400'}`}>
-                        <Barcode size={12} /> {item.batchNumberEnabled ? 'Yes' : 'No'}
+                    <td className="px-4 py-3">
+                      <p className="text-xs font-black text-slate-950 dark:text-white">{formatNumber(item.minStockLevel)}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="text-xs font-black text-slate-950 dark:text-white">{formatNumber(item.maxStockLevel)}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${item.batchNumberEnabled ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-200' : 'bg-slate-100 text-slate-500 dark:bg-white/5 dark:text-slate-400'}`}>
+                        {item.batchNumberEnabled ? 'Yes' : 'No'}
                       </span>
-                      {item.defaultBatchNo && <p className="mt-2 text-[10px] font-black uppercase text-slate-500">{item.defaultBatchNo}</p>}
                     </td>
-                    <td className="px-6 py-4"><Badge status="ACTIVE" /></td>
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex justify-end gap-2">
-                        {item.batchNumberEnabled && (
-                          <button type="button" onClick={() => handlePrintBatchLabel(item)} className="btn-secondary px-4 py-2 text-[10px] font-black uppercase" title="Print Batch Label">
-                            <Printer size={14} /> Print
-                          </button>
-                        )}
-                        <button type="button" onClick={() => openEdit(item)} className="btn-secondary px-4 py-2 text-[10px] font-black uppercase">Edit</button>
-                        {isAdmin && (
-                          <button type="button" onClick={() => remove(item)} className="btn-danger-icon" title="Delete item">
-                            <Trash2 size={14} />
-                          </button>
-                        )}
+                    <td className="px-4 py-3"><Badge status="ACTIVE" /></td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex justify-end gap-1">
+                        <button type="button" onClick={() => openEdit(item)} className="btn-secondary px-2 py-1.5" title="Edit item">
+                          <Pencil size={14} />
+                        </button>
+                        <button type="button" onClick={() => remove(item)} className="btn-danger-icon" title="Delete item">
+                          <Trash2 size={14} />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -522,17 +579,20 @@ export default function ItemCategoryPage({ configKey }) {
           <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-5 dark:border-white/10 dark:bg-white/[0.03]">
             <FormRow cols={2}>
               <div>
-                <label className="label">Item Type</label>
-                <input className="input-field font-black uppercase" readOnly value={normalizeType(config.type)} />
+                <label className="label">{config.noun} Name *</label>
+                <input className="input-field font-black uppercase" value={form.itemName} onChange={event => setField('itemName', event.target.value.toUpperCase())} placeholder={`Enter ${config.noun.toLowerCase()} name`} />
               </div>
               <div>
                 <label className="label">Item Code</label>
-                <input className="input-field font-black uppercase tracking-wider" value={form.itemCode} onChange={event => setField('itemCode', event.target.value.toUpperCase())} placeholder={config.codeHint} />
+                <input className={`input-field font-black uppercase tracking-wider ${form.itemCode && existingCodes.has(form.itemCode) ? 'border-red-400 dark:border-red-500' : ''}`} value={form.itemCode} onChange={event => setField('itemCode', event.target.value.toUpperCase())} placeholder={config.codeHint} />
+                {form.itemCode && existingCodes.has(form.itemCode) && (
+                  <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-red-500">⚠ This item code already exists!</p>
+                )}
               </div>
             </FormRow>
             <div className="mt-4">
-              <label className="label">{config.noun} Name *</label>
-              <input className="input-field font-black uppercase" value={form.itemName} onChange={event => setField('itemName', event.target.value.toUpperCase())} placeholder={`Enter ${config.noun.toLowerCase()} name`} />
+              <label className="label">Description / Specification</label>
+              <textarea className="input-field min-h-[80px]" value={form.description} onChange={event => setField('description', event.target.value)} placeholder="Technical details, specification, usage, grade..." />
             </div>
           </div>
 
@@ -546,7 +606,7 @@ export default function ItemCategoryPage({ configKey }) {
             />
             <SearchableSelect
               label="Default GST / HSN"
-              options={[{ label: 'No GST', value: '' }, ...gstRates.map(gst => ({ label: gstLabel(gst), value: gst.id }))]}
+              options={[{ label: 'No GST', value: 'NO_GST' }, ...gstRates.map(gst => ({ label: gstLabel(gst), value: gst.id }))]}
               value={form.gstId}
               onChange={value => setField('gstId', value)}
               placeholder="Select GST / HSN..."
@@ -565,27 +625,19 @@ export default function ItemCategoryPage({ configKey }) {
           </FormRow>
 
           <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <FormRow cols={2}>
-              <div>
-                <label className="label">Batch Number Required</label>
-                <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#0b1018]">
-                  {[{ label: 'Yes', value: true }, { label: 'No', value: false }].map(option => (
-                    <button
-                      key={option.label}
-                      type="button"
-                      onClick={() => setField('batchNumberEnabled', option.value)}
-                      className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl text-xs font-black uppercase tracking-widest transition ${form.batchNumberEnabled === option.value ? 'bg-blue-600 text-white shadow-[0_10px_25px_rgba(37,99,235,0.25)]' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10'}`}
-                    >
-                      <Barcode size={14} /> {option.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <label className="label">Default Batch No.</label>
-                <input className="input-field font-black uppercase" value={form.defaultBatchNo} onChange={event => setField('defaultBatchNo', event.target.value.toUpperCase())} placeholder="Optional default batch no." />
-              </div>
-            </FormRow>
+            <label className="label">Batch Number Required</label>
+            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#0b1018]">
+              {[{ label: 'Yes', value: true }, { label: 'No', value: false }].map(option => (
+                <button
+                  key={option.label}
+                  type="button"
+                  onClick={() => setField('batchNumberEnabled', option.value)}
+                  className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl text-xs font-black uppercase tracking-widest transition ${form.batchNumberEnabled === option.value ? 'bg-blue-600 text-white shadow-[0_10px_25px_rgba(37,99,235,0.25)]' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10'}`}
+                >
+                  <Barcode size={14} /> {option.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-4 dark:border-white/10 dark:bg-white/[0.03]">
@@ -600,24 +652,19 @@ export default function ItemCategoryPage({ configKey }) {
                 </button>
               )}
             </div>
-            <label className="flex min-h-[150px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-3xl border border-dashed border-slate-300 bg-white text-center transition hover:border-blue-400 hover:bg-blue-50/60 dark:border-white/10 dark:bg-[#0b1018] dark:hover:border-cyan-300/40 dark:hover:bg-cyan-400/5">
+            <label className="flex min-h-[80px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-3xl border border-dashed border-slate-300 bg-white text-center transition hover:border-blue-400 hover:bg-blue-50/60 dark:border-white/10 dark:bg-[#0b1018] dark:hover:border-cyan-300/40 dark:hover:bg-cyan-400/5">
               {form.imageUrl ? (
-                <img src={form.imageUrl} alt="Item preview" className="h-40 w-full object-contain p-3" />
+                <img src={form.imageUrl} alt="Item preview" className="h-20 w-full object-contain p-3" />
               ) : (
-                <span className="flex flex-col items-center gap-3 p-6">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-600 dark:border-cyan-300/20 dark:bg-cyan-300/10 dark:text-cyan-200">
-                    <Upload size={20} />
+                <span className="flex flex-col items-center gap-2 p-3">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-600 dark:border-cyan-300/20 dark:bg-cyan-300/10 dark:text-cyan-200">
+                    <Upload size={16} />
                   </span>
-                  <span className="text-xs font-black uppercase tracking-widest text-slate-600 dark:text-slate-300">Upload Item Image</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-300">Upload Item Image</span>
                 </span>
               )}
               <input type="file" accept="image/*" className="hidden" onChange={event => handleImageSelect(event.target.files?.[0])} />
             </label>
-          </div>
-
-          <div>
-            <label className="label">Description / Specification</label>
-            <textarea className="input-field min-h-[110px]" value={form.description} onChange={event => setField('description', event.target.value)} placeholder="Technical details, specification, usage, grade..." />
           </div>
 
           <div className="flex justify-end gap-3 border-t border-slate-200 pt-6 dark:border-white/10">

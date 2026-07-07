@@ -1,4 +1,5 @@
 import { Children, Fragment, cloneElement, isValidElement, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { X, Download, Upload, Printer, Trash2, Edit3, Filter, Search, ChevronDown, AlertCircle, CalendarDays, Clock, ArrowUpDown, ArrowUp, ArrowDown, Lock, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -2029,10 +2030,10 @@ export function Modal({ open, onClose, title, children, size = 'md', autoFocusFi
   const isFull = size === 'full';
   const framePadding = isFull
     ? 'px-2 py-2 sm:px-3 sm:py-3 lg:px-4 lg:py-4'
-    : 'px-3 py-6 sm:px-5 sm:py-8 lg:px-8 lg:py-10';
+    : 'px-3 pb-6 pt-0 sm:px-5 sm:pb-8 sm:pt-0 lg:px-8 lg:pb-10 lg:pt-0';
   const frameHeight = isFull
     ? 'max-h-[calc(100vh-1rem)] sm:max-h-[calc(100vh-1.5rem)] lg:max-h-[calc(100vh-2rem)]'
-    : 'max-h-[calc(100vh-3rem)] sm:max-h-[calc(100vh-4rem)] lg:max-h-[calc(100vh-5rem)]';
+    : 'max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-3rem)] lg:max-h-[calc(100vh-4rem)]';
   const bodyClass = isFull
     ? 'custom-scrollbar min-h-0 max-h-[calc(100vh-5.5rem)] overflow-y-auto px-3 pb-4 pt-4 sm:max-h-[calc(100vh-6rem)] sm:px-5 sm:pb-5 sm:pt-5 lg:max-h-[calc(100vh-6.5rem)]'
     : 'custom-scrollbar min-h-0 max-h-[calc(100vh-8rem)] overflow-y-auto px-4 pb-7 pt-6 sm:max-h-[calc(100vh-9rem)] sm:px-6 sm:pb-9 sm:pt-8 lg:max-h-[calc(100vh-10rem)]';
@@ -2083,11 +2084,11 @@ export function Modal({ open, onClose, title, children, size = 'md', autoFocusFi
     }
   };
 
-  return (
-    <div className={`fixed inset-0 z-[1000] flex items-center justify-center overflow-hidden ${framePadding}`}>
+  return createPortal(
+    <div className={`fixed inset-0 z-[999] flex items-center justify-center overflow-y-auto ${framePadding}`} style={{ top: 0, left: 0, right: 0, bottom: 0 }}>
       <div 
         onClick={onClose}
-        className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[999] bg-slate-950/50 backdrop-blur-sm dark:bg-slate-950/80"
       />
       <div
         ref={modalRef}
@@ -2099,7 +2100,7 @@ export function Modal({ open, onClose, title, children, size = 'md', autoFocusFi
         onClick={(event) => event.stopPropagation()}
         className={`relative flex w-full ${widths[size]} ${frameHeight} flex-col overflow-hidden rounded-[24px] border border-slate-200/80 bg-white/95 shadow-[0_32px_120px_rgba(0,0,0,0.35)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#141922]/95`}
       >
-        <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-3 dark:border-white/10 sm:px-6 sm:py-4">
+        <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-3 dark:border-white/10 sm:px-6 sm:py-4 shrink-0">
           <h2 className="text-sm font-black uppercase tracking-[0.16em] text-slate-900 dark:text-white">{title}</h2>
           <button onClick={onClose} className="rounded-2xl border border-transparent p-2 text-slate-400 transition-colors hover:border-slate-200 hover:bg-slate-100 hover:text-slate-900 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white">
             <X size={18} />
@@ -2109,7 +2110,8 @@ export function Modal({ open, onClose, title, children, size = 'md', autoFocusFi
           {children}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -2203,7 +2205,7 @@ function PageHeaderClock() {
 }
 
 // Simple Page Header
-export function PageHeader({ title, subtitle, icon, actions, showClock = false, compact = true }) {
+export function PageHeader({ title, subtitle, icon, actions, showClock = false, compact = true, hideAutoStats = false }) {
   const location = useLocation();
   const hasAutoCsvTools = Boolean(getRouteCsvTemplate(location.pathname));
   const cleanedActions = cleanHeaderActions(actions);
@@ -2254,7 +2256,7 @@ export function PageHeader({ title, subtitle, icon, actions, showClock = false, 
           </div>
         )}
       </div>
-      {hasRecordEndpoint && <AutoRecordStats headerRef={headerRef} title={title} />}
+      {!hideAutoStats && hasRecordEndpoint && <AutoRecordStats headerRef={headerRef} title={title} />}
     </>
   );
 }

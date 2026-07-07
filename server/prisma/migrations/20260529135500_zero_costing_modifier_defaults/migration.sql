@@ -1,0 +1,6 @@
+ALTER TABLE "costing_jobs"
+  ALTER COLUMN "wastagePct" SET DEFAULT 0,
+  ALTER COLUMN "profitPct" SET DEFAULT 0,
+  ALTER COLUMN "designPct" SET DEFAULT 0,
+  ALTER COLUMN "holesPct" SET DEFAULT 0,
+  ALTER COLUMN "rejectionPct" SET DEFAULT 0;

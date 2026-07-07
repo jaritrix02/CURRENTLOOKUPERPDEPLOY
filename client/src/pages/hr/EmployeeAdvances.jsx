@@ -34,6 +34,8 @@ const getApprovedAmount = (advance) => {
   return Number.isFinite(approvedAmount) ? approvedAmount : 0
 }
 
+const getApprovedBy = (advance) => advance?.approvedBy || (advance?.status === 'APPROVED' ? 'HR / Admin' : '-')
+
 export default function EmployeeAdvances() {
   const { user } = useSelector(s => s.auth)
   const { canWrite, canExecute, canDeleteSingle, canDeleteMulti } = usePermissions('hr_advances')
@@ -286,6 +288,7 @@ export default function EmployeeAdvances() {
     { label: 'Status', key: 'status', align: 'center' },
     { label: 'Approval Date', key: adv => displayDate(getApprovalDate(adv)) },
   ]
+  const singleAdvancePrintColumns = advancePrintColumns.filter(column => !['Requested Amount', 'Approved Amount', 'Status', 'Approval Date'].includes(column.label))
 
   return (
     <div className="record-page-shell">
@@ -447,6 +450,26 @@ export default function EmployeeAdvances() {
 
       <Modal open={modal} onClose={() => setModal(false)} title={editing ? 'Revise Disbursement Audit' : 'Authorize Advance Disbursement'} size="xl" autoFocusFirst={false}>
         <div className="space-y-6 py-6">
+          {editing && (
+            <div className="grid grid-cols-1 gap-3 rounded-2xl border border-violet-200 bg-violet-50/80 p-4 dark:border-violet-500/20 dark:bg-violet-500/10 md:grid-cols-4">
+              <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
+                <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Requested Amount</p>
+                <p className="mt-1 text-sm font-black text-slate-900 dark:text-white">INR {Number(form.amount || 0).toLocaleString('en-IN')}</p>
+              </div>
+              <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
+                <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Approved Amount</p>
+                <p className="mt-1 text-sm font-black text-emerald-600 dark:text-emerald-300">INR {Number(form.approvedAmount || form.amount || 0).toLocaleString('en-IN')}</p>
+              </div>
+              <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
+                <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Status</p>
+                <div className="mt-1"><Badge status={form.status || 'PENDING'} /></div>
+              </div>
+              <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
+                <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Approved By</p>
+                <p className="mt-1 text-sm font-black text-slate-900 dark:text-white">{getApprovedBy(form)}</p>
+              </div>
+            </div>
+          )}
           {editing ? (
             <FormRow cols={2}>
               <div>
@@ -546,20 +569,8 @@ export default function EmployeeAdvances() {
               </div>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
                 <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Requested Amount</p>
-                  <p className="mt-1 text-sm font-black text-slate-900 dark:text-white">INR {Number(form.amount || 0).toLocaleString('en-IN')}</p>
-                </div>
-                <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Approved Amount</p>
-                  <p className="mt-1 text-sm font-black text-slate-900 dark:text-white">INR {Number(form.approvedAmount || form.amount || 0).toLocaleString('en-IN')}</p>
-                </div>
-                <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
                   <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Approval Date</p>
                   <p className="mt-1 text-sm font-black text-slate-900 dark:text-white">{displayDate(getApprovalDate(form))}</p>
-                </div>
-                <div className="rounded-xl border border-violet-100 bg-white/80 p-3 dark:border-white/10 dark:bg-gray-950/30">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Approved By</p>
-                  <p className="mt-1 text-sm font-black text-slate-900 dark:text-white">{form.approvedBy || '-'}</p>
                 </div>
               </div>
             </div>
@@ -623,20 +634,18 @@ export default function EmployeeAdvances() {
               <div className="flex flex-wrap gap-2">
                 {editing && form.status === 'PENDING' && canExecute && (
                   <>
-                    <button className="btn-secondary text-emerald-600 border-emerald-100 bg-emerald-50 hover:bg-emerald-600 hover:text-white" onClick={() => approve(editing)}>
+                    <button className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-500 bg-emerald-600 px-5 text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-500" onClick={() => approve(editing)}>
                       <ShieldCheck size={14} /> Approve
                     </button>
-                    <button className="btn-secondary text-rose-600 border-rose-100 bg-rose-50 hover:bg-rose-600 hover:text-white" onClick={() => decline(editing)}>
+                    <button className="inline-flex h-10 items-center gap-2 rounded-xl border border-rose-500 bg-rose-600 px-5 text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-rose-900/20 transition hover:bg-rose-500" onClick={() => decline(editing)}>
                       <XCircle size={14} /> Reject
                     </button>
                   </>
                 )}
               </div>
               <div className="flex justify-end gap-3">
-                <button className="btn-secondary" onClick={() => setModal(false)}>Cancel Action</button>
-                {(!editing || (canExecute && form.status === 'PENDING')) && (
-                  <button className="btn-primary px-12" onClick={save}>{editing ? 'Save Approval Amount' : 'Log Advance Request'}</button>
-                )}
+                <button className="btn-secondary" onClick={() => setModal(false)}>{editing ? 'Close' : 'Cancel Action'}</button>
+                {!editing && <button className="btn-primary px-12" onClick={save}>Log Advance Request</button>}
               </div>
             </div>
           </div>
@@ -670,11 +679,13 @@ export default function EmployeeAdvances() {
                 subtitle="Single advance request preview"
                 documentCode="HR-ADVANCE-LEDGER"
                 records={[printRecord]}
-                columns={advancePrintColumns}
+                columns={singleAdvancePrintColumns}
                 summary={[
                   { label: 'Employee', value: printRecord.employee?.name || '-' },
-                  { label: 'Requested', value: `INR ${Number(printRecord.amount || 0).toLocaleString('en-IN')}` },
+                  { label: 'Requested Amount', value: `INR ${Number(printRecord.amount || 0).toLocaleString('en-IN')}` },
+                  { label: 'Approved Amount', value: printRecord.status === 'APPROVED' ? `INR ${getApprovedAmount(printRecord).toLocaleString('en-IN')}` : '-' },
                   { label: 'Status', value: printRecord.status || '-' },
+                  { label: 'Approved By', value: getApprovedBy(printRecord) },
                 ]}
               />
             </div>

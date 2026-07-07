@@ -17,7 +17,10 @@ const httpServer = createServer(app);
 
 // ─── Socket.io Setup ─────────────────────────────────────────────────────────
 const io = new Server(httpServer, {
-  cors: { origin: process.env.CLIENT_URL, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] }
+  cors: {
+    origin: !process.env.CLIENT_URL || process.env.CLIENT_URL === '*' ? true : process.env.CLIENT_URL,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
+  }
 });
 
 io.on('connection', (socket) => {
@@ -59,6 +62,30 @@ app.use(auditMiddleware);
 // Health check must stay before the protected /api catch-all routes.
 app.get('/api/health', (req, res) => res.json({ status: 'OK', time: new Date() }));
 
+const realtimeMutationMethods = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+const shouldEmitRealtimeMutation = (req, res) => {
+  if (!req.originalUrl?.startsWith('/api/')) return false;
+  if (!realtimeMutationMethods.has(req.method)) return false;
+  if (res.statusCode >= 400) return false;
+  if (req.originalUrl.startsWith('/api/auth')) return false;
+  if (req.originalUrl.startsWith('/api/notifications')) return false;
+  if (/\/search(?:\?|$)/.test(req.originalUrl)) return false;
+  return true;
+};
+
+app.use((req, res, next) => {
+  res.on('finish', () => {
+    if (!shouldEmitRealtimeMutation(req, res)) return;
+    req.app.get('io')?.emit('records:updated', {
+      method: req.method,
+      path: req.originalUrl,
+      statusCode: res.statusCode,
+      at: new Date().toISOString()
+    });
+  });
+  next();
+});
+
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use('/api/auth',       require('./routes/auth'));
 app.use('/api', protect, apiPermissionGuard);
@@ -91,6 +118,7 @@ app.use('/api/purchase-returns', require('./routes/purchaseReturns'));
 app.use('/api/bom', require('./routes/bom'));
 app.use('/api/manufacturing', require('./routes/workOrders'));
 app.use('/api/dashboard', require('./routes/dashboard'));
+app.use('/api/item-categories', require('./routes/itemCategories'));
 app.use('/api/reports', require('./routes/reports'));
 app.use('/api/salary', require('./routes/salary'));
 app.use('/api/tasks', require('./routes/tasks'));

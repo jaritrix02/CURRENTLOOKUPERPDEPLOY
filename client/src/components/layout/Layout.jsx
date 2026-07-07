@@ -144,7 +144,9 @@ export default function Layout() {
       scheduleRefresh()
     }
 
+    window.addEventListener('nexuserp:records-mutated', handleLocalMutation)
     window.addEventListener('nexuserp:mutation', handleLocalMutation)
+    window.addEventListener('nexuserp:soft-refresh', handleLocalMutation)
     import('../../services/socket').then(({ socket }) => {
       if (cancelled) return
       socketRef = socket
@@ -152,7 +154,9 @@ export default function Layout() {
     })
     return () => {
       cancelled = true
+      window.removeEventListener('nexuserp:records-mutated', handleLocalMutation)
       window.removeEventListener('nexuserp:mutation', handleLocalMutation)
+      window.removeEventListener('nexuserp:soft-refresh', handleLocalMutation)
       socketRef?.offAny(handleSocketEvent)
       if (refreshTimerRef.current) window.clearTimeout(refreshTimerRef.current)
     }

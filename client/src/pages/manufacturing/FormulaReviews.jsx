@@ -6,6 +6,7 @@ import { GitCompareArrows, SearchX } from 'lucide-react';
 
 const normalizeItems = (snapshot) => (snapshot?.items || []).map((item, index) => ({
   id: item.id || item.itemId || `${item.itemCode || 'item'}-${index}`,
+  itemId: item.itemId || item.item?.id || '',
   name: item.itemName || item.item?.itemName || '-',
   code: item.itemCode || item.item?.itemCode || '-',
   qty: Number(item.qty || 0),
@@ -14,6 +15,7 @@ const normalizeItems = (snapshot) => (snapshot?.items || []).map((item, index) =
 
 const FormulaReviews = () => {
   const [reviews, setReviews] = useState([]);
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [recordFilterIds, setRecordFilterIds] = useState(null);
   const [selectedReview, setSelectedReview] = useState(null);
@@ -21,8 +23,12 @@ const FormulaReviews = () => {
   const fetchReviews = async () => {
     setLoading(true);
     try {
-      const res = await api.get('/manufacturing/formula-reviews');
-      setReviews(res.data.data || []);
+      const [reviewsRes, productsRes] = await Promise.all([
+        api.get('/manufacturing/formula-reviews'),
+        api.get('/products').catch(() => ({ data: { data: [] } }))
+      ]);
+      setReviews(reviewsRes.data.data || []);
+      setProducts(productsRes.data?.data || []);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Formula review records load nahi hue');
     } finally {
@@ -33,6 +39,17 @@ const FormulaReviews = () => {
   useEffect(() => {
     fetchReviews();
   }, []);
+
+  const stockByItemId = useMemo(() => {
+    const map = new Map();
+    products.forEach(p => {
+      if (!p.itemId) return;
+      map.set(String(p.itemId), (map.get(String(p.itemId)) || 0) + Number(p.quantity || 0));
+    });
+    return map;
+  }, [products]);
+
+  const getStockForItem = (itemId) => Number(stockByItemId.get(String(itemId)) || 0);
 
   const filteredReviews = useMemo(() => {
     if (recordFilterIds === null) return reviews;
@@ -56,19 +73,28 @@ const FormulaReviews = () => {
           <thead>
             <tr className="border-b border-border text-[10px] font-black uppercase tracking-widest text-muted-foreground">
               <th className="py-3">Raw Material</th>
+              <th className="py-3 text-right">Stock</th>
               <th className="py-3 text-right">Qty</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {normalizeItems(snapshot).map(item => (
-              <tr key={item.id}>
-                <td className="py-3 pr-3">
-                  <p className="text-xs font-black uppercase text-foreground">{item.name}</p>
-                  <p className="text-[10px] font-bold uppercase text-muted-foreground">{item.code}</p>
-                </td>
-                <td className="py-3 text-right text-xs font-black text-foreground">{item.qty} {item.unit}</td>
-              </tr>
-            ))}
+            {normalizeItems(snapshot).map(item => {
+              const stock = getStockForItem(item.itemId);
+              return (
+                <tr key={item.id}>
+                  <td className="py-3 pr-3">
+                    <p className="text-xs font-black uppercase text-foreground">{item.name}</p>
+                    <p className="text-[10px] font-bold uppercase text-muted-foreground">{item.code}</p>
+                  </td>
+                  <td className="py-3 text-right text-xs font-black">
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${stock > 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'}`}>
+                      {stock.toFixed(3)}
+                    </span>
+                  </td>
+                  <td className="py-3 text-right text-xs font-black text-foreground">{item.qty} {item.unit}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -107,7 +133,7 @@ const FormulaReviews = () => {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-border/50">
                 {filteredReviews.length === 0 ? (
                   <tr>
                     <td colSpan={9}>
@@ -121,34 +147,34 @@ const FormulaReviews = () => {
                     </td>
                   </tr>
                 ) : pagination.pageRecords.map(review => (
-                  <tr key={review.id} data-record-id={review.id} className="transition-colors hover:bg-muted/50">
-                    <td className="table-td">
+                  <tr key={review.id} data-record-id={review.id} className="transition-colors hover:bg-muted/50 border-b border-border">
+                    <td className="table-td py-5">
                       <div className="font-mono text-xs font-black text-primary">{review.workOrder?.woNo || '-'}</div>
                       <div className="text-[10px] font-bold uppercase text-muted-foreground">{review.workOrder?.requestDepartment || 'GENERAL'}</div>
                     </td>
-                    <td className="table-td">
+                    <td className="table-td py-5">
                       <div className="text-xs font-black uppercase text-foreground">{review.reviewedByName || '-'}</div>
                       <div className="text-[10px] font-bold uppercase text-muted-foreground">Lab checker</div>
                     </td>
-                    <td className="table-td text-xs font-black uppercase text-muted-foreground">{review.previousSnapshot?.productName || review.workOrder?.bom?.productName || '-'}</td>
-                    <td className="table-td text-xs font-black uppercase text-foreground">{review.approvedSnapshot?.productName || '-'}</td>
-                    <td className="table-td">
+                    <td className="table-td py-5 text-xs font-black uppercase text-muted-foreground">{review.previousSnapshot?.productName || review.workOrder?.bom?.productName || '-'}</td>
+                    <td className="table-td py-5 text-xs font-black uppercase text-foreground">{review.approvedSnapshot?.productName || '-'}</td>
+                    <td className="table-td py-5">
                       <span className="rounded-full bg-muted px-3 py-1 text-[10px] font-black uppercase text-muted-foreground">
                         {review.revisionBefore} {'->'} {review.revisionAfter}
                       </span>
                     </td>
-                    <td className="table-td">
+                    <td className="table-td py-5">
                       <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase ${review.formulaChanged ? 'bg-amber-500/10 text-amber-500' : 'bg-emerald-500/10 text-emerald-500'}`}>
                         {review.formulaChanged ? 'Changed' : 'Same'}
                       </span>
                     </td>
-                    <td className="table-td">
+                    <td className="table-td py-5">
                       <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase ${review.status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'}`}>
                         {review.status}
                       </span>
                     </td>
-                    <td className="table-td text-xs font-bold text-muted-foreground">{review.createdAt?.split('T')[0]}</td>
-                    <td className="table-td">
+                    <td className="table-td py-5 text-xs font-bold text-muted-foreground">{review.createdAt?.split('T')[0]}</td>
+                    <td className="table-td py-5">
                       <button type="button" onClick={() => setSelectedReview(review)} className="btn-secondary h-9 px-4 text-[10px]">
                         Compare
                       </button>

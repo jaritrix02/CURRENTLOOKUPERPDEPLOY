@@ -131,6 +131,22 @@ export function SearchableSelect({
     return () => document.removeEventListener("mousedown", fn);
   }, [selectedOption, labelKey]);
 
+  // Auto-scroll active option into view — getBoundingClientRect for correct coords
+  useLayoutEffect(() => {
+    if (!isOpen || !dropdownRef.current || activeIndex < 0) return;
+    const container = dropdownRef.current.querySelector('.overflow-y-auto');
+    const el = dropdownRef.current.querySelector(`[data-index="${activeIndex}"]`);
+    if (!container || !el) return;
+    const cr = container.getBoundingClientRect();
+    const er = el.getBoundingClientRect();
+    const gap = 6;
+    if (er.top < cr.top) {
+      container.scrollTop -= (cr.top - er.top + gap);
+    } else if (er.bottom > cr.bottom) {
+      container.scrollTop += (er.bottom - cr.bottom + gap);
+    }
+  }, [activeIndex, isOpen]);
+
   useLayoutEffect(() => {
     if (!isOpen) return;
 
@@ -283,9 +299,9 @@ export function SearchableSelect({
             if (focusRef) focusRef.current = node;
           }}
           type="text"
-          className={`w-full rounded-lg border border-slate-200/80 bg-white/90 text-black shadow-sm outline-none transition-all placeholder-slate-400 group-hover:border-blue-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#0d121b] dark:text-white dark:group-hover:border-cyan-300/35 dark:focus:border-cyan-300/50 dark:focus:ring-cyan-300/10 ${
+          className={`w-full rounded-2xl border border-slate-200/80 bg-white/90 text-black shadow-sm outline-none transition-all placeholder-slate-400 group-hover:border-blue-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#0d121b] dark:text-white dark:group-hover:border-cyan-300/35 dark:focus:border-cyan-300/50 dark:focus:ring-cyan-300/10 ${
             minimal 
-              ? "px-3 py-1.5 text-xs" 
+              ? "px-4 py-2.5 pr-10 text-sm font-bold" 
               : "px-3 py-2 pr-10 text-xs font-semibold"
           }`}
           placeholder={placeholder}
@@ -323,13 +339,18 @@ export function SearchableSelect({
       {isOpen && typeof document !== 'undefined' && createPortal(
         <div
           ref={dropdownRef}
-          className="fixed z-[9999] overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 p-1 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-2xl dark:border-white/10 dark:bg-[#141922]/95 dark:ring-white/10"
+          className="fixed z-[9999999] overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 p-1 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/5 backdrop-blur-2xl dark:border-white/10 dark:bg-[#141922]/95 dark:ring-white/10"
           style={{ top: dropdownStyle.top, left: dropdownStyle.left, width: dropdownStyle.width }}
           onPointerDown={stopPortalEvent}
           onPointerUp={stopPortalEvent}
           onMouseDown={stopPortalEvent}
           onMouseUp={stopPortalEvent}
           onClick={stopPortalEvent}
+          onKeyDown={(e) => {
+            if (e.key === 'Tab') {
+              setIsOpen(false);
+            }
+          }}
         >
           <div className="overflow-y-auto custom-scrollbar" style={{ maxHeight: dropdownStyle.maxHeight }}>
             {visibleOptions.length > 0 ? (
@@ -356,6 +377,7 @@ export function SearchableSelect({
                 return (
                   <div
                     key={opt[valueKey]}
+                    data-index={index}
                     onPointerDown={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
