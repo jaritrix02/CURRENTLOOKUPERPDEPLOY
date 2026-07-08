@@ -1230,13 +1230,13 @@
 
 #root :is(.record-table-card, .table-container) thead th,
 #root .table-th {
-  font-size: 0.6rem !important;
-  padding: 4px 6px !important;
+  font-size: 0.7rem !important;
+  padding: 6px 10px !important;
 }
 
 #root :is(.record-table-card, .table-container) tbody td {
-  font-size: 0.68rem !important;
-  padding: 4px 6px !important;
+  font-size: 0.78rem !important;
+  padding: 6px 10px !important;
 }
 
 #root .page-header-actions :is(button, a, .header-action) {
