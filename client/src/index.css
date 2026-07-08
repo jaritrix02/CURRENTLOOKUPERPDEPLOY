@@ -1261,6 +1261,14 @@
   background: #101620 !important;
 }
 
+/* Sticky Actions column background */
+.excel-table td.sticky.right-0 {
+  background: #ffffff !important;
+}
+.dark .excel-table td.sticky.right-0 {
+  background: #141922 !important;
+}
+
 @media print {
   body {
     background: #fff !important;
