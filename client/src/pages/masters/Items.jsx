@@ -10,9 +10,11 @@ import {
   Columns,
   Database,
   Edit3,
+  Eye,
   Filter,
   Image as ImageIcon,
   Layers,
+  MoreHorizontal,
   Package,
   Plus,
   Printer,
@@ -750,7 +752,12 @@ const Items = () => {
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-[10px] font-black text-slate-600 dark:text-slate-300 uppercase tracking-wider rounded">{item.itemType?.replace(/_/g, ' ')}</span>
+                        <span className={'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ' + ({
+                          'RAW MATERIAL': 'bg-gray-500/20 text-gray-300 border-gray-500/30',
+                          'FINISHED GOODS': 'bg-green-500/20 text-green-300 border-green-500/30',
+                          'SEMI FINISHED': 'bg-blue-500/20 text-blue-300 border-blue-500/30',
+                          'CONSUMABLE': 'bg-orange-500/20 text-orange-300 border-orange-500/30',
+                        }[(item.itemType || '').replace(/_/g, ' ')] || 'bg-purple-500/20 text-purple-300 border-purple-500/30')}>{(item.itemType || '').replace(/_/g, ' ')}</span>
                       </td>
                       <td className="px-4 py-3 text-xs font-black text-slate-700 dark:text-slate-200">{item.unit?.unitCode || '-'}</td>
                       <td className="px-4 py-3 text-xs font-black text-slate-700 dark:text-slate-200">{item.minStockLevel ?? 0}</td>
@@ -761,15 +768,18 @@ const Items = () => {
                       </td>
                       <td className="px-4 py-3 text-[10px] font-black uppercase text-slate-500 dark:text-slate-400">{gstLabel(item.gst)}</td>
                       <td className="px-4 py-3">
-                        <span className={'inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-black uppercase ' + (item.batchNumberEnabled ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400')}>
-                          <Barcode size={10} /> {item.batchNumberEnabled ? 'Yes' : 'No'}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className={'inline-block w-2 h-2 rounded-full ' + (item.batchNumberEnabled ? 'bg-green-500' : 'bg-gray-500')} />
+                          <span className="text-xs font-medium text-[#F3F4F6]">{item.batchNumberEnabled ? 'Active' : 'Inactive'}</span>
+                        </div>
                       </td>
-                      <td className="px-4 py-3 text-right sticky right-0 z-10 bg-white dark:bg-[#141922]">
-                        <div className="flex justify-end gap-1.5">
-                          {item.batchNumberEnabled && <button onClick={() => handlePrintBatchLabel(item)} className="btn-secondary !h-8 !w-8 !p-0" title="Print Batch Label"><Printer size={13} /></button>}
-                          <button onClick={() => openEdit(item)} className="btn-secondary !h-8 !w-8 !p-0" title="Edit Item"><Edit3 size={13} /></button>
-                          <button onClick={() => remove(item)} className="btn-danger-icon" title="Delete Item"><Trash2 size={13} /></button>
+                      <td className="px-4 py-3 text-right sticky right-0 z-10 bg-[#161B22]">
+                        <div className="flex justify-end gap-1">
+                          <button onClick={() => {}} className="btn-ghost !h-8 !w-8 !p-0" title="View"><Eye size={15} /></button>
+                          <button onClick={() => openEdit(item)} className="btn-ghost !h-8 !w-8 !p-0" title="Edit Item"><Edit3 size={15} /></button>
+                          <div className="relative group">
+                            <button className="btn-ghost !h-8 !w-8 !p-0" title="More"><MoreHorizontal size={15} /></button>
+                          </div>
                         </div>
                       </td>
                     </tr>
