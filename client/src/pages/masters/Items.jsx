@@ -98,9 +98,9 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
 
   if (!open) return null
   return createPortal(
-    <div className="fixed inset-0 z-[999] flex justify-end">
+    <div className="fixed inset-0 z-[99999] flex items-center justify-center">
       <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm dark:bg-slate-950/80" onClick={onClose} />
-      <div className="relative flex h-full w-full max-w-[380px] flex-col border-l border-slate-200/80 bg-white shadow-[0_32px_120px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-[#141922]">
+      <div className="relative w-full max-w-[420px] rounded-2xl border border-slate-200/80 bg-white shadow-[0_32px_120px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-[#141922]">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5 dark:border-white/10">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white"><Columns size={16} /></span>
@@ -108,7 +108,7 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
           </div>
           <button onClick={onClose} className="rounded-md p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800"><X size={18} /></button>
         </div>
-        <div className="custom-scrollbar flex-1 space-y-2 overflow-y-auto px-5 py-4">
+        <div className="custom-scrollbar max-h-[60vh] space-y-2 overflow-y-auto px-5 py-4">
           <p className="mb-2 text-[9px] font-black uppercase tracking-widest text-gray-400">Toggle columns to show / hide</p>
           {columns.map(({ key, label, visible }) => (
             <button key={key} type="button" onClick={() => onToggle(key)}
