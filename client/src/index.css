@@ -1198,6 +1198,10 @@
   font-size: 14px;
 }
 
+.record-page-shell {
+  zoom: 0.72;
+}
+
 #root :is([class*="text-3xl"], [class*="text-2xl"]) {
   font-size: 0.85rem !important;
 }
