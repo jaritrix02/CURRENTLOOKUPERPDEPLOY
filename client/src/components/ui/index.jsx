@@ -2241,7 +2241,7 @@ export function PageHeader({ title, subtitle, icon, actions, showClock = false, 
           </div>
         </div>
         {(showClock || cleanedActions || hasAutoCsvTools || hasAutoDeleteSelection || hasRecordEndpoint) && (
-          <div className={`${compact ? 'gap-2' : 'gap-3'} flex w-full min-w-0 flex-wrap items-center justify-start xl:w-auto xl:flex-nowrap xl:justify-end`}>
+          <div className={`${compact ? 'gap-2' : 'gap-3'} flex w-full min-w-0 flex-wrap items-center justify-end xl:w-auto xl:flex-nowrap`}>
             {showClock && <PageHeaderClock />}
             {hasAutoDeleteSelection && <AutoTableDeleteSelection title={title} />}
             {(orderedActions.length > 0 || hasAutoCsvTools || hasRecordEndpoint) && (
