@@ -1211,7 +1211,11 @@
 }
 
 #root :is([class*="text-xs"], [class*="text-[12px]"], [class*="text-[11px]"]) {
-  font-size: 0.7rem !important;
+  font-size: 0.75rem !important;
+}
+
+#root .record-page-shell .text-xs {
+  font-size: 0.75rem !important;
 }
 
 #root :is([class*="text-[10px]"], [class*="text-[9px]"]) {
