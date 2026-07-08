@@ -1194,64 +1194,103 @@
   display: none;
 }
 
-/* ─── Table styling ────────────────────────────────────────────────────────── */
-.table {
-  font-family: "Segoe UI", Inter, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: .2px;
-  color: #F3F4F6;
-}
-.table td {
-  padding: 8px 12px;
-}
-.table th {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .4px;
-}
-
+/* ─── Enterprise Typography & Readability ─────────────────────────────────── */
+.table,
 .excel-table {
   width: 100%;
   border-collapse: collapse;
-  font-family: "Segoe UI", Inter, sans-serif;
+  font-family: "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-.excel-table thead th {
+/* ─── Table Header ─────────────────────────────────────────────────────────── */
+.excel-table thead th,
+.table-th {
   position: sticky;
   top: 0;
   z-index: 10;
   height: 44px;
-  padding: 0 12px;
-  background: #1F2937;
+  padding: 12px 16px;
+  background: #1A1F29;
   color: #F3F4F6;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   border-bottom: 1px solid #2D333B;
   text-align: left;
   white-space: nowrap;
 }
 
+/* ─── Table Body ───────────────────────────────────────────────────────────── */
 .excel-table tbody tr {
   height: 42px;
   transition: background 150ms ease;
+  background: #111827;
 }
-.excel-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+.excel-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.015); }
 .excel-table tbody tr:hover { background: rgba(37,99,235,0.08); }
 
 .excel-table tbody td {
-  padding: 8px 12px;
-  font-size: 13px;
+  padding: 10px 14px;
+  font-size: 14px;
   font-weight: 500;
   color: #F3F4F6;
-  border-bottom: 1px solid rgba(45,51,59,0.5);
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+  border-bottom: 1px solid rgba(45,51,59,0.3);
   vertical-align: middle;
-  letter-spacing: .2px;
 }
+
+/* Column minimum widths */
+.excel-table [data-col="itemCode"] { min-width: 140px; }
+.excel-table [data-col="itemName"] { min-width: 320px; }
+.excel-table [data-col="itemType"] { min-width: 150px; }
+.excel-table [data-col="unitCode"] { min-width: 90px; }
+.excel-table [data-col="minStockLevel"] { min-width: 110px; }
+.excel-table [data-col="maxStockLevel"] { min-width: 110px; }
+.excel-table [data-col="reorderLevel"] { min-width: 120px; }
+.excel-table [data-col="gst"] { min-width: 320px; }
+.excel-table [data-col="batchNumberEnabled"] { min-width: 120px; }
+
+/* ─── Badges & Pills ───────────────────────────────────────────────────────── */
+.excel-table tbody td .rounded-full {
+  height: 24px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 24px;
+  border-radius: 999px;
+}
+
+/* ─── Buttons ──────────────────────────────────────────────────────────────── */
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-ghost {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  font-family: "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Search Input ─────────────────────────────────────────────────────────── */
+.input-field {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ─── Secondary / Muted text colors ────────────────────────────────────────── */
+.text-secondary { color: #C9D1D9; }
+.text-muted { color: #9CA3AF; }
+.text-disabled { color: #6B7280; }
 
 #root {
   font-size: 14px;
@@ -1261,41 +1300,44 @@
   zoom: 0.52;
 }
 
-#root :is([class*="text-3xl"], [class*="text-2xl"]) {
-  font-size: 0.85rem !important;
+/* ─── Page Title ────────────────────────────────────────────────────────────── */
+.record-page-shell h1 {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
 }
 
-#root :is([class*="text-xl"], [class*="text-lg"]) {
-  font-size: 0.78rem !important;
+/* ─── Section Title ─────────────────────────────────────────────────────────── */
+.record-page-shell .section-title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
 }
 
-#root :is([class*="text-xs"], [class*="text-[12px]"], [class*="text-[11px]"]) {
-  font-size: 0.75rem !important;
+/* ─── Stat Widget Values ────────────────────────────────────────────────────── */
+#root :is([class*="text-2xl"]) {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
 }
 
-#root .record-page-shell .text-xs {
-  font-size: 0.75rem !important;
+#root :is([class*="text-lg"]) {
+  font-size: 0.95rem !important;
 }
 
-#root :is([class*="text-[10px]"], [class*="text-[9px]"]) {
-  font-size: 0.65rem !important;
+#root :is([class*="text-[10px]"]) {
+  font-size: 0.72rem !important;
 }
 
+/* ─── Buttons (global) ─────────────────────────────────────────────────────── */
 #root :is(.btn-primary, .btn-secondary, .input-field) {
-  font-size: 0.75rem !important;
-  padding: 4px 10px !important;
-  height: 30px !important;
-}
-
-#root :is(.record-table-card, .table-container) thead th,
-#root .table-th {
-  font-size: 0.7rem !important;
-  padding: 6px 10px !important;
-}
-
-#root :is(.record-table-card, .table-container) tbody td {
   font-size: 0.78rem !important;
-  padding: 6px 10px !important;
+  padding: 4px 12px !important;
+  height: 32px !important;
+}
+
+/* ─── Table overrides (keep minimal, let new .excel-table CSS win) ─────────── */
+#root .table-th {
+  font-size: 0.78rem !important;
+  padding: 6px 12px !important;
 }
 
 #root .page-header-actions :is(button, a, .header-action) {
