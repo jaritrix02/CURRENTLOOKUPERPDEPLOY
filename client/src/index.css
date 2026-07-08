@@ -1199,7 +1199,7 @@
 }
 
 .record-page-shell {
-  zoom: 0.75;
+  zoom: 0.52;
 }
 
 #root :is([class*="text-3xl"], [class*="text-2xl"]) {

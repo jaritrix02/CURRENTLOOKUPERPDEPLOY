@@ -2218,7 +2218,7 @@ export function PageHeader({ title, subtitle, icon, actions, showClock = false, 
 
   return (
     <>
-      <div ref={headerRef} className={`${compact ? 'mb-2 gap-3 pb-3' : 'mb-6 gap-5 pb-6'} flex flex-col justify-between border-b border-slate-200/80 dark:border-white/10 xl:flex-row xl:items-center`}>
+      <div ref={headerRef} className={`${compact ? 'mb-2 gap-3 pb-3' : 'mb-6 gap-5 pb-6'} flex flex-row items-center justify-between border-b border-slate-200/80 dark:border-white/10`}>
         <div className={`${compact ? 'gap-3' : 'gap-4'} flex min-w-0 flex-1 items-center`}>
           {icon && (
             <div className={`${compact ? 'h-11 w-11 rounded-xl' : 'h-14 w-14 rounded-2xl'} flex shrink-0 items-center justify-center border border-slate-200/80 bg-white/80 text-blue-600 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-violet-200`}>
@@ -2241,7 +2241,7 @@ export function PageHeader({ title, subtitle, icon, actions, showClock = false, 
           </div>
         </div>
         {(showClock || cleanedActions || hasAutoCsvTools || hasAutoDeleteSelection || hasRecordEndpoint) && (
-          <div className={`${compact ? 'gap-2' : 'gap-3'} flex w-full min-w-0 flex-wrap items-center justify-end xl:w-auto xl:flex-nowrap`}>
+          <div className={`${compact ? 'gap-2' : 'gap-3'} flex min-w-0 flex-wrap items-center justify-end`}>
             {showClock && <PageHeaderClock />}
             {hasAutoDeleteSelection && <AutoTableDeleteSelection title={title} />}
             {(orderedActions.length > 0 || hasAutoCsvTools || hasRecordEndpoint) && (
