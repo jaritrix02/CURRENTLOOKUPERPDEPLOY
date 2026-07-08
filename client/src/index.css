@@ -1243,6 +1243,21 @@
   font-size: 0.7rem !important;
 }
 
+/* Sticky checkbox column */
+.nexus-auto-select-cell {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 15 !important;
+  background: inherit !important;
+}
+.excel-table th.nexus-auto-select-cell {
+  background: #f1f5f9 !important;
+  z-index: 20 !important;
+}
+.dark .excel-table th.nexus-auto-select-cell {
+  background: #101620 !important;
+}
+
 @media print {
   body {
     background: #fff !important;

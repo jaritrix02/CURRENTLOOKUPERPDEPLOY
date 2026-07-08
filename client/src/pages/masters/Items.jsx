@@ -616,7 +616,7 @@ const Items = () => {
                       <ExcelColumnFilter field="batchNumberEnabled" label="Batch" data={items} value={colFilters.batches} onChange={(f) => setColFilters(prev => ({ ...prev, batches: f.values || null }))} />
                     </th>
                   )}
-                  {columnVisibility.actions && <th className="table-th text-right">Actions</th>}
+                  {columnVisibility.actions && <th className="table-th text-right sticky right-0 z-20 bg-slate-50/95 dark:bg-[#101620]/95">Actions</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 bg-white dark:divide-white/5 dark:bg-[#141922]">
@@ -655,7 +655,7 @@ const Items = () => {
                           <Barcode size={10} /> {item.batchNumberEnabled ? 'Yes' : 'No'}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3 text-right sticky right-0 z-10 bg-white dark:bg-[#141922]">
                         <div className="flex justify-end gap-1.5">
                           {item.batchNumberEnabled && <button onClick={() => handlePrintBatchLabel(item)} className="btn-secondary !h-8 !w-8 !p-0" title="Print Batch Label"><Printer size={13} /></button>}
                           <button onClick={() => openEdit(item)} className="btn-secondary !h-8 !w-8 !p-0" title="Edit Item"><Edit3 size={13} /></button>
