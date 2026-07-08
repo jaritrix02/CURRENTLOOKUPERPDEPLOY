@@ -230,7 +230,67 @@ const Items = () => {
     setColumnWidths(prev => ({ ...prev, [colKey]: maxWidth + 2 }))
   }
 
-  // ─── Apply freeze columns based on freezeCount ──────────────────────────
+  // ─── Column resize handles ──────────────────────────────────────────────────
+  useEffect(() => {
+    const table = document.querySelector('.excel-table')
+    if (!table) return
+    const headers = table.querySelectorAll('thead th')
+    let activeHandle = null
+    let startX = 0
+    let startWidth = 0
+
+    const onMouseMove = (e) => {
+      if (!activeHandle) return
+      const diff = e.clientX - startX
+      const newWidth = Math.max(50, startWidth + diff)
+      activeHandle.parentElement.style.width = newWidth + 'px'
+      activeHandle.parentElement.style.minWidth = newWidth + 'px'
+      activeHandle.parentElement.style.maxWidth = newWidth + 'px'
+      // Also set width on corresponding td's
+      const colIndex = Array.from(activeHandle.parentElement.parentElement.children).indexOf(activeHandle.parentElement)
+      table.querySelectorAll('tbody tr').forEach(row => {
+        const cell = row.children[colIndex]
+        if (cell) {
+          cell.style.width = newWidth + 'px'
+          cell.style.minWidth = newWidth + 'px'
+          cell.style.maxWidth = newWidth + 'px'
+        }
+      })
+    }
+
+    const onMouseUp = () => {
+      activeHandle = null
+      document.removeEventListener('mousemove', onMouseMove)
+      document.removeEventListener('mouseup', onMouseUp)
+      document.body.style.cursor = ''
+      document.body.style.userSelect = ''
+    }
+
+    headers.forEach(th => {
+      if (th.querySelector('.resize-handle')) return
+      const handle = document.createElement('div')
+      handle.className = 'resize-handle'
+      handle.style.cssText = 'position:absolute;top:0;right:0;bottom:0;width:5px;cursor:col-resize;z-index:30;'
+      th.style.position = 'relative'
+      th.appendChild(handle)
+      handle.addEventListener('mousedown', (e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        activeHandle = handle
+        startX = e.clientX
+        startWidth = th.getBoundingClientRect().width
+        document.addEventListener('mousemove', onMouseMove)
+        document.addEventListener('mouseup', onMouseUp)
+        document.body.style.cursor = 'col-resize'
+        document.body.style.userSelect = 'none'
+      })
+    })
+
+    return () => {
+      document.removeEventListener('mousemove', onMouseMove)
+      document.removeEventListener('mouseup', onMouseUp)
+    }
+  }, [items, columnVisibility, freezeCount, showFilters, showSort])
   useEffect(() => {
     const table = document.querySelector('.excel-table')
     if (!table) return
