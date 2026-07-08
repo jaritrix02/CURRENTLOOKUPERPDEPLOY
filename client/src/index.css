@@ -1248,7 +1248,10 @@
   position: sticky !important;
   left: 0 !important;
   z-index: 15 !important;
-  background: inherit !important;
+  background: #ffffff !important;
+}
+.dark .nexus-auto-select-cell {
+  background: #141922 !important;
 }
 .excel-table th.nexus-auto-select-cell {
   background: #f1f5f9 !important;
