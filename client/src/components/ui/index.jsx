@@ -2088,7 +2088,7 @@ export function Modal({ open, onClose, title, children, size = 'md', autoFocusFi
     <div className={`fixed inset-0 z-[999] flex items-center justify-center overflow-y-auto ${framePadding}`} style={{ top: 0, left: 0, right: 0, bottom: 0 }}>
       <div 
         onClick={onClose}
-          className="fixed inset-0 z-[999] bg-slate-950/50 backdrop-blur-sm dark:bg-slate-950/80"
+          className="fixed inset-0 z-[999] bg-slate-950/50 dark:bg-slate-950/80"
       />
       <div
         ref={modalRef}
@@ -2347,7 +2347,7 @@ export function SortableHeader({ label, sortKey, sortConfig, onSort, className =
       className={`group inline-flex w-full items-center gap-1.5 text-[10px] font-black uppercase tracking-widest transition-colors ${justify} ${active ? 'text-blue-600 dark:text-cyan-300' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'} ${className}`}
     >
       <span>{label}</span>
-      <Icon size={12} className={active ? 'opacity-100' : 'opacity-45 group-hover:opacity-100'} />
+      <Icon size={12} className={active ? 'opacity-100 ml-auto' : 'hidden'} />
     </button>
   );
 }
