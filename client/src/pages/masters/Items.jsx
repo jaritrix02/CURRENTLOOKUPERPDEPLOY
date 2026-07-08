@@ -84,7 +84,7 @@ const gstLabel = (gst) => {
 const SECTION_TITLE = 'flex items-center gap-2 text-[10px] font-black text-indigo-600 uppercase tracking-[0.2em] border-b pb-3 dark:border-gray-800'
 
 // ─── Right-side slide-over for column visibility ────────────────────────────────
-function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
+function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset, freezeCount, onFreezeChange }) {
   useEffect(() => {
     if (!open) return
     const onKey = (e) => { if (e.key === 'Escape') onClose() }
@@ -121,6 +121,23 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
             </button>
           ))}
           </div>
+        </div>
+        <div className="border-t border-slate-200 px-5 py-3 dark:border-white/10">
+          <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">Freeze columns</label>
+          <select value={freezeCount} onChange={e => onFreezeChange(Number(e.target.value))}
+            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold text-slate-700 focus:border-indigo-400 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-slate-200">
+            <option value={0}>None</option>
+            <option value={1}>1 column (Checkbox)</option>
+            <option value={2}>2 columns (+ Item Code)</option>
+            <option value={3}>3 columns (+ Item Name)</option>
+            <option value={4}>4 columns (+ Type)</option>
+            <option value={5}>5 columns (+ Unit)</option>
+            <option value={6}>6 columns (+ Min Stock)</option>
+            <option value={7}>7 columns (+ Max Stock)</option>
+            <option value={8}>8 columns (+ Reorder)</option>
+            <option value={9}>9 columns (+ GST)</option>
+            <option value={10}>10 columns (+ Batch)</option>
+          </select>
         </div>
         <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-6 py-4 dark:border-white/10">
           <button onClick={onReset} className="text-[10px] font-black uppercase tracking-widest text-gray-500 transition hover:text-rose-600">Reset</button>
@@ -162,6 +179,7 @@ const Items = () => {
   })
   const [columnWidths, setColumnWidths] = useState({})
   const [pageSize, setPageSize] = useState(9999)
+  const [freezeCount, setFreezeCount] = useState(0)
 
   const columnRows = useMemo(() => ([
     { key: 'itemRegistry', label: 'Item Registry', visible: columnVisibility.itemRegistry },
@@ -207,6 +225,32 @@ const Items = () => {
     // +2px buffer for border
     setColumnWidths(prev => ({ ...prev, [colKey]: maxWidth + 2 }))
   }
+
+  // ─── Apply freeze columns based on freezeCount ──────────────────────────
+  useEffect(() => {
+    const table = document.querySelector('.excel-table')
+    if (!table) return
+    // Remove any existing freeze styles from all cells
+    table.querySelectorAll('thead th, tbody td').forEach(cell => {
+      cell.style.position = ''
+      cell.style.left = ''
+      cell.style.zIndex = ''
+    })
+    if (freezeCount <= 0) return
+
+    const rows = table.querySelectorAll('thead tr, tbody tr')
+    rows.forEach(row => {
+      const cells = row.querySelectorAll('th, td')
+      let cumWidth = 0
+      for (let i = 0; i < Math.min(freezeCount, cells.length); i++) {
+        const cell = cells[i]
+        cell.style.position = 'sticky'
+        cell.style.left = cumWidth + 'px'
+        cell.style.zIndex = i === 0 ? '20' : '15'
+        cumWidth += cell.getBoundingClientRect().width
+      }
+    })
+  }, [freezeCount])
 
   const load = async () => {
     setLoading(true)
@@ -695,6 +739,8 @@ const Items = () => {
         columns={columnRows}
         onToggle={(key) => setColumnVisibility(prev => ({ ...prev, [key]: !prev[key] }))}
         onReset={() => setColumnVisibility({ itemRegistry: true, type: true, unitStock: true, reorder: true, gst: true, batchNo: true, actions: true })}
+        freezeCount={freezeCount}
+        onFreezeChange={setFreezeCount}
       />
 
       {/* ─── Advance filter modal ─── */}
