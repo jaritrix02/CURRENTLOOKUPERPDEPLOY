@@ -2332,7 +2332,7 @@ export function useTableSort(records = [], initialSort = null) {
   return { sortedRecords, sortConfig, requestSort };
 }
 
-export function SortableHeader({ label, sortKey, sortConfig, onSort, className = '', align = 'left' }) {
+export function SortableHeader({ label, sortKey, sortConfig, onSort, className = '', align = 'left', showAllIcons = false }) {
   const active = sortConfig?.key === sortKey;
   const Icon = !active ? ArrowUpDown : sortConfig.direction === 'asc' ? ArrowUp : ArrowDown;
   const justify = align === 'right' ? 'justify-end' : align === 'center' ? 'justify-center' : 'justify-start';
@@ -2347,7 +2347,7 @@ export function SortableHeader({ label, sortKey, sortConfig, onSort, className =
       className={`group inline-flex w-full items-center gap-1.5 text-[10px] font-black uppercase tracking-widest transition-colors ${justify} ${active ? 'text-blue-600 dark:text-cyan-300' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'} ${className}`}
     >
       <span>{label}</span>
-      <Icon size={12} className={active ? 'opacity-100 ml-auto' : 'hidden'} />
+      <Icon size={12} className={(active || showAllIcons) ? 'opacity-100 ml-auto' : 'hidden'} />
     </button>
   );
 }

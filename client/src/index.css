@@ -1269,6 +1269,11 @@
   background: #141922 !important;
 }
 
+/* Hide column filter icons when filters are toggled off */
+.excel-table.hide-filters th > .relative.inline-flex.items-center {
+  display: none !important;
+}
+
 @media print {
   body {
     background: #fff !important;

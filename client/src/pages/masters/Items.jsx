@@ -4,10 +4,13 @@ import { useSearchParams } from 'react-router-dom'
 import {
   Activity,
   AlertTriangle,
+  ArrowUpDown,
   Barcode,
   Boxes,
+  Columns,
   Database,
   Edit3,
+  Filter,
   Image as ImageIcon,
   Layers,
   Package,
@@ -21,7 +24,6 @@ import {
   Trash2,
   Upload,
   X,
-  Columns,
 } from 'lucide-react'
 import api from '../../services/api'
 import toast from 'react-hot-toast'
@@ -180,6 +182,8 @@ const Items = () => {
   const [columnWidths, setColumnWidths] = useState({})
   const [pageSize, setPageSize] = useState(9999)
   const [freezeCount, setFreezeCount] = useState(0)
+  const [showFilters, setShowFilters] = useState(false)
+  const [showSort, setShowSort] = useState(false)
 
   const columnRows = useMemo(() => ([
     { key: 'itemRegistry', label: 'Item Registry', visible: columnVisibility.itemRegistry },
@@ -489,6 +493,8 @@ const Items = () => {
             <ExportButton onClick={handleExport} />
             <button className="btn-primary" onClick={openAdd}><Plus size={16} /> Add Item</button>
             <button className="btn-secondary" onClick={() => setColumnModal(true)} title="Column Selector"><Columns size={16} /></button>
+            <button className={'btn-secondary ' + (showFilters ? 'bg-indigo-100 dark:bg-indigo-500/20' : '')} onClick={() => setShowFilters(!showFilters)} title="Toggle Column Filters"><Filter size={16} /></button>
+            <button className={'btn-secondary ' + (showSort ? 'bg-indigo-100 dark:bg-indigo-500/20' : '')} onClick={() => setShowSort(!showSort)} title="Toggle Sort Icons"><ArrowUpDown size={16} /></button>
             <button className="btn-secondary" onClick={() => { setAdvanceDraft(advanceFilters); setAdvanceFilterOpen(true) }} title="Advance Filter"><SlidersHorizontal size={16} /></button>
           </>
         }
@@ -613,50 +619,50 @@ const Items = () => {
       {loading ? <Spinner size="lg" /> : (
         <section className="record-table-card card overflow-hidden">
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full min-w-[1200px] text-left excel-table">
+            <table className={'w-full min-w-[1200px] text-left excel-table' + (showFilters ? '' : ' hide-filters')}>
               <thead className="table-head">
                 <tr>
                   {columnVisibility.itemRegistry && (
                     <th className="table-th" data-col="itemCode" onDoubleClick={() => autoFitColumn('itemCode')}>
-                      <SortableHeader label="Item Code" sortKey="itemCode" sortConfig={sortConfig} onSort={requestSort} />
+                      <SortableHeader label="Item Code" sortKey="itemCode" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} />
                       <ExcelColumnFilter field="itemCode" label="Item Code" data={items} value={colFilters.codes} onChange={(f) => setColFilters(prev => ({ ...prev, codes: f.values || null }))} />
                     </th>
                   )}
                   {columnVisibility.itemRegistry && (
                     <th className="table-th" data-col="itemName" onDoubleClick={() => autoFitColumn('itemName')}>
-                      <SortableHeader label="Item Name" sortKey="itemName" sortConfig={sortConfig} onSort={requestSort} />
+                      <SortableHeader label="Item Name" sortKey="itemName" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} />
                       <ExcelColumnFilter field="itemName" label="Item Name" data={items} value={colFilters.names} onChange={(f) => setColFilters(prev => ({ ...prev, names: f.values || null }))} />
                     </th>
                   )}
                   {columnVisibility.type && (
                     <th className="table-th" data-col="itemType" onDoubleClick={() => autoFitColumn('itemType')}>
-                      <SortableHeader label="Type" sortKey="itemType" sortConfig={sortConfig} onSort={requestSort} />
+                      <SortableHeader label="Type" sortKey="itemType" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} />
                       <ExcelColumnFilter field="itemType" label="Type" data={items} value={colFilters.types} onChange={(f) => setColFilters(prev => ({ ...prev, types: f.values || null }))} />
                     </th>
                   )}
                   {columnVisibility.unitStock && (
                     <th className="table-th" data-col="unitCode" onDoubleClick={() => autoFitColumn('unitCode')}>
-                      <SortableHeader label="Unit" sortKey="unitCode" sortConfig={sortConfig} onSort={requestSort} />
+                      <SortableHeader label="Unit" sortKey="unitCode" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} />
                       <ExcelColumnFilter field="unit.unitCode" label="Unit" data={items} value={colFilters.units} onChange={(f) => setColFilters(prev => ({ ...prev, units: f.values || null }))} />
                     </th>
                   )}
-                  {columnVisibility.unitStock && <th className="table-th" data-col="minStockLevel" onDoubleClick={() => autoFitColumn('minStockLevel')}><SortableHeader label="Min Stock" sortKey="minStockLevel" sortConfig={sortConfig} onSort={requestSort} /></th>}
-                  {columnVisibility.unitStock && <th className="table-th" data-col="maxStockLevel" onDoubleClick={() => autoFitColumn('maxStockLevel')}><SortableHeader label="Max Stock" sortKey="maxStockLevel" sortConfig={sortConfig} onSort={requestSort} /></th>}
+                  {columnVisibility.unitStock && <th className="table-th" data-col="minStockLevel" onDoubleClick={() => autoFitColumn('minStockLevel')}><SortableHeader label="Min Stock" sortKey="minStockLevel" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} /></th>}
+                  {columnVisibility.unitStock && <th className="table-th" data-col="maxStockLevel" onDoubleClick={() => autoFitColumn('maxStockLevel')}><SortableHeader label="Max Stock" sortKey="maxStockLevel" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} /></th>}
                   {columnVisibility.reorder && (
                     <th className="table-th" data-col="reorderLevel" onDoubleClick={() => autoFitColumn('reorderLevel')}>
-                      <SortableHeader label="Reorder" sortKey="reorderLevel" sortConfig={sortConfig} onSort={requestSort} />
+                      <SortableHeader label="Reorder" sortKey="reorderLevel" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} />
                       <ExcelColumnFilter field="reorderLevel" label="Reorder" data={items} value={colFilters.reorders} onChange={(f) => setColFilters(prev => ({ ...prev, reorders: f.values || null }))} />
                     </th>
                   )}
                   {columnVisibility.gst && (
                     <th className="table-th" data-col="gst" onDoubleClick={() => autoFitColumn('gst')}>
-                      <SortableHeader label="GST" sortKey="gst" sortConfig={sortConfig} onSort={requestSort} />
+                      <SortableHeader label="GST" sortKey="gst" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} />
                       <ExcelColumnFilter field="gst.hsnCode" label="GST" data={items} value={colFilters.gsts} onChange={(f) => setColFilters(prev => ({ ...prev, gsts: f.values || null }))} />
                     </th>
                   )}
                   {columnVisibility.batchNo && (
                     <th className="table-th" data-col="batchNumberEnabled" onDoubleClick={() => autoFitColumn('batchNumberEnabled')}>
-                      <SortableHeader label="Batch" sortKey="batchNumberEnabled" sortConfig={sortConfig} onSort={requestSort} />
+                      <SortableHeader label="Batch" sortKey="batchNumberEnabled" sortConfig={sortConfig} onSort={requestSort} showAllIcons={showSort} />
                       <ExcelColumnFilter field="batchNumberEnabled" label="Batch" data={items} value={colFilters.batches} onChange={(f) => setColFilters(prev => ({ ...prev, batches: f.values || null }))} />
                     </th>
                   )}
