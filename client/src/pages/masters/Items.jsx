@@ -449,7 +449,7 @@ const Items = () => {
 
       {/* ─── Stat cards (single row, gradient per theme) ─── */}
       <div className="flex flex-wrap gap-2">
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-blue-500 to-indigo-500 dark:from-blue-800 dark:to-indigo-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-blue-500 to-indigo-500 dark:from-blue-800 dark:to-indigo-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Total Items</p>
@@ -460,7 +460,7 @@ const Items = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-emerald-500 to-green-500 dark:from-emerald-800 dark:to-green-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-emerald-500 to-green-500 dark:from-emerald-800 dark:to-green-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Raw Material</p>
@@ -471,7 +471,7 @@ const Items = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-amber-500 to-orange-500 dark:from-amber-800 dark:to-orange-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-amber-500 to-orange-500 dark:from-amber-800 dark:to-orange-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Finished Goods</p>
@@ -482,7 +482,7 @@ const Items = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-rose-500 to-pink-500 dark:from-rose-800 dark:to-pink-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-rose-500 to-pink-500 dark:from-rose-800 dark:to-pink-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Others Items</p>
@@ -493,7 +493,7 @@ const Items = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-indigo-500 to-purple-500 dark:from-indigo-800 dark:to-purple-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-indigo-500 to-purple-500 dark:from-indigo-800 dark:to-purple-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Filtered Items</p>
@@ -504,7 +504,7 @@ const Items = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-red-500 to-rose-500 dark:from-red-800 dark:to-rose-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-red-500 to-rose-500 dark:from-red-800 dark:to-rose-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Stock Alerts</p>
@@ -515,7 +515,7 @@ const Items = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-gray-500 to-slate-500 dark:from-gray-800 dark:to-slate-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-gray-500 to-slate-500 dark:from-gray-800 dark:to-slate-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Batch Type Yes</p>
@@ -526,7 +526,7 @@ const Items = () => {
             </div>
           </div>
         </div>
-        <div className="flex-1 min-w-[160px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-teal-500 to-cyan-500 dark:from-teal-800 dark:to-cyan-800">
+        <div className="flex-1 min-w-[130px] rounded-xl overflow-hidden shadow-sm bg-gradient-to-br from-teal-500 to-cyan-500 dark:from-teal-800 dark:to-cyan-800">
           <div className="flex items-center gap-2 p-2">
             <div>
               <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/80">Total Unique Party Count</p>

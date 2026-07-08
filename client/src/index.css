@@ -1199,11 +1199,11 @@
 }
 
 #root :is([class*="text-3xl"], [class*="text-2xl"]) {
-  font-size: 1rem !important;
+  font-size: 0.85rem !important;
 }
 
 #root :is([class*="text-xl"], [class*="text-lg"]) {
-  font-size: 0.85rem !important;
+  font-size: 0.78rem !important;
 }
 
 #root :is([class*="text-xs"], [class*="text-[12px]"], [class*="text-[11px]"]) {
