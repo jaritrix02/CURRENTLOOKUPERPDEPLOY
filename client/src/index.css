@@ -1194,6 +1194,65 @@
   display: none;
 }
 
+/* ─── Table styling ────────────────────────────────────────────────────────── */
+.table {
+  font-family: "Segoe UI", Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .2px;
+  color: #F3F4F6;
+}
+.table td {
+  padding: 8px 12px;
+}
+.table th {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.excel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Segoe UI", Inter, sans-serif;
+}
+
+.excel-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 44px;
+  padding: 0 12px;
+  background: #1F2937;
+  color: #F3F4F6;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  border-bottom: 1px solid #2D333B;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.excel-table tbody tr {
+  height: 42px;
+  transition: background 150ms ease;
+}
+.excel-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+.excel-table tbody tr:hover { background: rgba(37,99,235,0.08); }
+
+.excel-table tbody td {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #F3F4F6;
+  border-bottom: 1px solid rgba(45,51,59,0.5);
+  vertical-align: middle;
+  letter-spacing: .2px;
+}
+
 #root {
   font-size: 14px;
 }
