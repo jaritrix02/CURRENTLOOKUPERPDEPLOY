@@ -51,12 +51,14 @@ const blankForm = {
   itemType: 'RAW_MATERIAL',
   unitId: '',
   gstId: '',
+  itemCategory: '',
+  partyName: '',
   minStockLevel: 0,
   reorderLevel: 0,
   maxStockLevel: 0,
   batchNumberEnabled: true,
-  defaultBatchNo: '',
   imageUrl: '',
+  backImageUrl: '',
   description: '',
 }
 
@@ -501,6 +503,15 @@ const Items = () => {
     reader.readAsDataURL(file)
   }
 
+  const handleBackImageSelect = (file) => {
+    if (!file) return
+    if (!file.type?.startsWith('image/')) { toast.error('Please upload only image files'); return }
+    if (file.size > 2 * 1024 * 1024) { toast.error('Image must be less than 2MB'); return }
+    const reader = new FileReader()
+    reader.onload = event => setForm(current => ({ ...current, backImageUrl: event.target.result }))
+    reader.readAsDataURL(file)
+  }
+
   const save = async () => {
     const tid = toast.loading('Saving item data...')
     try {
@@ -510,7 +521,8 @@ const Items = () => {
         ...form, itemCode: form.itemCode || undefined, gstId: form.gstId || null,
         minStockLevel: Number(form.minStockLevel || 0), reorderLevel: Number(form.reorderLevel || 0),
         maxStockLevel: Number(form.maxStockLevel || 0), batchNumberEnabled: Boolean(form.batchNumberEnabled),
-        defaultBatchNo: form.defaultBatchNo || null, imageUrl: form.imageUrl || null,
+        itemCategory: form.itemCategory || null, partyName: form.partyName || null,
+        imageUrl: form.imageUrl || null, backImageUrl: form.backImageUrl || null,
       }
       if (editingId) await api.put('/items/' + editingId, payload)
       else await api.post('/items', payload)
@@ -861,21 +873,26 @@ const Items = () => {
                 <label className="label uppercase tracking-widest">Item Name *</label>
                 <input className="input-field font-bold uppercase" value={form.itemName} onChange={e => setForm({ ...form, itemName: e.target.value.toUpperCase() })} />
               </div>
-              <SearchableSelect label="GST Rate" options={[{ label: 'No GST', value: '' }, ...gstRates.map(g => ({ label: gstLabel(g), value: g.id }))]} value={form.gstId} onChange={v => setForm({ ...form, gstId: v })} />
+              <div>
+                <label className="label uppercase tracking-widest">Item Category</label>
+                <input className="input-field font-bold uppercase" value={form.itemCategory || ''} onChange={e => setForm({ ...form, itemCategory: e.target.value.toUpperCase() })} placeholder="Category" />
+              </div>
             </FormRow>
-            <div>
-              <label className="label uppercase tracking-widest">Description / Specifications</label>
-              <textarea className="input-field" rows={2} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Technical details, material composition..." />
+            <FormRow cols={3}>
+              <SearchableSelect label="Type *" options={typeOptions} value={form.itemType} onChange={v => setForm({ ...form, itemType: v })} />
+              <SearchableSelect label="Unit *" options={unitOptions} value={form.unitId} onChange={v => setForm({ ...form, unitId: v })} />
+              <SearchableSelect label="GST / HSN" options={[{ label: 'No GST', value: '' }, ...gstRates.map(g => ({ label: gstLabel(g), value: g.id }))]} value={form.gstId} onChange={v => setForm({ ...form, gstId: v })} />
+            </FormRow>
+            <div className="w-1/3">
+              <label className="label uppercase tracking-widest">Party Name</label>
+              <input className="input-field font-bold uppercase" value={form.partyName || ''} onChange={e => setForm({ ...form, partyName: e.target.value.toUpperCase() })} placeholder="Party / Manufacturer" />
             </div>
           </section>
 
-          {/* ── 2. Classification ── */}
+          {/* ── 2. Description / Specifications ── */}
           <section className="space-y-4 mt-8">
-            <h3 className={SECTION_TITLE}><Layers size={14} /> 2. Classification</h3>
-            <FormRow cols={2}>
-              <SearchableSelect label="Type *" options={typeOptions} value={form.itemType} onChange={v => setForm({ ...form, itemType: v })} />
-              <SearchableSelect label="Unit *" options={unitOptions} value={form.unitId} onChange={v => setForm({ ...form, unitId: v })} />
-            </FormRow>
+            <h3 className={SECTION_TITLE}><Layers size={14} /> 2. Description / Specifications</h3>
+            <textarea className="input-field" rows={3} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Technical details, material composition, specifications..." />
           </section>
 
           {/* ── 3. Stock Thresholds ── */}
@@ -903,47 +920,62 @@ const Items = () => {
           {/* ── 4. Batch & Inventory ── */}
           <section className="space-y-4 mt-8">
             <h3 className={SECTION_TITLE}><Barcode size={14} /> 4. Batch & Inventory</h3>
-            <FormRow cols={2}>
-              <div>
-                <label className="label uppercase tracking-widest">Batch Number Required</label>
-                <div className="grid grid-cols-2 gap-2 rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-gray-700 dark:bg-gray-800">
-                  {[{ label: 'Yes', value: true }, { label: 'No', value: false }].map(option => (
-                    <button key={option.label} type="button" onClick={() => setForm({ ...form, batchNumberEnabled: option.value })}
-                      className={'inline-flex h-10 items-center justify-center gap-2 rounded-md text-xs font-black uppercase tracking-widest transition ' + (form.batchNumberEnabled === option.value ? 'bg-indigo-600 text-white shadow-sm' : 'text-gray-500 hover:bg-white dark:text-gray-400 dark:hover:bg-gray-700')}>
-                      <Barcode size={14} /> {option.label}
-                    </button>
-                  ))}
-                </div>
+            <div className="w-1/3">
+              <label className="label uppercase tracking-widest">Batch Type</label>
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-gray-700 dark:bg-gray-800">
+                {[{ label: 'Yes', value: true }, { label: 'No', value: false }].map(option => (
+                  <button key={option.label} type="button" onClick={() => setForm({ ...form, batchNumberEnabled: option.value })}
+                    className={'inline-flex h-10 items-center justify-center gap-2 rounded-md text-xs font-black uppercase tracking-widest transition ' + (form.batchNumberEnabled === option.value ? 'bg-indigo-600 text-white shadow-sm' : 'text-gray-500 hover:bg-white dark:text-gray-400 dark:hover:bg-gray-700')}>
+                    <Barcode size={14} /> {option.label}
+                  </button>
+                ))}
               </div>
-              <div>
-                <label className="label uppercase tracking-widest">Default Batch No.</label>
-                <input className="input-field font-black uppercase" value={form.defaultBatchNo} onChange={e => setForm({ ...form, defaultBatchNo: e.target.value.toUpperCase() })} placeholder="Optional" />
-              </div>
-            </FormRow>
+            </div>
           </section>
 
           {/* ── 5. Item Image ── */}
           <section className="space-y-4 mt-8">
             <h3 className={SECTION_TITLE}><ImageIcon size={14} /> 5. Item Image</h3>
-            <div className="flex items-start gap-5">
-              <label className="flex min-h-[150px] min-w-[200px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-gray-300 bg-white text-center transition hover:border-indigo-400 hover:bg-indigo-50/60 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-indigo-500/40">
-                {form.imageUrl ? (
-                  <img src={form.imageUrl} alt="Item preview" className="h-36 w-full object-contain p-3" />
-                ) : (
-                  <span className="flex flex-col items-center gap-2 p-6">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"><Upload size={18} /></span>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Upload Image</span>
-                    <span className="text-[9px] text-gray-400">JPG, PNG, WEBP ≤ 2MB</span>
-                  </span>
-                )}
-                <input type="file" accept="image/*" className="hidden" onChange={event => handleImageSelect(event.target.files?.[0])} />
-              </label>
-              <div className="flex-1">
-                {form.imageUrl ? (
-                  <button type="button" onClick={() => setForm({ ...form, imageUrl: '' })} className="inline-flex h-9 items-center gap-2 rounded-md border border-rose-200 bg-rose-50 px-3 text-[10px] font-black uppercase tracking-widest text-rose-600 transition hover:bg-rose-600 hover:text-white dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300"><X size={13} /> Remove Image</button>
-                ) : (
-                  <p className="text-[10px] text-gray-400">Optional item image for quick visual identification. Click the box to upload.</p>
-                )}
+            <div className="grid grid-cols-2 gap-6">
+              {/* Front Image */}
+              <div>
+                <label className="label uppercase tracking-widest mb-2 block">Front Image</label>
+                <label className="flex min-h-[160px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-gray-300 bg-white text-center transition hover:border-indigo-400 hover:bg-indigo-50/60 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-indigo-500/40">
+                  {form.imageUrl ? (
+                    <img src={form.imageUrl} alt="Front" className="h-32 w-full object-contain p-3" />
+                  ) : (
+                    <span className="flex flex-col items-center gap-2 p-6">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"><Upload size={18} /></span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Upload Front</span>
+                      <span className="text-[9px] text-gray-400">JPG, PNG, WEBP</span>
+                    </span>
+                  )}
+                  <input type="file" accept="image/*" className="hidden" onChange={event => handleImageSelect(event.target.files?.[0])} />
+                </label>
+                <div className="flex gap-2 mt-2">
+                  {form.imageUrl && <button type="button" onClick={() => window.open(form.imageUrl, '_blank')} className="btn-ghost !h-8 text-[10px]"><Eye size={13} /> Preview</button>}
+                  {form.imageUrl && <button type="button" onClick={() => setForm({ ...form, imageUrl: '' })} className="btn-ghost !h-8 text-[10px] text-rose-500 hover:text-rose-600"><X size={13} /> Remove</button>}
+                </div>
+              </div>
+              {/* Back Image */}
+              <div>
+                <label className="label uppercase tracking-widest mb-2 block">Back Image</label>
+                <label className="flex min-h-[160px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-gray-300 bg-white text-center transition hover:border-indigo-400 hover:bg-indigo-50/60 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-indigo-500/40">
+                  {form.backImageUrl ? (
+                    <img src={form.backImageUrl} alt="Back" className="h-32 w-full object-contain p-3" />
+                  ) : (
+                    <span className="flex flex-col items-center gap-2 p-6">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"><Upload size={18} /></span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Upload Back</span>
+                      <span className="text-[9px] text-gray-400">JPG, PNG, WEBP</span>
+                    </span>
+                  )}
+                  <input type="file" accept="image/*" className="hidden" onChange={event => handleBackImageSelect(event.target.files?.[0])} />
+                </label>
+                <div className="flex gap-2 mt-2">
+                  {form.backImageUrl && <button type="button" onClick={() => window.open(form.backImageUrl, '_blank')} className="btn-ghost !h-8 text-[10px]"><Eye size={13} /> Preview</button>}
+                  {form.backImageUrl && <button type="button" onClick={() => setForm({ ...form, backImageUrl: '' })} className="btn-ghost !h-8 text-[10px] text-rose-500 hover:text-rose-600"><X size={13} /> Remove</button>}
+                </div>
               </div>
             </div>
           </section>
