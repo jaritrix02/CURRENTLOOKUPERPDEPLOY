@@ -1237,11 +1237,24 @@
   padding: 10px 14px;
   font-size: 14px;
   font-weight: 500;
-  color: #F3F4F6;
+  color: #1F2937;
   line-height: 1.5;
   letter-spacing: 0.2px;
   border-bottom: 1px solid rgba(45,51,59,0.3);
   vertical-align: middle;
+}
+.dark .excel-table tbody td {
+  color: #F3F4F6;
+}
+
+/* Light mode table header */
+.excel-table thead th,
+.table-th {
+  color: #1F2937;
+}
+.dark .excel-table thead th,
+.dark .table-th {
+  color: #F3F4F6;
 }
 
 /* Column minimum widths */
