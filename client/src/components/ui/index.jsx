@@ -2098,7 +2098,7 @@ export function Modal({ open, onClose, title, children, size = 'md', autoFocusFi
         onKeyDown={handleKeyDown}
         onMouseDown={(event) => event.stopPropagation()}
         onClick={(event) => event.stopPropagation()}
-        className={`relative flex w-full ${widths[size]} ${frameHeight} flex-col overflow-hidden rounded-[24px] border border-slate-200/80 bg-white/95 shadow-[0_32px_120px_rgba(0,0,0,0.35)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#141922]/95`}
+        className={`relative z-[1001] flex w-full ${widths[size]} ${frameHeight} flex-col overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-[0_32px_120px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-[#141922]`}
       >
         <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-3 dark:border-white/10 sm:px-6 sm:py-4 shrink-0">
           <h2 className="text-sm font-black uppercase tracking-[0.16em] text-slate-900 dark:text-white">{title}</h2>
