@@ -100,7 +100,7 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
   return createPortal(
     <div className="fixed inset-0 z-[99999] flex items-center justify-center">
       <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm dark:bg-slate-950/80" onClick={onClose} />
-      <div className="relative w-full max-w-[550px] rounded-2xl border border-slate-200/80 bg-white shadow-[0_32px_120px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-[#141922]">
+      <div className="relative w-full max-w-[650px] rounded-2xl border border-slate-200/80 bg-white shadow-[0_32px_120px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-[#141922]">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5 dark:border-white/10">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white"><Columns size={16} /></span>
@@ -108,8 +108,9 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
           </div>
           <button onClick={onClose} className="rounded-md p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800"><X size={18} /></button>
         </div>
-        <div className="space-y-2 px-5 py-4">
-          <p className="mb-2 text-[9px] font-black uppercase tracking-widest text-gray-400">Toggle columns to show / hide</p>
+        <div className="px-5 py-4">
+          <p className="mb-3 text-[9px] font-black uppercase tracking-widest text-gray-400">Toggle columns to show / hide</p>
+          <div className="grid grid-cols-2 gap-3">
           {columns.map(({ key, label, visible }) => (
             <button key={key} type="button" onClick={() => onToggle(key)}
               className={'flex w-full items-center justify-between rounded-lg border px-4 py-3 text-left transition-colors ' + (visible ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' : 'border-gray-200 bg-white text-gray-500 hover:border-indigo-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400')}>
@@ -119,6 +120,7 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
               </span>
             </button>
           ))}
+          </div>
         </div>
         <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-6 py-4 dark:border-white/10">
           <button onClick={onReset} className="text-[10px] font-black uppercase tracking-widest text-gray-500 transition hover:text-rose-600">Reset</button>
