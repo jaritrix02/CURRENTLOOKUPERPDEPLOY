@@ -1388,6 +1388,22 @@
   display: none !important;
 }
 
+/* ─── Light mode text fixes ────────────────────────────────────────────────── */
+:root:not(.dark) .record-page-shell .text-white {
+  color: #1F2937 !important;
+}
+:root:not(.dark) .record-page-shell .text-white\/80 {
+  color: #4B5563 !important;
+}
+:root:not(.dark) .input-field {
+  color: #1F2937 !important;
+  background: #FFFFFF !important;
+  border-color: #D1D5DB !important;
+}
+:root:not(.dark) .input-field:focus {
+  border-color: #2563EB !important;
+}
+
 @media print {
   body {
     background: #fff !important;
