@@ -1268,7 +1268,7 @@ const normalizeHeaderAction = (element) => {
 };
 
 const orderHeaderActions = (node) => {
-  const order = { delete: 0, import: 10, export: 20, other: 22, print: 25, refresh: 35, add: 40 };
+  const order = { other: 5, delete: 0, import: 10, export: 20, print: 25, refresh: 35, add: 40 };
   return flattenHeaderActions(node)
     .map((child, index) => ({ child: normalizeHeaderAction(child), kind: getHeaderActionKind(child), index }))
     .sort((left, right) => (order[left.kind] - order[right.kind]) || (left.index - right.index))
