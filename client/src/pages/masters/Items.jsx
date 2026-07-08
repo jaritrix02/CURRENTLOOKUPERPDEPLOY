@@ -100,7 +100,7 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
   return createPortal(
     <div className="fixed inset-0 z-[99999] flex items-center justify-center">
       <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm dark:bg-slate-950/80" onClick={onClose} />
-      <div className="relative w-full max-w-[420px] rounded-2xl border border-slate-200/80 bg-white shadow-[0_32px_120px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-[#141922]">
+      <div className="relative w-full max-w-[550px] rounded-2xl border border-slate-200/80 bg-white shadow-[0_32px_120px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-[#141922]">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5 dark:border-white/10">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white"><Columns size={16} /></span>
@@ -108,7 +108,7 @@ function ColumnsSlideOver({ open, onClose, columns, onToggle, onReset }) {
           </div>
           <button onClick={onClose} className="rounded-md p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800"><X size={18} /></button>
         </div>
-        <div className="custom-scrollbar max-h-[60vh] space-y-2 overflow-y-auto px-5 py-4">
+        <div className="space-y-2 px-5 py-4">
           <p className="mb-2 text-[9px] font-black uppercase tracking-widest text-gray-400">Toggle columns to show / hide</p>
           {columns.map(({ key, label, visible }) => (
             <button key={key} type="button" onClick={() => onToggle(key)}
@@ -442,7 +442,8 @@ const Items = () => {
           <>
             <ExportButton onClick={handleExport} />
             <button className="btn-primary" onClick={openAdd}><Plus size={16} /> Add Item</button>
-            <button className="btn-secondary" onClick={() => setColumnModal(true)} title="Column Selector"><Columns size={16} /> Columns</button>
+            <button className="btn-secondary" onClick={() => setColumnModal(true)} title="Column Selector"><Columns size={16} /></button>
+            <button className="btn-secondary" onClick={() => { setAdvanceDraft(advanceFilters); setAdvanceFilterOpen(true) }} title="Advance Filter"><SlidersHorizontal size={16} /></button>
           </>
         }
       />
@@ -559,14 +560,6 @@ const Items = () => {
             <input type="text" placeholder="Search items (code, name, type)..." value={search} onChange={e => setSearch(e.target.value)} className="input-field w-full" />
           </div>
           <button onClick={resetAllFilters} className="btn-secondary h-[42px] px-4"><RotateCcw size={16} /> Reset</button>
-        </div>
-
-        <div className="mt-3 border-t border-gray-100 pt-3 dark:border-gray-800">
-          <button onClick={() => { setAdvanceDraft(advanceFilters); setAdvanceFilterOpen(true) }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-50 py-2.5 text-[11px] font-black uppercase tracking-widest text-gray-600 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-indigo-500/10">
-            <SlidersHorizontal size={14} /> Advance Filter
-            {advanceActiveCount > 0 && <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 text-[10px] text-white">{advanceActiveCount}</span>}
-          </button>
         </div>
       </div>
 
